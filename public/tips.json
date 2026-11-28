@@ -1,367 +1,329 @@
 {
-  "gemaakt": "2026-11-21",
-  "ronde": "2026-week-48",
+  "gemaakt": "2026-11-28",
+  "ronde": "2026-week-49",
   "tips": [
     {
-      "id": "2026w48-schiereiland",
+      "id": "2026w49-de-diplomaat",
       "soort": "nieuw",
-      "titel": "Schiereiland",
+      "titel": "De diplomaat",
       "auteurs": [
-        "Suzanne Vermeer"
+        "A.C. Porter"
       ],
-      "isbn": "9789400519657",
+      "isbn": "9789401627047",
       "jaar": 2026,
-      "uitgever": "A.W. Bruna",
-      "coverUrl": "https://static.unbidan.nl/covers/0b3816de-8f32-45a4-a405-919e19ab024f-320.jpg",
-      "reden": "Een sfeervolle thriller van een van de best verkochte Nederlandse spanningsauteurs, voor wie houdt van een afgelegen vakantiehuis en een familiegeheim.",
-      "synopsis": "Tijdens een verblijf in het afgelegen vakantiehuis van haar Zweedse familie vindt Jolien een dagboek van haar overleden moeder. Wat ze leest zet haar wereld op zijn kop en ze gaat op zoek naar antwoorden. Al snel voelt ze dat iemand haar op het beboste schiereiland in de gaten houdt, en hoe dichter ze bij de waarheid komt, hoe groter het gevaar.",
+      "uitgever": "Xander Uitgevers",
+      "coverUrl": "https://static.unbidan.nl/covers/e36b6aa2-4c68-4951-92c0-896826c83ef6-320.jpg",
+      "reden": "Voor wie houdt van politieke thrillers met een echte historische achtergrond.",
+      "synopsis": "Chili, 1999. Een Nederlandse diplomaat gaat op zoek naar zijn moeder en broer, die zesentwintig jaar eerder spoorloos verdwenen. Zijn zoektocht voert terug naar de donkere jaren van het land.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w48-kettingreactie",
+      "id": "2026w49-een-van-ons-is-schuldig",
       "soort": "nieuw",
-      "titel": "Kettingreactie",
+      "titel": "Een van ons is schuldig",
       "auteurs": [
-        "Lee Child",
-        "Andrew Child"
+        "Steve Cavanagh"
       ],
-      "isbn": "9789021049298",
+      "isbn": "9789021064185",
       "jaar": 2026,
       "uitgever": "Luitingh-Sijthoff",
-      "coverUrl": "https://static.unbidan.nl/covers/7cc0f63b-35c2-4d0d-816c-1ac9eae1c1e3-320.jpg",
-      "reden": "Het nieuwste avontuur van Jack Reacher, voor wie houdt van vaart, actie en een held die problemen gewoon oplost.",
-      "synopsis": "Generaal Susan Turner van het Pentagon heeft Jack Reacher nodig: een lid van haar team is tijdens een geheime missie vermoord en ze kan niemand in haar eigen kring vertrouwen. Reacher komt terecht in Summertown, Colorado, een afgelegen stadje met één eetcafé, één motel, vijf datacenters en vier inwoners. Een van hen houdt hem in de gaten.",
+      "coverUrl": "https://static.unbidan.nl/covers/c8826391-e0ba-4abb-b4d2-b0bec13900da-320.jpg",
+      "reden": "Voor wie houdt van rechtbankthrillers vol onverwachte wendingen.",
+      "synopsis": "Een nieuwe zaak voor advocaat Eddie Flynn. Een man ontdekt dat zijn minnares Molly niet te vertrouwen is; zijn vrouw ziet hem haar appartement verlaten en gaat zelf naar binnen. Wat daar gebeurt, brengt beiden in grote problemen.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w48-de-eetclub",
+      "id": "2026w49-spion-aan-de-muur",
       "soort": "parel",
-      "titel": "De eetclub",
+      "titel": "Spion aan de muur",
       "auteurs": [
-        "Saskia Noort"
+        "John le Carré"
       ],
-      "isbn": "9789026350122",
-      "jaar": 2004,
-      "uitgever": "The House of Books",
-      "coverUrl": "https://static.unbidan.nl/covers/4a5e055e-1918-4190-a1c4-24b3aa97f0a2-320.jpg",
-      "reden": "Een van de bekendste Nederlandse thrillers, voor wie houdt van spanning in een herkenbare vriendengroep waar niet alles is wat het lijkt.",
-      "synopsis": "Zakenman Evert Struyck steekt op een winternacht zijn eigen huis in brand. Zijn vrouw Babette en de kinderen ontsnappen ternauwernood, hijzelf komt om. Als vriendin Karen hen opvangt, ontdekt ze dat de vriendschappen binnen hun eetclub minder onvoorwaardelijk zijn dan ze leken. Als er meer vriendinnen bij vreemde ongelukken betrokken raken, wordt duidelijk dat meerdere mensen belang hadden bij Everts dood.",
+      "jaar": 2021,
+      "uitgever": "Luitingh-Sijthoff",
+      "coverUrl": "https://static.unbidan.nl/covers/6e669fd2-7b2d-4032-b066-eb7fbaf6a4ae-320.jpg",
+      "reden": "Voor wie een klassieker van de spionagethriller wil lezen.",
+      "synopsis": "Koude Oorlog. Alec Leamas, een uitgerangeerde Britse agent, krijgt een laatste opdracht in Oost-Duitsland. Al snel weet hij niet meer wie hij kan vertrouwen. Dit boek betekende de internationale doorbraak van le Carré.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w48-als-goliath-wankelt",
+      "id": "2026w49-de-non-van-ravensbruck",
       "soort": "nieuw",
-      "titel": "Als Goliath wankelt",
+      "titel": "De non van Ravensbrück",
       "auteurs": [
-        "Mart de Kruif",
-        "Théon Minten",
-        "Tom de Kruif"
+        "Cathi Fleming"
       ],
-      "isbn": "9789059969094",
+      "isbn": "9789026186264",
       "jaar": 2026,
-      "uitgever": "Lannoo",
-      "coverUrl": "https://static.unbidan.nl/covers/487b710e-6268-4127-821a-00bff305ceac-320.jpg",
-      "reden": "Levendig vertelde krijgsgeschiedenis van de makers van de podcast Veldheren, voor wie wil weten hoe de kleinere partij toch kan winnen.",
-      "synopsis": "Twaalf verrassende veldslagen uit de Europese geschiedenis waarin de underdog won, van Azincourt tot de list van Ambiorix tegen de Romeinen. Tom de Kruif vertelt de verhalen, oud-luitenant-generaal Mart de Kruif ontleedt de tactiek. De les: oorlog draait niet alleen om aantallen en wapens, maar om slimme keuzes en doorzettingsvermogen.",
+      "coverUrl": "https://static.unbidan.nl/covers/9a8acabe-46fc-4b3a-9f49-df852f665bff-320.jpg",
+      "reden": "Voor wie geraakt wordt door moed en geloof onder extreme omstandigheden.",
+      "synopsis": "De Ierse zuster Kate McCarthy sluit zich aan het begin van de Tweede Wereldoorlog aan bij het Franse verzet. Ze wordt opgepakt en houdt jarenlang stand in gevangenissen en kampen, tot in Ravensbrück.",
       "categorie": "Oorlog & geschiedenis"
     },
     {
-      "id": "2026w48-goed-heilig-man",
-      "soort": "nieuw",
-      "titel": "Goed heilig man",
+      "id": "2026w49-unbroken",
+      "soort": "parel",
+      "titel": "Unbroken",
       "auteurs": [
-        "Rutger Kramer"
+        "Laura Hillenbrand"
       ],
-      "isbn": "9789022342527",
-      "jaar": 2026,
-      "uitgever": "Ertsberg",
-      "coverUrl": "https://static.unbidan.nl/covers/bc3ab059-b870-4b87-a202-e981e646e73d-320.jpg",
-      "reden": "Een geschiedenis van Sinterklaas, precies op tijd voor december, voor wie wil weten waar dit feest eigenlijk vandaan komt.",
-      "synopsis": "Voordat hij Sinterklaas werd, was hij Sint Nicolaas, een middeleeuwse heilige, en daarvoor Nicolaas, een rijkeluiszoon uit de late oudheid. Rutger Kramer laat zien hoe elke generatie haar eigen Sinterklaas maakte uit de vele verhalen die over hem de ronde deden, en hoe die veelvormigheid de oude Nicolaas ook nu een plek kan geven.",
+      "jaar": 2014,
+      "coverUrl": "https://static.unbidan.nl/covers/7061020f-c570-41b3-973c-eeeedb846835-320.jpg",
+      "reden": "Voor wie houdt van waargebeurde oorlogsverhalen over overleven en doorzetten.",
+      "synopsis": "Louis Zamperini liep op de Olympische Spelen van Berlijn. In 1943 stortte zijn bommenwerper neer in de Stille Oceaan; hij overleefde weken op zee en daarna de Japanse krijgsgevangenkampen. Het boek werd verfilmd door Angelina Jolie.",
       "categorie": "Oorlog & geschiedenis"
     },
     {
-      "id": "2026w48-het-bittere-kruid",
-      "soort": "parel",
-      "titel": "Het bittere kruid",
-      "auteurs": [
-        "Marga Minco"
-      ],
-      "isbn": "9789030609834",
-      "jaar": 1957,
-      "uitgever": "Bert Bakker",
-      "coverUrl": "https://static.unbidan.nl/covers/a5a28e03-ee47-457f-b5fd-90e2bf2f63a6-320.jpg",
-      "reden": "Een korte, sobere klassieker over de oorlog die al generaties lezers raakt, voor wie in één avond een onvergetelijk boek wil lezen.",
-      "synopsis": "In sobere, ingetogen zinnen vertelt Marga Minco hoe een joodse familie tijdens de Duitse bezetting ten onder gaat. Het boek werd wereldwijd vertaald en geldt als een van de belangrijkste Nederlandse boeken over de Tweede Wereldoorlog.",
-      "categorie": "Oorlog & geschiedenis"
-    },
-    {
-      "id": "2026w48-pogi",
+      "id": "2026w49-annemiek-van-vleuten",
       "soort": "nieuw",
-      "titel": "Pogi",
+      "titel": "Annemiek van Vleuten",
       "auteurs": [
-        "Andy McGrath"
+        "Annemiek van Vleuten",
+        "Dennis Boxhoorn"
       ],
-      "isbn": "9789059960862",
+      "isbn": "9789046834312",
       "jaar": 2026,
-      "uitgever": "Lannoo",
-      "coverUrl": "https://static.unbidan.nl/covers/cb975944-c58d-463e-a703-cb178e8acdc6-320.jpg",
-      "reden": "Een biografie van de beste wielrenner van dit moment, voor iedereen die in juli voor de tv zit of zelf graag fietst.",
-      "synopsis": "De Sloveense wielrenner Tadej Pogačar wint met groot machtsvertoon de ene wedstrijd na de andere, van de Tour de France tot de Ronde van Vlaanderen en het WK. Andy McGrath beschrijft hoe hij uitgroeide tot de sterkste renner van zijn generatie en waarom hij met zijn open karakter ook een van de populairste renners van het peloton is.",
+      "uitgever": "Park Uitgevers",
+      "coverUrl": "https://static.unbidan.nl/covers/e1fc19cf-29ca-4162-a64b-270521e6bf58-320.jpg",
+      "reden": "Voor wie houdt van eerlijke sportverhalen over vallen en weer opstaan.",
+      "synopsis": "Weinig wielercarrières kenden zoveel pieken en dalen als die van Annemiek van Vleuten. Samen met Dennis Boxhoorn vertelt ze over haar loopbaan en de mentaliteit waarmee ze steeds terugkwam.",
       "categorie": "Sport"
     },
     {
-      "id": "2026w48-michiel-kramer",
+      "id": "2026w49-inside-red-bull-racing",
       "soort": "nieuw",
-      "titel": "Michiel Kramer",
+      "titel": "Inside Red Bull Racing",
       "auteurs": [
-        "André Valkeman"
+        "Matt Majendie"
       ],
-      "isbn": "9789048877850",
+      "isbn": "9789046835876",
       "jaar": 2026,
-      "uitgever": "Inside",
-      "coverUrl": "https://static.unbidan.nl/covers/0b7cf7d3-59b5-4acf-8730-124747753fcd-320.jpg",
-      "reden": "Een openhartige biografie van een van de laatste echte rebellen van het Nederlandse voetbal, voor wie houdt van eerlijke verhalen uit de kleedkamer.",
-      "synopsis": "Spits Michiel Kramer wil het eigenlijk niet meer over het broodje kroket hebben dat hij als wisselspeler van Feyenoord langs de lijn at, maar doet het toch. Het boek gaat ook over zijn liefde voor het voetbal, zijn afkeer van nepheid in de voetbalwereld, zijn goals en provocerende juichmomenten, schorsingen, prijzen en conflicten.",
+      "uitgever": "Park Uitgevers",
+      "coverUrl": "https://static.unbidan.nl/covers/f67c19ed-7f71-4277-be38-a29ffb4cda2d-320.jpg",
+      "reden": "Voor Formule 1-fans die willen weten wat er achter de schermen van een topteam gebeurt.",
+      "synopsis": "Een blik achter de schermen bij Red Bull Racing, het succesvolste Formule 1-team van deze eeuw, tijdens een van de meest dramatische seizoenen. De auteur kreeg ongekende toegang tot het team.",
       "categorie": "Sport"
     },
     {
-      "id": "2026w48-ventoux",
-      "soort": "parel",
-      "titel": "Ventoux",
-      "auteurs": [
-        "Bert Wagendorp"
-      ],
-      "isbn": "9789020411164",
-      "jaar": 2013,
-      "uitgever": "Pluim",
-      "coverUrl": "https://static.unbidan.nl/covers/253e15c0-199c-489e-82fa-a7b12968d436-320.jpg",
-      "reden": "Een geliefde roman over vriendschap en wielrennen, voor wie houdt van fietsen en van een verhaal dat ook zonder fiets ontroert.",
-      "synopsis": "Misdaadjournalist Bart Hoffman is bijna vijftig als zijn oude vrienden weer in zijn leven opduiken, en met hen de zomer van 1982: een hopeloze liefde, verraad en een dood door schuld op de Mont Ventoux. Bijna dertig jaar later gaan de vrienden terug naar de berg, met de racefietsen op het dak.",
-      "categorie": "Sport"
-    },
-    {
-      "id": "2026w48-dubbelleven",
+      "id": "2026w49-london-falling",
       "soort": "nieuw",
-      "titel": "Dubbelleven",
+      "titel": "London Falling",
       "auteurs": [
-        "Maite Karssenberg"
+        "Patrick Radden Keefe"
       ],
-      "isbn": "9789029547765",
+      "isbn": "9789046834220",
       "jaar": 2026,
-      "uitgever": "De Arbeiderspers",
-      "coverUrl": "https://static.unbidan.nl/covers/5abe8323-63d3-43f3-bdfe-3953174a90c2-320.jpg",
-      "reden": "De winnaar van de Libris Geschiedenis Prijs 2026, voor wie houdt van een levensverhaal over een vrouw die haar eigen weg zocht.",
-      "synopsis": "Geertruida Kapteyn-Muysken wil al jong studeren, schrijven en de wereld verbeteren, maar als echtgenote en moeder raakt die vrijheid ver weg. In Londen en Zürich sluit ze zich aan bij kringen van idealisten, feministen en anarchisten en vindt ze zichzelf terug. Op basis van dagboeken en brieven beschrijft Maite Karssenberg een vrouw die worstelt en toch een filosofie van hoop vindt.",
-      "categorie": "Biografie & levensverhaal"
+      "uitgever": "Park Uitgevers",
+      "coverUrl": "https://static.unbidan.nl/covers/32ce287c-65e6-4ae2-bc5c-2be2bc896f1d-320.jpg",
+      "reden": "Voor wie houdt van onderzoeksjournalistiek die leest als een thriller.",
+      "synopsis": "Een jonge man komt onder raadselachtige omstandigheden om het leven in Londen. Zijn ouders willen weten wat er werkelijk gebeurde. Radden Keefe reconstrueert die nacht en laat zien hoe de jongen in de Londense onderwereld verzeild raakte.",
+      "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w48-lee-towers",
+      "id": "2026w49-dirty-money",
       "soort": "nieuw",
-      "titel": "Lee Towers",
+      "titel": "Dirty money",
       "auteurs": [
-        "Louis Du Moulin"
+        "Oliver Bullough"
       ],
-      "isbn": "9789000407019",
+      "isbn": "9789400413344",
       "jaar": 2026,
-      "uitgever": "Spectrum",
-      "coverUrl": "https://static.unbidan.nl/covers/98eab6b4-2e03-431c-befe-3a01041cfdde-320.jpg",
-      "reden": "Het openhartige levensverhaal van een echte volkszanger, voor wie houdt van een verhaal over doorzetten, familie en de grote gala's in Ahoy.",
-      "synopsis": "Geboren als Leen Huijzer groeide hij op in armoede en werd hij Lee Towers, de zanger van 51 eigen gala's in Ahoy. Nu hij tachtig is, blikt hij met journalist Louis Du Moulin terug op zijn jeugd, zijn grote liefde Laura en zijn weg naar het podium. Hij vertelt ook eerlijk over tegenslagen, zoals een mislukt horeca-avontuur en een hotelbrand die hij ternauwernood overleefde.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w48-oorlog-en-terpentijn",
-      "soort": "parel",
-      "titel": "Oorlog en terpentijn",
-      "auteurs": [
-        "Stefan Hertmans"
-      ],
-      "isbn": "9789023476719",
-      "jaar": 2013,
       "uitgever": "De Bezige Bij",
-      "coverUrl": "https://static.unbidan.nl/covers/3526dbf0-e9cc-4373-9b5f-199dcf4b8085-320.jpg",
-      "reden": "Een veelgeprezen roman over het leven van een grootvader, voor wie houdt van familiegeschiedenis die voelt als een waargebeurd levensverhaal.",
-      "synopsis": "Stefan Hertmans opende jarenlang de schriften van zijn grootvader niet, tot hij het wel deed en onvermoede geheimen vond. Zijn grootvader groeide arm op in Gent rond 1900, maakte als frontsoldaat de Eerste Wereldoorlog mee en verloor jong zijn grote liefde. Zijn verdriet zette hij later om in stille schilderkunst.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w48-kantelende-wereldorde",
-      "soort": "nieuw",
-      "titel": "Kantelende wereldorde",
-      "auteurs": [
-        "Alex Krijger"
-      ],
-      "isbn": "9789048875115",
-      "jaar": 2026,
-      "uitgever": "Hollands Diep",
-      "coverUrl": "https://static.unbidan.nl/covers/fb3bde86-041b-4077-860d-eafa3d702987-320.jpg",
-      "reden": "Een boek dat de grote verschuivingen in de wereld juist met een positieve blik bekijkt, voor wie het nieuws over geopolitiek graag beter wil begrijpen.",
-      "synopsis": "Alex Krijger neemt de lezer mee langs oude beschavingen en door de geopolitieke mist van nu. Hij betoogt dat nostalgie geen goede strategie is en dat de veranderende wereldorde kansen biedt, mits Europa meer samenwerkt met landen in Latijns-Amerika, Afrika en Azië en minder eurocentrisch kijkt.",
+      "coverUrl": "https://static.unbidan.nl/covers/7438add9-452a-4a96-ac70-abcd3f3b1884-320.jpg",
+      "reden": "Voor wie wil begrijpen hoe misdaadgeld de wereldeconomie binnenstroomt.",
+      "synopsis": "Drugskartels, kleptocraten, terroristen en belastingontduikers hebben één ding gemeen: zonder witwassen kunnen ze niets met hun geld. Bullough neemt je mee langs de schaduwkant van de financiële wereld en laat zien wie daar aan verdient.",
       "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w48-onze-vrouw-in-het-vaticaan",
-      "soort": "nieuw",
-      "titel": "Onze vrouw in het Vaticaan",
-      "auteurs": [
-        "Andrea Vreede"
-      ],
-      "isbn": "9789038818337",
-      "jaar": 2026,
-      "uitgever": "Nijgh & Van Ditmar",
-      "coverUrl": "https://static.unbidan.nl/covers/dee7ae7a-337c-4b09-87b2-86c84e9224d6-320.jpg",
-      "reden": "Een kijkje achter de schermen van het Vaticaan door de vaste correspondent van de NOS, voor wie benieuwd is naar pausen, conclaven en de kerk van nu.",
-      "synopsis": "Al vierentwintig jaar volgt Andrea Vreede de rooms-katholieke kerk, als niet-katholieke vrouw in een wereld van vooral zeer katholieke mannen. Ze schrijft over de communicatie van de paus, de schandalen bij de Vaticaanse Bank, de positie van vrouwen en lhbti'ers en de gevolgen van het misbruikschandaal. En ze vertelt over de drie conclaven en vier pausen die ze meemaakte.",
-      "categorie": "Journalistiek & samenleving"
-    },
-    {
-      "id": "2026w48-het-zijn-net-mensen",
+      "id": "2026w49-gomorra",
       "soort": "parel",
-      "titel": "Het zijn net mensen",
+      "titel": "Gomorra",
       "auteurs": [
-        "Joris Luyendijk"
+        "Roberto Saviano"
       ],
-      "isbn": "9789057590962",
-      "jaar": 2006,
-      "uitgever": "Pluim",
-      "coverUrl": "https://static.unbidan.nl/covers/d4f0c118-1ba3-48ba-bf76-33cf2d135e74-320.jpg",
-      "reden": "Een bekroonde klassieker over hoe nieuws tot stand komt, voor wie wil begrijpen waarom het journaal maar een deel van de werkelijkheid laat zien.",
-      "synopsis": "Joris Luyendijk werkte jarenlang als correspondent in het Midden-Oosten. Met pakkende voorbeelden laat hij zien wat hij daar zag en wat hij daarvan kon laten zien op radio, tv en in de krant, en waarom het zo moeilijk is om het Midden-Oosten via het nieuws te begrijpen.",
+      "isbn": "9789048808595",
+      "jaar": 2007,
+      "uitgever": "Overamstel Uitgevers",
+      "coverUrl": "https://static.unbidan.nl/covers/4c07d77c-9043-4781-9d0c-328f689300bf-320.jpg",
+      "reden": "Voor wie houdt van journalistiek die de georganiseerde misdaad van binnenuit blootlegt.",
+      "synopsis": "De jonge onderzoeksjournalist Saviano beschrijft hoe de camorra Napels in zijn greep heeft: als een holding met investeringen en connecties over de hele wereld. Een onthullend en bloedstollend document over georganiseerde misdaad.",
       "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w48-theo-in-golden",
-      "soort": "nieuw",
-      "titel": "Theo in Golden",
-      "auteurs": [
-        "Allen Levi"
-      ],
-      "isbn": "9789049211929",
-      "jaar": 2026,
-      "uitgever": "Boekerij",
-      "coverUrl": "https://static.unbidan.nl/covers/f9ce9ce8-9838-4b88-99e5-a354c145f21e-320.jpg",
-      "reden": "Een warme, troostende roman waar veel lezers dit jaar door geraakt werden, voor wie houdt van feelgood over vriendelijkheid en kleine ontmoetingen.",
-      "synopsis": "Op een lenteochtend komt een vreemdeling aan in het kleine stadje Golden. Theo wordt vaste gast in het koffietentje, raakt in de ban van de portretten aan de muur en besluit ze een voor een te kopen en te schenken aan wie erop staat. Hij luistert naar de verhalen van de inwoners en verandert hun levens, maar wie hij zelf is, blijft een raadsel.",
-      "categorie": "Roman & humor"
-    },
-    {
-      "id": "2026w48-de-boekhandel-van-verboden-boeken",
-      "soort": "nieuw",
-      "titel": "De boekhandel van verboden boeken",
-      "auteurs": [
-        "Marc Levy"
-      ],
-      "isbn": "9789044553970",
-      "jaar": 2026,
-      "uitgever": "De Geus",
-      "coverUrl": "https://static.unbidan.nl/covers/0f6b28e4-258f-4e1a-b705-2e0a3b7d8138-320.jpg",
-      "reden": "Een vlotte, geëngageerde komedie van een geliefde Franse bestsellerauteur, voor wie houdt van boeken over boeken en een vleugje romantiek.",
-      "synopsis": "Boekhandelaar Mitch zat vijf jaar vast omdat hij verboden boeken verkocht. Op zijn eerste dag in vrijheid staat hij oog in oog met de aanklager die hem liet veroordelen, en met Anna, de vrouw die zijn wereld op zijn kop zet. Wraak of liefde, verleden of toekomst: Mitch moet kiezen.",
-      "categorie": "Roman & humor"
-    },
-    {
-      "id": "2026w48-het-leven-is-vurrukkulluk",
+      "id": "2026w49-haas",
       "soort": "parel",
-      "titel": "Het leven is vurrukkulluk",
+      "titel": "Haas",
       "auteurs": [
-        "Remco Campert"
+        "Arto Paasilinna"
       ],
-      "jaar": 1961,
-      "uitgever": "De Bezige Bij",
-      "coverUrl": "https://static.unbidan.nl/covers/748f76c2-8f19-45f3-b9c0-680e12f7a854-320.jpg",
-      "reden": "Een korte, luchtige klassieker vol levenslust, voor wie zin heeft in een vrolijk boek dat je in één middag uitleest.",
-      "synopsis": "Twee vrienden, Mees en Boeli, ontmoeten het zestienjarige meisje Panda. Ze slenteren doelloos en zorgeloos door het park en genieten van de vrijheid. Het romandebuut van Remco Campert uit 1961 werd meteen een succes en groeide uit tot een klassieker.",
+      "isbn": "9789028423527",
+      "jaar": 2010,
+      "uitgever": "Wereldbibliotheek",
+      "coverUrl": "https://static.unbidan.nl/covers/8ed07af3-8f34-487e-afe0-2ab54609ac2a-320.jpg",
+      "reden": "Voor wie houdt van droge, absurde Scandinavische humor.",
+      "synopsis": "Een journalist van middelbare leeftijd rijdt een haas aan, neemt het gewonde dier onder zijn hoede en laat zijn leven in de stad achter zich. Samen trekken ze door Finland, van het ene vreemde avontuur naar het andere.",
       "categorie": "Roman & humor"
     },
     {
-      "id": "2026w48-wat-zou-god-doen",
-      "soort": "nieuw",
-      "titel": "Wat zou God doen?",
+      "id": "2026w49-navolging",
+      "soort": "parel",
+      "titel": "Navolging",
       "auteurs": [
-        "Bas Ragas"
+        "Dietrich Bonhoeffer"
       ],
-      "isbn": "9789044659351",
-      "jaar": 2026,
-      "uitgever": "Prometheus",
-      "coverUrl": "https://static.unbidan.nl/covers/26cc6f42-3eda-439a-9897-0b9dc923e8b7-320.jpg",
-      "reden": "Een vrolijk en praktisch boek over de Bijbel als bron van levenslessen, voor wie worstelt met geloof, opvoeding of allebei.",
-      "synopsis": "Bas Ragas leest de Bijbel als het ultieme opvoed- en zelfhulpboek. Hoe 'voedt' God zijn kinderen op, en wat kun je daar als ouder en als mens van leren? Aan de hand van de verhalen over Abraham, Mozes, David en Jezus zoekt hij bij allerlei levensvragen naar een verrassend praktisch antwoord.",
+      "jaar": 2023,
+      "coverUrl": "https://static.unbidan.nl/covers/ad8a8feb-279d-40bb-b400-358ac1641733-320.jpg",
+      "reden": "Voor wie wil nadenken over wat het echt betekent om Jezus te volgen.",
+      "synopsis": "Bonhoeffer betoogt dat de navolging van Christus bevrijdt van alles wat drukt en belast, maar ook iets kost. Een klassieker over discipelschap van de theoloog die later in verzet kwam tegen het naziregime.",
       "categorie": "Geloof & zingeving"
     },
     {
-      "id": "2026w48-de-kunst-van-niet-reageren",
-      "soort": "nieuw",
-      "titel": "De kunst van niet reageren",
+      "id": "2026w49-hoe-moet-je-bidden",
+      "soort": "parel",
+      "titel": "Hoe moet je bidden?",
       "auteurs": [
-        "Ryushun Kusanagi"
+        "Pete Greig"
       ],
-      "isbn": "9789026370854",
+      "isbn": "9789043532907",
+      "jaar": 2020,
+      "coverUrl": "https://static.unbidan.nl/covers/d28f6142-79b7-40b5-8543-563b65fddc15-320.jpg",
+      "reden": "Voor wie zijn gebedsleven nieuw leven wil inblazen.",
+      "synopsis": "Een praktische en inspirerende gids over gebed. Iedereen bidt wel eens, maar bijna niemand vindt het makkelijk. Greig helpt met eenvoudige handvatten om bidden weer levend te maken.",
+      "categorie": "Geloof & zingeving"
+    },
+    {
+      "id": "2026w49-redwood",
+      "soort": "nieuw",
+      "titel": "Redwood",
+      "auteurs": [
+        "Ben Macintyre"
+      ],
+      "isbn": "9789049205911",
+      "jaar": 2026,
+      "uitgever": "Meulenhoff Boekerij",
+      "coverUrl": "https://static.unbidan.nl/covers/0b001fb6-5561-499a-ae40-5161514a44d8-320.jpg",
+      "reden": "Voor wie houdt van waargebeurde spionageverhalen uit de Koude Oorlog.",
+      "synopsis": "Het verhaal van de beruchte Russische dubbelspion Redwood, die het verloop van de Koude Oorlog veranderde. Het begint in Teheran in 1981, waar het Kremlin na de Iraanse Revolutie een geheim plan smeedt.",
+      "categorie": "Oorlog & geschiedenis"
+    },
+    {
+      "id": "2026w49-hoe-zandvoort-de-formule-1-veranderde",
+      "soort": "nieuw",
+      "titel": "Hoe Zandvoort de Formule 1 veranderde",
+      "auteurs": [
+        "Rick Winkelman"
+      ],
+      "isbn": "9789048854035",
+      "jaar": 2026,
+      "uitgever": "Overamstel Uitgevers",
+      "coverUrl": "https://static.unbidan.nl/covers/7397db49-acdd-45d2-9d58-cb448ea42119-320.jpg",
+      "reden": "Voor Formule 1-liefhebbers die willen weten hoe de Grand Prix naar Zandvoort terugkwam.",
+      "synopsis": "Lang dacht iedereen dat de Formule 1 nooit naar Zandvoort zou terugkeren. Maar de eigenaren van het circuit durfden groot te dromen en wisten de sport met een gewaagd plan en een ingrijpende verbouwing terug te halen.",
+      "categorie": "Sport"
+    },
+    {
+      "id": "2026w49-mijn-eigen-verhaal",
+      "soort": "nieuw",
+      "titel": "Mijn eigen verhaal",
+      "auteurs": [
+        "Jet van Vuuren"
+      ],
+      "isbn": "9789026374906",
       "jaar": 2026,
       "uitgever": "Ambo|Anthos",
-      "coverUrl": "https://static.unbidan.nl/covers/e8a1e8e1-94ec-41e8-ac82-891f0556c77c-320.jpg",
-      "reden": "Een rustig en praktisch boek van een Japanse boeddhistische monnik, voor wie minder wil piekeren en meer innerlijke rust zoekt.",
-      "synopsis": "De Japanse boeddhistische monnik Ryushun Kusanagi laat zien dat je niet op elke gedachte of emotie hoeft te reageren. Met inzichten uit de boeddhistische wijsheid helpt hij om negatieve gedachten niet automatisch te volgen, minder te piekeren, beter om te gaan met moeilijke mensen en situaties, en te stoppen met jezelf steeds met anderen te vergelijken.",
-      "categorie": "Geloof & zingeving"
+      "coverUrl": "https://static.unbidan.nl/covers/ba65b318-317e-4d03-9c3d-5d1772438c7a-320.jpg",
+      "reden": "Voor wie houdt van eerlijke, persoonlijke levensverhalen.",
+      "synopsis": "Na een relatie van dertig jaar, met liefde maar ook afhankelijkheid en sluipende manipulatie, is thrillerschrijfster Jet van Vuuren eindelijk vrij. Dan maakt haar ex-man een eind aan zijn leven en stort haar wereld in. Een openhartig verhaal over wat daarna komt.",
+      "categorie": "Biografie & levensverhaal"
     },
     {
-      "id": "2026w48-het-verstoorde-leven",
-      "soort": "parel",
-      "titel": "Het verstoorde leven",
-      "auteurs": [
-        "Etty Hillesum"
-      ],
-      "isbn": "9789022835722",
-      "jaar": 1981,
-      "uitgever": "Balans",
-      "coverUrl": "https://static.unbidan.nl/covers/e6f7ebb6-0ecb-41ff-a762-e1aad7c58a2b-320.jpg",
-      "reden": "De wereldberoemde dagboeken en brieven van een jonge vrouw die in donkere tijden haar geloof in de mens bewaarde, voor wie zoekt naar hoop en innerlijke kracht.",
-      "synopsis": "In haar dagboeken en in de brieven die ze vanuit kamp Westerbork schreef, getuigt Etty Hillesum van een radicale ethiek en betrokkenheid bij anderen. Ze bood het barbarendom het hoofd zonder zelf in wanhoop en haat ten onder te gaan. Haar stem heeft miljoenen lezers over de hele wereld bereikt.",
-      "categorie": "Geloof & zingeving"
-    },
-    {
-      "id": "2026w48-mijn-geestverwanten",
+      "id": "2026w49-de-vele-levens-van-david-bowie",
       "soort": "nieuw",
-      "titel": "Mijn geestverwanten",
+      "titel": "De vele levens van David Bowie",
       "auteurs": [
-        "Frans de Waal"
+        "Bertram Mourits"
       ],
-      "isbn": "9789045051000",
+      "isbn": "9789000403486",
       "jaar": 2026,
-      "uitgever": "Atlas Contact",
-      "coverUrl": "https://static.unbidan.nl/covers/bbd394a5-4e35-4ed2-ba65-3c7432a1212a-320.jpg",
-      "reden": "Een persoonlijk en meeslepend boek van de beroemde Nederlandse primatoloog, voor wie houdt van dieren en wil weten wat er in hun hoofd omgaat.",
-      "synopsis": "Dieren werden lang gezien als door instinct gedreven machines, maar onderzoek laat zien dat veel dieren plannen maken, emoties tonen en eigen doelen nastreven. Frans de Waal vertelt de geschiedenis van de gedragsbiologie en deelt hoogtepunten uit zijn eigen loopbaan en het werk van vergeten pioniers. Met persoonlijke herinneringen verkent hij wat die nieuwe kijk betekent voor de relatie tussen mens en dier.",
-      "categorie": "Overig"
+      "uitgever": "Het Spectrum",
+      "coverUrl": "https://static.unbidan.nl/covers/12169747-5caa-471f-9afd-5da85ebb9ae2-320.jpg",
+      "reden": "Voor muziekliefhebbers die meer willen weten over een van de grootste popsterren.",
+      "synopsis": "Ruim tien jaar na zijn dood is de wereld nog lang niet klaar met David Bowie. Dit boek volgt de visionaire popster die zich bij elke nieuwe muzikale weg opnieuw uitvond.",
+      "categorie": "Biografie & levensverhaal"
     },
     {
-      "id": "2026w48-ik-ben-oud",
+      "id": "2026w49-want-dna-liegt-niet",
       "soort": "nieuw",
-      "titel": "Ik ben oud, dat komt door mijn leeftijd",
+      "titel": "Want DNA liegt niet",
       "auteurs": [
-        "Yvonne Kroonenberg"
+        "Sam van den Haak"
       ],
-      "isbn": "9789493525337",
+      "isbn": "9789403141220",
       "jaar": 2026,
-      "uitgever": "Pluim",
-      "coverUrl": "https://static.unbidan.nl/covers/4c8001a3-d971-42d1-8c26-1f243ac09e9f-320.jpg",
-      "reden": "Een geestig en wijs boek over ouder worden, voor wie wil lachen om de klimmende jaren en er tegelijk iets van wil leren.",
-      "synopsis": "Yvonne Kroonenberg is oud en gelukkig. In haar kenmerkende gevatte stijl vertelt ze hoe je gracieus ouder kunt worden, wat je daarvoor moet doen en vooral moet laten, en geeft ze ruimhartig advies over geluk op elke leeftijd.",
-      "categorie": "Overig"
+      "uitgever": "De Bezige Bij",
+      "coverUrl": "https://static.unbidan.nl/covers/ac5b4c2a-a3e8-438d-bc5d-67b84d3bd219-320.jpg",
+      "reden": "Voor wie houdt van aangrijpende waargebeurde verhalen over familie en identiteit.",
+      "synopsis": "Sam van den Haak werd als jong meisje uit Sri Lanka geadopteerd door een Nederlands gezin, waar ze een eenzame jeugd had. Een waargebeurd verhaal over kinderhandel, adoptie en het verliezen en terugvinden van familie en van jezelf.",
+      "categorie": "Biografie & levensverhaal"
     },
     {
-      "id": "2026w48-wij-zijn-ons-brein",
+      "id": "2026w49-de-celliste-van-auschwitz",
       "soort": "parel",
-      "titel": "Wij zijn ons brein",
+      "titel": "De celliste van Auschwitz",
       "auteurs": [
-        "Dick Swaab"
+        "Anita Lasker-Wallfisch"
       ],
-      "isbn": "9789025435226",
-      "jaar": 2010,
-      "uitgever": "Contact",
-      "coverUrl": "https://static.unbidan.nl/covers/041936ae-90de-4c57-9333-7ec63e3a2344-320.jpg",
-      "reden": "Een van de best verkochte Nederlandse populairwetenschappelijke boeken, voor wie wil begrijpen waarom je bent wie je bent.",
-      "synopsis": "Hersenonderzoeker Dick Swaab volgt het brein van de mens vanaf de conceptie tot de dood: van de baarmoeder en de pubertijd tot verliefdheid, alzheimer en bijna-doodervaringen. Hij bespreekt ook de zin en onzin van therapieën, moreel gedrag, geloof en meditatie.",
+      "isbn": "9789020535143",
+      "jaar": 2015,
+      "uitgever": "Meulenhoff Boekerij",
+      "coverUrl": "https://static.unbidan.nl/covers/de6c04e8-bac3-4743-bc4a-9a57561f027b-320.jpg",
+      "reden": "Voor wie geraakt wordt door verhalen over overleven in de oorlog.",
+      "synopsis": "Het waargebeurde verhaal van een jonge vrouw die de Holocaust overleefde doordat ze cello speelde in het vrouwenorkest van Auschwitz.",
+      "categorie": "Biografie & levensverhaal"
+    },
+    {
+      "id": "2026w49-achter-de-schermen",
+      "soort": "nieuw",
+      "titel": "Achter de schermen",
+      "auteurs": [
+        "Bobby Palmer"
+      ],
+      "isbn": "9789038819204",
+      "jaar": 2026,
+      "uitgever": "Singel Uitgeverijen",
+      "coverUrl": "https://static.unbidan.nl/covers/9bc7cabf-d79c-4eab-837c-638aeb02bb90-320.jpg",
+      "reden": "Voor wie houdt van een origineel en warm liefdesverhaal.",
+      "synopsis": "Een liefdesverhaal dat door iedereen wordt verteld, behalve door de hoofdpersonen. Clara is regisseur, Seb is acteur, en vanaf hun eerste ontmoeting is er een onmiskenbare klik. Dan cast Clara hem in de film die haar grote doorbraak moet worden.",
+      "categorie": "Roman & humor"
+    },
+    {
+      "id": "2026w49-de-verborgen-bibliotheek",
+      "soort": "nieuw",
+      "titel": "De verborgen bibliotheek",
+      "auteurs": [
+        "Sharon Gosling"
+      ],
+      "isbn": "9789020562507",
+      "jaar": 2026,
+      "uitgever": "VBK Media",
+      "coverUrl": "https://static.unbidan.nl/covers/e950cd08-f95c-4e15-9736-34ca8cf78c17-320.jpg",
+      "reden": "Voor wie houdt van sfeervolle feelgood met boeken en een afgelegen eiland.",
+      "synopsis": "Na een schandaal vlucht bestsellerauteur Helen naar een afgelegen eiland voor de Schotse kust, waar ze de boekencollectie van een overledene gaat ordenen.",
+      "categorie": "Roman & humor"
+    },
+    {
+      "id": "2026w49-de-meest-nutteloze-encyclopedie-ter-wereld",
+      "soort": "nieuw",
+      "titel": "De meest nutteloze encyclopedie ter wereld",
+      "auteurs": [
+        "Herman Boel"
+      ],
+      "isbn": "9789059969063",
+      "jaar": 2026,
+      "uitgever": "Terra",
+      "coverUrl": "https://static.unbidan.nl/covers/dd123599-1445-4a51-9b22-79cf65cb861c-320.jpg",
+      "reden": "Voor wie houdt van verrassende weetjes om voor te lezen of cadeau te doen.",
+      "synopsis": "Een vuistdikke verzameling opmerkelijke weetjes. Wist je dat octopussen in kleur dromen, of dat Napoleon ooit werd aangevallen door duizenden konijnen?",
       "categorie": "Overig"
     }
   ],

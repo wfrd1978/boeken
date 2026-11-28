@@ -54,6 +54,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Uitleg 'Zet op beginscherm' in het welkomstscherm** (31 okt, gebouwd, ter test): wie de app voor het eerst in Safari opent, krijgt in het welkomstscherm uitgelegd hoe je hem op het beginscherm zet (deelknop → Zet op beginscherm), met de waarschuwing dat Safari en de app op het beginscherm elk hun eigen gegevens hebben. Eventueel herkennen of de app al vanaf het beginscherm draait en de uitleg dan overslaan.
 
+- ~~**Zoekveld boven het toetsenbord**~~ (28 nov): overgenomen uit de boeken-app, daar getest en klaar.
+
 ## Wekelijkse taak
 
 'Wekelijkse tips app Boeken' (zaterdag 07:12, Amsterdamse tijd) maakt elke week een nieuwe algemene `public/tips.json`. De opdracht staat in de account bij Routines. Is de bouwsessie weg: de taak opzoeken (list_triggers), opnieuw aan een nieuwe sessie met deze repository koppelen en een proefrun doen.

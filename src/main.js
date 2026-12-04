@@ -3160,7 +3160,7 @@ function tipRijHtml(kop, tips) {
           <div class="held-tekst">
             <span class="status">${{ parel: 'Parel', koboplus: 'Kobo Plus' }[t.soort] ?? 'Nieuw'}${t.categorie ? ` · ${veilig(t.categorie.split(' & ')[0])}` : ''}</span>
             <strong>${veilig(titelDelen(t.titel).hoofd)}</strong>
-            <span>${veilig(auteurTekst(t))}</span>
+            <span>${veilig(t.auteurs?.length > 2 ? `${t.auteurs[0]} e.a.` : auteurTekst(t))}</span>
             ${t.reden ? `<span class="tip-held-reden">${veilig(t.reden)}</span>` : ''}
           </div>
         </button>`

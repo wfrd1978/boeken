@@ -28,6 +28,17 @@
   }
 
   toepassen();
+
+  // Het ontwerp 'Uitgelezen': de klasse 'proef' zet het aan (de naam stamt uit de proefperiode).
+  document.documentElement.classList.add('proef');
+  // De letter alvast ophalen, voor het startscherm.
+  var l = document.createElement('link');
+  l.rel = 'preload';
+  l.as = 'font';
+  l.type = 'font/woff2';
+  l.crossOrigin = 'anonymous';
+  l.href = 'fonts/archivo.woff2';
+  document.head.appendChild(l);
   // Elke minuut even kijken, en als de app weer in beeld komt: zo wisselt hij vanzelf om 20:00 en 7:00.
   setInterval(toepassen, 60000);
   document.addEventListener('visibilitychange', function () {

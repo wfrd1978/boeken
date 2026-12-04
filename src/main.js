@@ -206,15 +206,40 @@ function coverSrc(boek, links = coverLinks) {
   return veiligeUrl(boek.coverUrl);
 }
 
+// Kleuren voor een boek zonder plaatje (in het nieuwe ontwerp een nette titelcover).
+const TITELCOVER_KLEUREN = ['#0f3d2e', '#5b1f2a', '#1f2f4f', '#6b4a12', '#2f3a34', '#4a2a55'];
+function titelCoverKleur(titel) {
+  let h = 0;
+  for (const t of String(titel)) h = (h * 31 + t.codePointAt(0)) >>> 0;
+  return TITELCOVER_KLEUREN[h % TITELCOVER_KLEUREN.length];
+}
+
+// Het vlak zonder plaatje: nu de beginletter; met de proef aan de titel als een eenvoudige cover.
+function leegCoverVlak(klasse, titel) {
+  const t = String(titel || '?');
+  const vlak = document.createElement('div');
+  vlak.className = `${klasse} geen-cover tc`;
+  vlak.style.setProperty('--gc', titelCoverKleur(t));
+  const letter = document.createElement('span');
+  letter.className = 'gc-letter';
+  letter.textContent = t.charAt(0);
+  const naam = document.createElement('span');
+  naam.className = 'gc-titel';
+  naam.textContent = titelDelen(t).hoofd;
+  vlak.append(letter, naam);
+  return vlak;
+}
+
 function coverHtml(boek, klasse, links = coverLinks) {
   const src = coverSrc(boek, links);
-  const letter = veilig((boek.titel || '?').charAt(0));
+  const titel = boek.titel || '?';
+  const letter = veilig(titel.charAt(0));
   // Laadt een cover niet (bijvoorbeeld offline bij een Google-cover), dan het vlak met de beginletter.
   if (src) {
     const id = Number.isInteger(boek.id) ? ` data-boek="${boek.id}"` : '';
-    return `<img class="${klasse}" src="${veilig(src)}" alt="" loading="lazy" data-letter="${letter}" data-bij-fout="letter"${id} />`;
+    return `<img class="${klasse}" src="${veilig(src)}" alt="" loading="lazy" data-letter="${letter}" data-titel="${veilig(titel)}" data-bij-fout="letter"${id} />`;
   }
-  return `<div class="${klasse} geen-cover">${letter}</div>`;
+  return leegCoverVlak(klasse, titel).outerHTML;
 }
 
 // Een tekstvak dat meegroeit met de tekst, zodat je er niet in hoeft te scrollen
@@ -296,12 +321,9 @@ document.addEventListener(
       return;
     }
     if (img.dataset.bijFout === 'letter') {
-      const vlak = document.createElement('div');
-      vlak.className = `${img.className} geen-cover`;
-      vlak.textContent = img.dataset.letter;
-      img.replaceWith(vlak);
+      img.replaceWith(leegCoverVlak(img.className, img.dataset.titel || img.dataset.letter));
     } else if (img.dataset.bijFout === 'weg') {
-      (img.closest('.keuze-cover') ?? img).remove();
+      (img.closest('.keuze-cover, .nieuws-beeld, .nieuws-figuur') ?? img).remove();
     }
   },
   true
@@ -327,10 +349,7 @@ document.addEventListener(
       });
       return;
     }
-    const vlak = document.createElement('div');
-    vlak.className = `${img.className} geen-cover`;
-    vlak.textContent = img.dataset.letter;
-    img.replaceWith(vlak);
+    img.replaceWith(leegCoverVlak(img.className, img.dataset.titel || img.dataset.letter));
   },
   true
 );
@@ -451,7 +470,7 @@ function boekRegel(b) {
     <li class="veeg" data-id="${b.id}">
       <button class="veeg-actie" tabindex="-1" aria-label="Verwijder">${PRULLENBAK}<span>Verwijder</span></button>
       <a class="boek" href="#/boek/${b.id}">
-      ${coverHtml(b, 'cover-klein', lijstLinks)}
+      ${b.status === 'Bezig' ? `<span class="leest-cover">${coverHtml(b, 'cover-klein', lijstLinks)}<i class="legger" aria-hidden="true"></i></span>` : coverHtml(b, 'cover-klein', lijstLinks)}
       <div class="boek-tekst">
         <span class="regel">
           <span class="status status-${STATUSSEN.indexOf(b.status)}">${veilig(statusNaam(b.status))}</span>
@@ -462,6 +481,7 @@ function boekRegel(b) {
         <strong>${veilig(titelDelen(b.titel).hoofd)}</strong>
         <span>${veilig(auteurTekst(b))}</span>
       </div>
+      ${b.sterren ? `<span class="sterren-rechts" aria-hidden="true">${sterrenTekst(b.sterren)}</span>` : ''}
     </a></li>`;
 }
 
@@ -787,8 +807,8 @@ async function toonAnalyse(maand) {
   })();
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="#/profiel">‹ Profiel</a>
-      <h1>Je leesmaand</h1>
+      <a class="terug" href="#/profiel"><span class="pijl" aria-hidden="true">‹</span> Profiel</a>
+      <h1>${tweeKleur('Je', ' leesmaand')}</h1>
     </header>
     <p class="analyse-maand">${veilig(maandNaam(maand))}</p>
     ${
@@ -868,8 +888,8 @@ async function toonJaar(jaar) {
   const kortMaand = (m) => ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][Number(m.slice(5, 7)) - 1];
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="#/profiel">‹ Profiel</a>
-      <h1>Je leesjaar</h1>
+      <a class="terug" href="#/profiel"><span class="pijl" aria-hidden="true">‹</span> Profiel</a>
+      <h1>${tweeKleur('Je', ' leesjaar')}</h1>
     </header>
     <p class="analyse-maand">${veilig(jaar)}${lopend ? ' <span class="tot-nu">tot nu toe</span>' : ''}</p>
     ${r.aantal ? `<a class="hoofdknop wrapped-knop" href="#/wrapped/${veilig(jaar)}">Bekijk je Boeken Wrapped</a>` : ''}
@@ -1148,8 +1168,8 @@ async function toonKoboCheck() {
   const laatst = leesDatum('koboCheck');
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="${terugNaar.href}">‹ ${terugNaar.naam}</a>
-      <h1>Kobo-check</h1>
+      <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>
+      <h1>${tweeKleur('Kobo', '-check')}</h1>
     </header>
     <p class="zacht">Tik op <b>Bekijk bij Kobo</b> om het boek op kobo.com te zien. Staat er dat het bij Kobo Plus hoort, download het dan en tik hier op <b>Gedownload</b>.</p>
     <p class="zacht klein">${laatst ? `Vorige check: ${laatst.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}.` : 'Nog niet eerder gecontroleerd.'}</p>
@@ -1193,6 +1213,32 @@ async function toonKoboCheck() {
 }
 
 const INRICHTEN = maakInrichten(lokaal);
+
+// Nieuw ontwerp: de titel bij Nu aan het lezen wordt kleiner tot het langste woord heel past,
+// in plaats van dat een woord als RADIOJAAR halverwege wordt afgebroken.
+function pasHeldTitels() {
+  if (!proefAan()) return;
+  const pas = () =>
+    document.querySelectorAll('.held:not(.tip-held) .held-tekst strong').forEach((el) => {
+      el.style.fontSize = '';
+      el.style.overflowWrap = '';
+      if (!el.clientWidth) return;
+      let px = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth + 1 && px > 18) {
+        px -= 1;
+        el.style.fontSize = `${px}px`;
+      }
+      if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = 'anywhere';
+    });
+  pas();
+  document.fonts?.ready.then(pas);
+}
+
+// De payoff van Uitgelezen (nieuw ontwerp).
+const PAYOFF = 'Boek uit, het verhaal blijft.';
+
+// Het ontwerp 'Uitgelezen' staat altijd aan (de klasse 'proef' op <html> zet public/thema.js).
+const proefAan = () => document.documentElement.classList.contains('proef');
 let actueelInrichtenOpen = false;
 
 function startHtml(boeken) {
@@ -1220,7 +1266,7 @@ function startHtml(boeken) {
              </div>`
       }`,
     nieuws: () => '<section class="nieuws" id="nieuws-rij" hidden></section>',
-    gelezen: () => rijHtml('Onlangs gelezen', gelezen, 'Gelezen'),
+    gelezen: () => rijHtml('<span class="naam-nu">Onlangs gelezen</span><span class="naam-proef">Net uit</span>', gelezen, 'Gelezen'),
     tips: () => '<section class="rij" id="tips-rij" hidden></section>',
     wil: () => rijHtml('Wil ik lezen', wil, 'Wil ik lezen'),
   };
@@ -1264,7 +1310,9 @@ async function toonLijst(pagina = 'start') {
       <a class="instellingen-icoon" href="#/instellingen" aria-label="Instellingen">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.7h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" /></svg>
       </a>
-      <h1>Boeken</h1>
+      <div class="kop-naam">
+        <h1><span class="naam-nu">Boeken</span><span class="naam-proef"><span class="uit">Uit</span>gelezen</span></h1>
+      </div>
       <a class="profiel-icoon${foto ? ' met-foto' : ''}" href="#/profiel" aria-label="Mijn profiel">${
         foto
           ? `<img src="${veilig(foto)}" alt="" />`
@@ -1314,6 +1362,7 @@ async function toonLijst(pagina = 'start') {
       el.style.backgroundImage = `url(${JSON.stringify(el.dataset.achtergrond)})`;
     });
     document.querySelectorAll('.held').forEach((held) => kleurVlakNaarCover(held, held.querySelector('img.held-cover')));
+    pasHeldTitels();
     // 'Alles ›' bij een rij: naar die tab op de pagina Boeken.
     document.querySelector('.start')?.addEventListener('click', (e) => {
       const knop = e.target.closest('[data-naar-tab]');
@@ -1334,7 +1383,7 @@ async function toonLijst(pagina = 'start') {
 
   // De pagina Boeken: al je boeken, met zoeken, tabjes, sorteren en kiezen.
   app.innerHTML = `
-    <header class="kop boeken-kop"><h1>Boeken</h1></header>
+    <header class="kop boeken-kop"><h1><span class="naam-nu">Boeken</span><span class="naam-proef">${tweeKleur('Mijn', ' boeken')}</span></h1></header>
     ${
       boeken.length
         ? `<div class="lijst-bediening">
@@ -1511,6 +1560,7 @@ function overDezeAppHtml() {
     <section class="blok over-app">
       <details class="inklap">
       <summary><h2>Over deze app</h2></summary>
+      <div class="payoff-blok"><p class="payoff-naam"><span class="kg">Uit</span>gelezen</p><p class="payoff">Boek <span class="kg">uit</span>, het verhaal blijft.</p></div>
       <button class="link-knop blok-link" id="wat-is-nieuw">Wat is nieuw</button>
       <details>
         <summary>Waar staan mijn gegevens?</summary>
@@ -1568,8 +1618,8 @@ async function toonInstellingen() {
   if (nr !== schermNr) return;
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="${terugNaar.href}">‹ ${terugNaar.naam}</a>
-      <h1>Instellingen</h1>
+      <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>
+      <h1>${tweeKleur('In', 'stellingen')}</h1>
     </header>
 
     <section class="blok" id="backup-blok">
@@ -1931,8 +1981,8 @@ function toonToevoegen() {
   ruimCoversOp();
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="#/">‹ Terug</a>
-      <h1>Toevoegen</h1>
+      <a class="terug" href="#/"><span class="pijl" aria-hidden="true">‹</span> Terug</a>
+      <h1>${tweeKleur('Toe', 'voegen')}</h1>
     </header>
     <div class="toevoeg-tegels">
       <button class="toevoeg-tegel hoofd" id="scan">
@@ -1983,8 +2033,8 @@ async function toonMeerdere() {
   ruimCoversOp();
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="#/toevoegen">‹ Toevoegen</a>
-      <h1>Meerdere boeken</h1>
+      <a class="terug" href="#/toevoegen"><span class="pijl" aria-hidden="true">‹</span> Toevoegen</a>
+      <h1>${tweeKleur('Meerdere', ' boeken')}</h1>
     </header>
     <p class="zacht">Plak of scan een rijtje titels, één per regel. "Titel – schrijver" mag ook. Scannen: tik in het vak, tik nog eens en kies Scan tekst, en richt op het bibliotheekscherm van je e-reader of op de ruggen in je boekenkast.</p>
     <textarea id="meer-tekst" rows="7" placeholder="De vrouw in de kooi&#10;Inferno – Dan Brown">${veilig(meerdereTekst)}</textarea>
@@ -2281,7 +2331,7 @@ async function toonBevestigen(boek) {
   const dubbel = boek.handmatig ? null : vindDubbel(boek, mijnBoeken);
   app.innerHTML = `
     <header class="kop">
-      <button class="terug link-knop" id="anders">‹ Ander boek</button>
+      <button class="terug link-knop" id="anders"><span class="pijl" aria-hidden="true">‹</span> Ander boek</button>
       <h1>${boek.handmatig ? 'Zelf invullen' : 'Bedoel je dit boek?'}</h1>
     </header>
     <section class="bevestig">
@@ -2549,7 +2599,7 @@ function toonInstalleren() {
       stappen: [
         `Tik onderin Safari op de deelknop ${deelIcoon}`,
         'Scrol een stukje omlaag en kies <b>Zet op beginscherm</b>',
-        'Tik op <b>Voeg toe</b> en open Boeken vanaf je beginscherm',
+        'Tik op <b>Voeg toe</b> en open Uitgelezen vanaf je beginscherm',
       ],
       noot: 'Gebruik Safari: in andere browsers op de iPhone ontbreekt deze keuze soms.',
     },
@@ -2557,7 +2607,7 @@ function toonInstalleren() {
       stappen: [
         'Tik in Chrome rechtsboven op het menu <b>⋮</b>',
         'Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>',
-        'Tik op <b>Installeren</b> en open Boeken vanaf je startscherm',
+        'Tik op <b>Installeren</b> en open Uitgelezen vanaf je startscherm',
       ],
       noot: 'Gebruik je Samsung Internet? Tik dan onderin op het menu en kies <b>Pagina toevoegen aan</b> en dan <b>Startscherm</b>.',
     },
@@ -2566,8 +2616,8 @@ function toonInstalleren() {
   app.innerHTML = `
     <section class="welkom">
       <p class="welkom-stap">Eerst even dit</p>
-      <h1>Zet Boeken op je beginscherm</h1>
-      <p>Dan werkt Boeken als een gewone app: met één tik open, ook zonder internet.</p>
+      <h1>Zet Uitgelezen op je beginscherm</h1>
+      <p>Dan werkt Uitgelezen als een gewone app: met één tik open, ook zonder internet.</p>
       <p class="label">Wat voor telefoon heb je?</p>
       <div class="keuzes" id="w-systeem">
         <button class="keuze" data-systeem="ios">iPhone of iPad</button>
@@ -2576,7 +2626,7 @@ function toonInstalleren() {
       <div id="w-uitleg"></div>
       <p class="zacht">Begin daarna in de app op je beginscherm.</p>
       <div class="waarschuwing browser-gevolg">
-        <p><strong>Ga je toch verder in de browser?</strong> Dan bewaart Boeken je boeken alleen in deze browser:</p>
+        <p><strong>Ga je toch verder in de browser?</strong> Dan bewaart Uitgelezen je boeken alleen in deze browser:</p>
         <ul>
           <li>je ziet ze niet terug in de app op je beginscherm;</li>
           <li>Safari wist ze vanzelf als je de site ongeveer een week niet opent;</li>
@@ -2616,7 +2666,8 @@ async function toonWelkom(stap = 1) {
   const lievelingen = profiel.categorieen ?? [];
   const inhoud = {
     1: `
-      <h1>Welkom bij Boeken</h1>
+      <h1>Welkom bij ${tweeKleur('Uit', 'gelezen')}</h1>
+      <p class="welkom-payoff">${PAYOFF}</p>
       <p>Houd bij wat je leest, bewaar je eigen oordeel en krijg tips voor je volgende boek. Alles blijft op je eigen telefoon.</p>
       <label class="veld">Hoe heet je?<input id="w-naam" value="${veilig(profiel.naam)}" placeholder="Je voornaam" autocomplete="given-name" /></label>
       <div class="welkom-foto">
@@ -2714,6 +2765,11 @@ async function toonWelkom(stap = 1) {
 }
 
 // Een rij staafjes: label, staaf naar verhouding, aantal. De grootste staaf is vol.
+// Paginakop in twee kleuren, zoals Uitgelezen: het eerste deel groen (alleen in het nieuwe ontwerp).
+function tweeKleur(groen, rest) {
+  return `<span class="kg">${groen}</span>${rest}`;
+}
+
 function stavenHtml(rijen) {
   const max = Math.max(1, ...rijen.map((r) => r.aantal));
   return `<ul class="staven">${rijen
@@ -2721,7 +2777,7 @@ function stavenHtml(rijen) {
       (r) => `
       <li>
         <span class="staaf-label">${veilig(r.label)}</span>
-        <span class="staaf"><span style="width:${Math.max(2, Math.round((r.aantal / max) * 100))}%"></span></span>
+        <span class="staaf"><span style="width:${Math.max(2, Math.round((r.aantal / max) * 100))}%${r.kleur ? `;--c:${r.kleur}` : ''}"></span></span>
         <span class="staaf-aantal">${r.aantal}${r.extra ? ` <span class="zacht">${r.extra}</span>` : ''}</span>
       </li>`
     )
@@ -2795,7 +2851,7 @@ function statistiekenHtml(st, vanaf) {
       }
 
       <h2 class="stat-kop">Wat je leest</h2>
-      ${stavenHtml(st.perCategorie.map((c) => ({ label: c.categorie, aantal: c.aantal, extra: c.gemiddeld ? `${komma(c.gemiddeld)}★` : '' })))}
+      ${stavenHtml(st.perCategorie.map((c) => ({ label: c.categorie, aantal: c.aantal, kleur: CATEGORIE_KLEUR[c.categorie], extra: c.gemiddeld ? `${komma(c.gemiddeld)}★` : '' })))}
 
       ${
         st.perVorm.length
@@ -2829,20 +2885,29 @@ async function toonProfiel() {
   const gelezen = boeken.filter((b) => b.status === 'Gelezen').length;
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="${terugNaar.href}">‹ ${terugNaar.naam}</a>
+      <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>
     </header>
     <section class="profiel">
       <div class="profiel-kop">
-        <label class="profiel-foto-kiezen" aria-label="Kies een profielfoto">
-          <span id="avatar">${avatarHtml('profiel-groot', profiel, foto, '?')}</span>
-          <input type="file" accept="image/*" id="p-foto" hidden />
-        </label>
+        <div class="avatar-vak">
+          <label class="profiel-foto-kiezen" aria-label="Kies een profielfoto">
+            <span id="avatar">${avatarHtml('profiel-groot', profiel, foto, '?')}</span>
+            <input type="file" accept="image/*" id="p-foto" hidden />
+          </label>
+          ${foto
+            ? `<button class="foto-bewerk" id="p-foto-bewerk" aria-label="Profielfoto wijzigen" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2.2"/></svg></button>`
+            : `<label class="foto-bewerk" for="p-foto" aria-label="Profielfoto toevoegen"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2.2"/></svg></label>`}
+        </div>
+        ${foto ? `<div class="foto-menu" id="foto-menu" hidden>
+          <label class="foto-menu-knop" for="p-foto">Andere foto</label>
+          <button class="foto-menu-knop" data-foto-weg>Weghalen</button>
+        </div>` : ''}
         <div>
           <h1 id="profiel-naam-kop">${veilig(profiel.naam || 'Mijn profiel')}</h1>
           <p class="zacht">${gelezen === 1 ? '1 boek' : `${gelezen} boeken`} gelezen</p>
-          <div class="foto-knoppen">
+          <div class="foto-knoppen naam-nu">
             <label class="link-knop" for="p-foto">${foto ? 'Andere foto' : 'Foto toevoegen'}</label>
-            ${foto ? '<button class="link-knop zacht" id="p-foto-weg">Weghalen</button>' : ''}
+            ${foto ? '<button class="link-knop zacht" data-foto-weg>Weghalen</button>' : ''}
           </div>
         </div>
       </div>
@@ -2982,10 +3047,18 @@ async function toonProfiel() {
     melding('Profielfoto bewaard');
     toonProfiel();
   });
-  document.getElementById('p-foto-weg')?.addEventListener('click', async () => {
-    await bewaarProfielFoto(null);
-    await bewaar();
-    toonProfiel();
+  document.querySelectorAll('[data-foto-weg]').forEach((knop) =>
+    knop.addEventListener('click', async () => {
+      await bewaarProfielFoto(null);
+      await bewaar();
+      toonProfiel();
+    })
+  );
+  // Het potloodje bij de foto: toont of verbergt 'Andere foto' en 'Weghalen'.
+  document.getElementById('p-foto-bewerk')?.addEventListener('click', (e) => {
+    const menu = document.getElementById('foto-menu');
+    menu.hidden = !menu.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!menu.hidden));
   });
 
   // Leesdoel instellen, wijzigen of weghalen.
@@ -3066,6 +3139,7 @@ function nieuwsHtml(b, boeken, gelezen = gelezenNieuws()) {
   return `
     <li${gelezen.has(b.id) ? ' class="gelezen"' : ''}>
       <a class="nieuws-bericht" href="#/nieuws/${encodeURIComponent(b.id)}">
+        <span class="nieuws-beeld" data-nieuws="${veilig(b.id)}" hidden></span>
         <span class="nieuws-kop">${nieuwsKop(b, boeken)}</span>
         <strong>${veilig(b.titel)}</strong>
         <span class="nieuws-tekst">${veilig(b.tekst)}</span>
@@ -3085,6 +3159,73 @@ async function toonNieuws(boeken) {
   vak.innerHTML = `
     <div class="rij-kop"><h2>Boekennieuws</h2><a class="link-knop" href="#/nieuws">Alle nieuws ›</a></div>
     <ul class="nieuws-lijst">${berichten.map((b) => nieuwsHtml(b, boeken, gelezen)).join('')}</ul>`;
+  vulNieuwsBeelden(vak, berichten);
+}
+
+// --- Beeld bij het nieuws (nieuw ontwerp) ---
+// Gaat een bericht over één boek (veld 'boek' in nieuws.json), dan de cover; anders een foto van
+// de schrijver van Wikipedia (vrij te gebruiken, met bronvermelding). Nooit foto's van nieuwssites.
+// Onthouden per bericht; lukte het niet, dan na drie dagen opnieuw proberen.
+const NIEUWS_BEELD_OPNIEUW = 3 * 86400000;
+
+function nieuwsBeeldCache() {
+  try {
+    const c = JSON.parse(lokaal.getItem('nieuwsBeelden') || '{}');
+    return c && typeof c === 'object' ? c : {};
+  } catch {
+    return {};
+  }
+}
+
+async function nieuwsBeeld(b) {
+  const cache = nieuwsBeeldCache();
+  const bewaard = cache[b.id];
+  if (bewaard?.src && veiligeUrl(bewaard.src)) return bewaard;
+  if (bewaard?.mislukt && Date.now() - bewaard.mislukt < NIEUWS_BEELD_OPNIEUW) return null;
+  let beeld = null;
+  const boek = b.boek && typeof b.boek.titel === 'string' ? b.boek : null;
+  if (boek) {
+    const isbn = String(boek.isbn ?? '').replace(/[^0-9X]/gi, '');
+    const { coverUrl } = await zoekCover({ titel: boek.titel, auteurs: boek.auteur ? [String(boek.auteur)] : [], isbn }, { opTitel: true }).catch(() => ({}));
+    if (veiligeUrl(coverUrl)) beeld = { src: coverUrl, soort: 'cover' };
+  }
+  for (const naam of beeld ? [] : (b.schrijvers ?? []).slice(0, 2)) {
+    const info = (await schrijverGegevens(naam).catch(() => null))?.info;
+    if (info?.foto) {
+      beeld = { src: info.foto, soort: 'foto', url: info.url || '' };
+      break;
+    }
+  }
+  const nu = nieuwsBeeldCache();
+  nu[b.id] = beeld ?? { mislukt: Date.now() };
+  // Alleen de berichten van de laatste tijd onthouden.
+  const ids = Object.keys(nu);
+  for (const id of ids.slice(0, Math.max(0, ids.length - 60))) delete nu[id];
+  try {
+    lokaal.setItem('nieuwsBeelden', JSON.stringify(nu));
+  } catch {
+    // Niet erg: dan zoeken we het de volgende keer opnieuw.
+  }
+  return beeld;
+}
+
+function nieuwsBeeldHtml(beeld, groot = false) {
+  const src = veilig(veiligeUrl(beeld.src));
+  return `<img class="nb-${beeld.soort}${groot ? ' nb-groot' : ''}" src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" data-bij-fout="weg" />`;
+}
+
+// Vult de beeldvakjes in een lijst, één voor één (rustig voor Wikipedia en Google).
+async function vulNieuwsBeelden(vak, berichten) {
+  if (!proefAan()) return;
+  for (const b of berichten) {
+    const plek = vak.querySelector(`.nieuws-beeld[data-nieuws="${CSS.escape(b.id)}"]`);
+    if (!plek) continue;
+    const beeld = await nieuwsBeeld(b);
+    if (!beeld || !plek.isConnected) continue;
+    plek.innerHTML = nieuwsBeeldHtml(beeld);
+    plek.hidden = false;
+    plek.closest('.nieuws-bericht')?.classList.add('met-beeld');
+  }
 }
 
 // De nieuwspagina: alle berichten die de app ooit kreeg, per maand.
@@ -3103,8 +3244,8 @@ async function toonNieuwsPagina() {
   }
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="${terugNaar.href}">‹ ${terugNaar.naam}</a>
-      <h1>Boekennieuws</h1>
+      <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>
+      <h1>${tweeKleur('Boeken', 'nieuws')}</h1>
     </header>
     ${
       berichten.length
@@ -3117,6 +3258,7 @@ async function toonNieuwsPagina() {
             .join('')
         : '<p class="leeg">Nog geen nieuws. Elke ochtend komen er nieuwe berichten.</p>'
     }`;
+  vulNieuwsBeelden(app, berichten.slice(0, 30));
 }
 
 // Eén bericht, in het Nederlands in de app, met een knop naar het hele bericht op de website.
@@ -3134,15 +3276,26 @@ async function toonNieuwsBericht(id) {
   const alineas = b.artikel.length ? b.artikel : [b.tekst];
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="#/nieuws">‹ Alle nieuws</a>
+      <a class="terug" href="#/nieuws"><span class="pijl" aria-hidden="true">‹</span> Alle nieuws</a>
     </header>
     <article class="nieuws-artikel">
-      <span class="nieuws-kop">${nieuwsKop(b, boeken)}</span>
+      <figure class="nieuws-figuur" id="nieuws-figuur" hidden></figure>
+      <span class="nieuws-kop">${nieuwsKop(b, boeken)}<span class="naam-proef"> · ${Math.max(1, Math.round(alineas.join(' ').split(/\s+/).length / 200))} min lezen</span></span>
       <h1>${veilig(b.titel)}</h1>
       ${alineas.map((a) => `<p>${veilig(a)}</p>`).join('')}
       <a class="hoofdknop" href="${veilig(b.url)}" target="_blank" rel="noopener">Lees het hele bericht${b.bron ? ` bij ${veilig(b.bron)}` : ''} ↗</a>
       <p class="zacht klein">Dit is een samenvatting in eigen woorden. Het volledige bericht staat op de website van ${veilig(b.bron || 'de bron')}.</p>
     </article>`;
+  if (proefAan()) {
+    nieuwsBeeld(b).then((beeld) => {
+      const fig = document.getElementById('nieuws-figuur');
+      if (!beeld || !fig || nr !== schermNr) return;
+      const bron = beeld.soort === 'foto' ? (veiligeUrl(beeld.url) ? `<a href="${veilig(veiligeUrl(beeld.url))}" target="_blank" rel="noopener">Foto: Wikipedia</a>` : 'Foto: Wikipedia') : '';
+      fig.innerHTML = `<div class="nb-vlak">${nieuwsBeeldHtml(beeld, true)}</div>${bron ? `<figcaption>${bron}</figcaption>` : ''}`;
+      kleurVlakNaarCover(fig.querySelector('.nb-vlak'), fig.querySelector('img'));
+      fig.hidden = false;
+    });
+  }
 }
 
 // --- Boekentips ---
@@ -3421,7 +3574,7 @@ function toonDeelkaart(boek, recensie) {
   laag.addEventListener('click', (e) => e.target === laag && sluit());
 
   let bestand = null;
-  maakDeelkaart(boek, recensie, document.querySelector('#cover-vak img'))
+  maakDeelkaart(boek, recensie, document.querySelector('#cover-vak img'), proefAan() ? `Uitgelezen · ${PAYOFF}` : '')
     .then((blob) => {
       if (!laag.isConnected) return;
       const naam = `${(boek.titel || 'boek').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase() || 'boek'}.jpg`;
@@ -3565,8 +3718,8 @@ async function toonCoversNalopen() {
     </li>`;
   app.innerHTML = `
     <header class="kop">
-      <a class="terug" href="#/instellingen">‹ Instellingen</a>
-      <h1>Covers nalopen</h1>
+      <a class="terug" href="#/instellingen"><span class="pijl" aria-hidden="true">‹</span> Instellingen</a>
+      <h1>${tweeKleur('Covers', ' nalopen')}</h1>
     </header>
     <p class="zacht" id="nalopen-aantal"></p>
     ${
@@ -3641,7 +3794,7 @@ async function toonBoek(id) {
   app.innerHTML = `
     <div class="boek-kop">
       <header class="kop">
-        <a class="terug" href="${terugNaar.href}">‹ ${terugNaar.naam}</a>
+        <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>
         <button class="link-knop deel-knop" id="deel" aria-label="Deel dit boek">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 4-1.4 1.4L13 6.8V15h-2V6.8L9.4 8.4 8 7zM5 11h3v2H7v6h10v-6h-1v-2h3v10H5z" /></svg>
         </button>
@@ -3877,6 +4030,8 @@ async function toonBoek(id) {
     document.querySelectorAll('#statussen .keuze').forEach((k) => k.classList.toggle('actief', k.dataset.s === boek.status));
     // Kobo en boek is alleen handig zolang je het boek nog moet lezen.
     document.getElementById('kobo-blok').hidden = boek.status === 'Gelezen';
+    // Nieuw ontwerp: een gouden legger op de cover zolang je het boek leest.
+    document.getElementById('cover-vak').classList.toggle('leest', boek.status === 'Bezig');
   };
   tekenStatus();
   document.getElementById('statussen').addEventListener('click', async (e) => {
@@ -4181,22 +4336,76 @@ async function wrappedOpenen() {
 }
 // Wat is nieuw terugzien via Instellingen › Over deze app.
 document.addEventListener('click', (e) => {
-  if (e.target.closest('#wat-is-nieuw')) toonWatIsNieuw(lokaal, { app: 'Boeken' });
+  if (e.target.closest('#wat-is-nieuw')) toonWatIsNieuw(lokaal, { app: 'Uitgelezen' });
 });
 // Ook als de app de hele nacht openstond en je hem op 31 december weer voor je haalt.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') wrappedOpenen();
 });
+// Startscherm (nieuw ontwerp): licht, in de achtergrondkleur van de app, zodat de overgang vanaf
+// het lege scherm van iOS niet opvalt. De naam wordt eerst getypt; na zo'n twee seconden schuift UITGELEZEN naar zijn
+// plek bovenin Actueel, terwijl logo, payoff en achtergrond wegvallen: het startscherm wordt de app.
+// Met de Web Animations-functie van de browser (betrouwbaarder op de iPhone dan een CSS-overgang).
+function startschermWeg() {
+  const scherm = document.getElementById('startscherm');
+  if (!scherm) return;
+  if (!proefAan() || !scherm.animate) return scherm.remove();
+  setTimeout(() => {
+    scherm.style.pointerEvents = 'none';
+    scherm.classList.add('gaat');
+    const naam = scherm.querySelector('.st-naam');
+    const doel = document.querySelector('.woordmerk .naam-proef');
+    const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const zacht = 'cubic-bezier(0.4, 0, 0.2, 1)';
+    const duur = 700;
+    const klaar = () => {
+      if (doel) doel.style.opacity = '';
+      scherm.remove();
+    };
+    // Beide namen meten als regel tekst (niet als blok), zodat ze precies op elkaar vallen.
+    const bereik = document.createRange();
+    bereik.selectNodeContents(naam);
+    const a = bereik.getBoundingClientRect();
+    const blok = naam.getBoundingClientRect();
+    const b = doel?.getBoundingClientRect();
+    if (rustig || !b?.height || !a.height) {
+      scherm.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: zacht, fill: 'forwards' }).finished.then(klaar, klaar);
+      return;
+    }
+    // De echte kop blijft even onzichtbaar; de naam van het startscherm vliegt erheen en neemt zijn plek in.
+    doel.style.opacity = '0';
+    const schaal = parseFloat(getComputedStyle(doel).fontSize) / parseFloat(getComputedStyle(naam).fontSize);
+    naam.style.transformOrigin = `${a.left - blok.left}px ${a.top - blok.top}px`;
+    naam.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${schaal})` }], {
+      duration: duur,
+      easing: zacht,
+      fill: 'forwards',
+    });
+    for (const el of scherm.querySelectorAll('.st-logo, .st-payoff')) {
+      el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 300, easing: zacht, fill: 'forwards' });
+    }
+    scherm
+      .animate([{ backgroundColor: getComputedStyle(scherm).backgroundColor }, { backgroundColor: 'transparent' }], {
+        duration: duur - 150,
+        delay: 150,
+        easing: zacht,
+        fill: 'forwards',
+      })
+      .finished.then(klaar, klaar);
+  }, Math.max(0, 2000 - performance.now()));
+}
+
 wrappedOpenen()
   .catch(() => false)
   .then((open) => {
-    if (!open) route();
+    // Het startscherm gaat pas weg als Actueel er staat (dan weet het waar de kop is).
+    Promise.resolve(open ? null : route()).finally(startschermWeg);
     // Wat is nieuw: één keer per ronde, alleen voor wie al boeken heeft, alleen op Actueel,
     // en niet als Boeken Wrapped net vanzelf openging of het welkomstscherm loopt.
     if (open || !moetWatIsNieuwTonen(lokaal)) return;
     setTimeout(async () => {
       if (!['', '#/'].includes(location.hash) || document.querySelector('.wn-laag') || document.body.classList.contains('welkom-bezig')) return;
-      if ((await alleBoeken()).length) toonWatIsNieuw(lokaal, { app: 'Boeken' });
+      if ((await alleBoeken()).length) toonWatIsNieuw(lokaal, { app: 'Uitgelezen' });
     }, 1200);
   });
 

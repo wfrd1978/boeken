@@ -56,6 +56,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - ~~**Zoekveld boven het toetsenbord**~~ (28 nov): overgenomen uit de boeken-app, daar getest en klaar.
 
+- ~~**Boeken Wrapped**~~ (4 dec): overgenomen uit de boeken-app, getest en klaar.
+
 ## Wekelijkse taak
 
 'Wekelijkse tips app Boeken' (zaterdag 07:12, Amsterdamse tijd) maakt elke week een nieuwe algemene `public/tips.json`. De opdracht staat in de account bij Routines. Is de bouwsessie weg: de taak opzoeken (list_triggers), opnieuw aan een nieuwe sessie met deze repository koppelen en een proefrun doen.

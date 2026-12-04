@@ -58,4 +58,5 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 | 4 dec 2026 | Tipkaarten even hoog zonder leeg vak bovenin (schrijvers op één regel, 'e.a.' bij meer dan twee), zoals in de boeken-app |
 | 4 dec 2026 | Titel 'Actueel' met datum en groet bovenaan de startpagina weggehaald, zoals in de boeken-app |
 | 4 dec 2026 | Tips wisselen bij elke keer openen (willekeurige greep uit de best passende 16, betere tips meer kans), ook in de rij Nieuw in Kobo Plus |
+| 4 dec 2026 | Actueel inrichten en Wat is nieuw, zoals in de boeken-app (en de Kijkwijzer): blokken aan/uit en slepen onderaan Actueel (`actueelBlokken` via `lokaal`, ook in de backup); Wat is nieuw één keer per ronde voor wie al boeken heeft (niet tijdens het welkomstscherm), terug te zien via Instellingen › Over deze app. Controle 4 dec: alle eerdere updates van de boeken-app zitten ook in deze app; verschillen zijn bewust (eigen database, sleutel, Kobo Plus, welkomstscherm, geen recensiehulp) |
 | 28 nov 2026 | Zoeken in de lijst: het zoekveld blijft boven het toetsenbord staan (zelfde aanpassing als in de boeken-app) |

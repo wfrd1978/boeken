@@ -1229,10 +1229,10 @@ function startHtml(boeken, naam) {
                </div>
              </div>`
       }
+      <section class="nieuws" id="nieuws-rij" hidden></section>
       ${rijHtml('Onlangs gelezen', gelezen, 'Gelezen')}
       <section class="rij" id="tips-rij" hidden></section>
       ${rijHtml('Wil ik lezen', wil, 'Wil ik lezen')}
-      <section class="nieuws" id="nieuws-rij" hidden></section>
     </section>`;
 }
 
@@ -2995,7 +2995,7 @@ async function toonProfiel() {
 
 // --- Boekennieuws ---
 
-const NIEUWS_ZICHTBAAR = 3;
+const NIEUWS_ZICHTBAAR = 2;
 
 function nieuwsDatum(iso) {
   const d = new Date(`${iso}T12:00:00`);

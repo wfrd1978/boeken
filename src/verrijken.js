@@ -2,6 +2,7 @@
 // Titel en auteur uit de lijst blijven altijd zoals ze zijn ingevuld.
 import { db } from './db.js';
 import { lokaal } from './lokaal.js';
+import { vertaalNaarNl, lijktEngels, VertaalPauze } from './vertalen.js';
 import { zoekBijpassend, zoekCover, zoekWerk, zoekSynopsis, TijdelijkeFout, googleStand, haalPlaatje, googleId } from './zoeken.js';
 
 const AANVULLEN = ['isbn', 'werk', 'coverUrl', 'uitgever', 'jaar', 'paginas', 'taal', 'synopsis'];
@@ -157,7 +158,7 @@ export async function verrijkAlles() {
   }
   // De synopsis kijkt zelf of er vandaag nog Google-vragen over zijn.
   // Daarna de synopsis bij boeken die er nog geen hebben, en dan de covers als plaatje vastleggen.
-  vulSynopsisAan().finally(legCoversVanzelfVast);
+  vulSynopsisAan().then(vertaalSynopsissen).finally(legCoversVanzelfVast);
 }
 
 // --- Synopsis ---
@@ -173,7 +174,8 @@ async function vulSynopsisAan() {
   try {
     // Elke keer in een andere volgorde, zodat een paar lastige boeken de rest niet ophouden.
     // Boeken met een Google-cover eerst: die kunnen rechtstreeks, ook bij een storing in het zoeken.
-    const zonder = schud(await db.boeken.filter((b) => b.synopsis === undefined).toArray()).sort(
+    // Ook boeken waar eerder niets gevonden werd, één keer opnieuw: nu met de oorspronkelijke uitgave erbij.
+    const zonder = schud(await db.boeken.filter((b) => b.synopsis === undefined || (b.synopsis === '' && !b.origineelGeprobeerd)).toArray()).sort(
       (a, b) => Boolean(googleId(b.coverUrl)) - Boolean(googleId(a.coverUrl))
     );
     let totaal = zonder.length;
@@ -210,7 +212,10 @@ async function vulSynopsisAan() {
       const synopsis = poging.uitkomst;
       if (mijnGeneratie !== generatie) return;
       await db.boeken.where('id').equals(boek.id).modify((b) => {
-        if (b.synopsis === undefined && b.titel === boek.titel && b.toegevoegdOp === boek.toegevoegdOp) b.synopsis = synopsis;
+        if ((b.synopsis === undefined || b.synopsis === '') && b.titel === boek.titel && b.toegevoegdOp === boek.toegevoegdOp) {
+          b.synopsis = synopsis;
+          b.origineelGeprobeerd = true;
+        }
       });
       klaar += 1;
       luisteraar({ soort: 'synopsis', klaar, totaal });
@@ -220,6 +225,40 @@ async function vulSynopsisAan() {
     if (zonder.length) luisteraar({ soort: 'synopsis', klaar, totaal, gestopt: gestopt || klaar < totaal, laatsteFout, googleOp });
   } finally {
     synopsisBezig = false;
+  }
+}
+
+// Engelse synopsissen vertalen naar het Nederlands (gratis vertaaldienst, met een daglimiet).
+// De vertaling vervangt de Engelse tekst; 'synopsisVertaald' onthoudt dat, voor het regeltje
+// 'Automatisch vertaald' op de boekpagina. Lukt het vandaag niet meer, dan morgen verder.
+let vertalenBezig = false;
+export async function vertaalSynopsissen() {
+  if (vertalenBezig || !navigator.onLine) return;
+  vertalenBezig = true;
+  const mijnGeneratie = generatie;
+  try {
+    const engels = await db.boeken.filter((b) => typeof b.synopsis === 'string' && !b.synopsisVertaald && lijktEngels(b.synopsis)).toArray();
+    for (const boek of engels) {
+      if (mijnGeneratie !== generatie) return;
+      let nl;
+      try {
+        nl = await vertaalNaarNl(boek.synopsis, lokaal);
+      } catch (fout) {
+        if (fout instanceof VertaalPauze) return;
+        continue;
+      }
+      if (!nl) continue;
+      await db.boeken.where('id').equals(boek.id).modify((b) => {
+        if (b.synopsis === boek.synopsis) {
+          b.synopsis = nl;
+          b.synopsisVertaald = true;
+        }
+      });
+      luisteraar({ soort: 'vertaald', id: boek.id });
+      await wacht(PAUZE);
+    }
+  } finally {
+    vertalenBezig = false;
   }
 }
 

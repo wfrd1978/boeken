@@ -56,4 +56,5 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 | 4 dec 2026 | Geen flits meer bij wisselen van pagina (eerst het nieuwe scherm, dan pas naar boven); tipkaarten in een zachte tint van hun genrekleur, zoals in de boeken-app |
 | 4 dec 2026 | Zelfde veiligheidsverbeteringen als de boeken-app: adrescontrole op bewaarde tipcovers en de cover-kiezer, geen SVG uit backups, grootte-grens voor backup (300 MB) en Excel (10 MB); ongebruikte opmaak opgeruimd |
 | 4 dec 2026 | Tipkaarten even hoog zonder leeg vak bovenin (schrijvers op één regel, 'e.a.' bij meer dan twee), zoals in de boeken-app |
+| 4 dec 2026 | Titel 'Actueel' met datum en groet bovenaan de startpagina weggehaald, zoals in de boeken-app |
 | 28 nov 2026 | Zoeken in de lijst: het zoekveld blijft boven het toetsenbord staan (zelfde aanpassing als in de boeken-app) |

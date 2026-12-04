@@ -567,14 +567,6 @@ function maakVeegbaar(lijst, onVerwijder) {
 
 // --- Startscherm: zoals de voorpagina van een nieuwsapp ---
 
-function groet(naam) {
-  const uur = new Date().getHours();
-  const tijd = uur < 6 ? 'Goedenacht' : uur < 12 ? 'Goedemorgen' : uur < 18 ? 'Goedemiddag' : 'Goedenavond';
-  const deel = naam ? `${tijd}, ${naam}` : tijd;
-  const datum = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-  return { deel, datum };
-}
-
 function heldHtml(b) {
   const src = coverSrc(b);
   return `
@@ -1196,8 +1188,7 @@ async function toonKoboCheck() {
   });
 }
 
-function startHtml(boeken, naam) {
-  const { deel, datum } = groet(naam);
+function startHtml(boeken) {
   const nu = boeken.filter((b) => b.status === 'Bezig');
   const gelezen = boeken
     .filter((b) => b.status === 'Gelezen')
@@ -1209,10 +1200,6 @@ function startHtml(boeken, naam) {
     .slice(0, 12);
   return `
     <section class="start">
-      <div class="start-titel">
-        <h2>Actueel</h2>
-        <p>${veilig(datum)} · ${veilig(deel)}</p>
-      </div>
       ${inSafari() ? safariHtml() : ''}
       ${moetHerinneren() ? herinneringHtml() : ''}
       ${jaarKaartHtml(boeken)}
@@ -1260,7 +1247,7 @@ async function toonLijst(pagina = 'start') {
             : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" /></svg>'
       }</a>
     </header>
-    ${boeken.length ? startHtml(boeken, profiel.naam) : `${inSafari() ? safariHtml() : ''}${leeg}`}
+    ${boeken.length ? startHtml(boeken) : `${inSafari() ? safariHtml() : ''}${leeg}`}
   `;
     if (!boeken.length) return;
   document.getElementById('jaar-later')?.addEventListener('click', (e) => {

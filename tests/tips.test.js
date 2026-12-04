@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ordenTips, smaak } from '../src/tips.js';
+import { ordenTips, smaak, kiesMetToeval } from '../src/tips.js';
 
 describe('tips ordenen naar smaak', () => {
   const tips = [
@@ -51,5 +51,23 @@ describe('tips voor Kobo Plus', () => {
   it('herkent de soort koboplus en maakt een onbekende soort gewoon nieuw', () => {
     expect(normaliseerTip({ id: 'k', titel: 'Boek', soort: 'koboplus' }).soort).toBe('koboplus');
     expect(normaliseerTip({ id: 'k', titel: 'Boek', soort: 'raar' }).soort).toBe('nieuw');
+  });
+});
+
+describe('kiesMetToeval', () => {
+  const lijst = Array.from({ length: 20 }, (_, i) => i);
+  it('kiest het gevraagde aantal, zonder dubbele, uit de bovenste helft', () => {
+    const k = kiesMetToeval(lijst, 8);
+    expect(k).toHaveLength(8);
+    expect(new Set(k).size).toBe(8);
+    expect(Math.max(...k)).toBeLessThan(16);
+  });
+  it('geeft bij een andere toevalsreeks een andere greep', () => {
+    let a = 0.1;
+    let b = 0.9;
+    expect(kiesMetToeval(lijst, 8, () => (a = (a * 7.3) % 1))).not.toEqual(kiesMetToeval(lijst, 8, () => (b = (b * 3.7) % 1)));
+  });
+  it('werkt ook met minder tips dan gevraagd', () => {
+    expect(kiesMetToeval([1, 2, 3], 8).sort()).toEqual([1, 2, 3]);
   });
 });

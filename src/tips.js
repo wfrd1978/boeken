@@ -76,6 +76,24 @@ export function ordenTips(tips, score) {
     .map(({ t }) => t);
 }
 
+// Steeds een andere greep: uit de best passende tips (de bovenste helft van de rangorde)
+// kiest de app er willekeurig een paar, waarbij beter passende tips meer kans hebben.
+// Zo zie je bij elke keer openen iets anders, maar blijven de tips bij je smaak passen.
+export function kiesMetToeval(geordend, aantal, rnd = Math.random) {
+  const pool = geordend.slice(0, Math.max(aantal * 2, aantal));
+  const gewicht = pool.map((_, i) => 1 / (i + 3));
+  const gekozen = [];
+  while (gekozen.length < aantal && pool.length) {
+    const totaal = gewicht.reduce((s, g) => s + g, 0);
+    let r = rnd() * totaal;
+    let i = 0;
+    while (i < pool.length - 1 && r >= gewicht[i]) r -= gewicht[i++];
+    gekozen.push(pool.splice(i, 1)[0]);
+    gewicht.splice(i, 1);
+  }
+  return gekozen;
+}
+
 // Een tip uit tips.json (of uit een backup) in een vaste, veilige vorm. Klopt de kern niet
 // (geen id of titel), dan valt hij weg; rare velden worden leeg. Zo kan één verkeerde tip
 // het startscherm nooit laten vastlopen.
@@ -135,10 +153,13 @@ export async function tipsUitArchief(boeken, { lievelingen = [], koboPlus = fals
     .slice(0, MAX_BEKEKEN)
     .map(normaliseerTip)
     .filter((t) => t && !reacties[t.id] && !vindDubbel(t, boeken));
-  return ordenTips(
-    open.filter((t) => (t.soort === 'koboplus') === koboPlus),
-    smaak(reacties, boeken, lievelingen)
-  ).slice(0, MAX_ZICHTBAAR);
+  return kiesMetToeval(
+    ordenTips(
+      open.filter((t) => (t.soort === 'koboplus') === koboPlus),
+      smaak(reacties, boeken, lievelingen)
+    ),
+    MAX_ZICHTBAAR
+  );
 }
 
 // Haalt de nieuwste ronde op en bewaart nieuwe of verbeterde tips (bijvoorbeeld met een cover).

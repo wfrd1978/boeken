@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 5 dec 2026 | Nieuwsartikel: ook de cover staat klein naast de eerste alinea, zoals de schrijversfoto (de brede cover bovenaan is teruggedraaid) |
 | 5 dec 2026 | Wat is nieuw altijd terug te lezen, zoals in de boeken-app: knop bovenaan Instellingen, pagina met alle vernieuwingen per maand (december en november), door te bladeren in het bekende venster |
 | 5 dec 2026 | Nieuwsartikel zoals in de boeken-app: cover breed bovenaan op een vervaagde achtergrond, schrijversfoto klein naast de eerste alinea |
 | 5 dec 2026 | Wrapped rijker, zoals in de boeken-app: kaarten voor stapelhoogte, eerste en laatste boek, genre-race, dunste boek, leesleeftijd en een quiz; kaarten zonder genoeg gegevens vallen weg |

@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Wat is nieuw, ronde 2026-12 aangevuld met 'Meer rond elk boek' en 'Deel een mooie passage' (zelfde bestand als de boeken-app) |
 | 2026-12-05 | Startscherm, overgenomen uit de boeken-app: in het logo slaat een bladzijde om, daarna is de gouden legger te zien (SVG-animatie, niet bij 'beweging beperken') |
 | 2026-12-05 | Fout hersteld (ook in de boeken-app): in het aantekeningen-overzicht deden Bewaren en Annuleren niets na Wijzig |
 | 2026-12-05 | Aantekeningen, overgenomen uit de boeken-app: Deel en Wijzig als ronde icoonknopjes; verwijderen door naar links te vegen met 'Ongedaan maken'; prullenbakje alleen zonder touchscreen |

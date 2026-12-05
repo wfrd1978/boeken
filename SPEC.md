@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Fout hersteld (ook in de boeken-app): in het aantekeningen-overzicht deden Bewaren en Annuleren niets na Wijzig |
 | 2026-12-05 | Aantekeningen, overgenomen uit de boeken-app: Deel en Wijzig als ronde icoonknopjes; verwijderen door naar links te vegen met 'Ongedaan maken'; prullenbakje alleen zonder touchscreen |
 | 2026-12-05 | Instellingen: Bibliotheek inklapbaar (Aan/Uit in de kop); nieuw blok Welkomstscherm met knop 'Welkomstscherm opnieuw' (zet `welkomKlaar` uit; antwoorden blijven ingevuld, boeken blijven staan) |
 | 2026-12-05 | Aantekeningen-overzicht, overgenomen uit de boeken-app: 'Om te onthouden' weg; sorteren op Nieuwste eerst / Schrijver / Serie / Titel (A-Z), bewaard via `lokaal` (`boeken:aantSortering`) |

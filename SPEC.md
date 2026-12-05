@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Schrijverstekst: *woorden* tussen sterretjes vetgedrukt; overgenomen uit de boeken-app |
 | 2026-12-05 | Engelse schrijverstekst bij het bekijken vertaald (MyMemory, teller via `lokaal`), bewaard als `info.tekstNl`; overgenomen uit de boeken-app |
 | 2026-12-05 | Schrijversinformatie op de achtergrond aanvullen (`schrijversAanvullen`), zonder tekst of foto elke week opnieuw; overgenomen uit de boeken-app |
 | 2026-12-05 | Letterbalk A–Z/# zoals Contacten (`src/alfabet.js`), overgenomen uit de boeken-app |

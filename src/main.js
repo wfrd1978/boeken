@@ -60,7 +60,7 @@ import { deelTekst, deelBoek, deelBeeld, tipBericht, passageBericht } from './de
 import { isKoboLink, titelUitKoboLink } from './kobolink.js';
 import { bekendeReeksen, delenInLijst, leesDeel, reeksOpNaam, reeksTekst, volgendDeel } from './reeks.js';
 import { reeksLijst, vulReeksenAan } from './reekslijst.js';
-import { filmsVoorBoek, schrijverGegevens, schrijverFotos, andereBoeken, schrijversAanvullen, nederlandseTekst } from './schrijver.js';
+import { filmsVoorBoek, schrijverGegevens, schrijverFotos, andereBoeken, schrijversAanvullen, nederlandseTekst, vetgedrukt } from './schrijver.js';
 import { schrijversUit, sorteerSchrijvers, SCHRIJVER_SORTERINGEN } from './schrijvers.js';
 import { haalNieuws, nieuwsArchief, ordenNieuws, overMijnSchrijver } from './nieuws.js';
 import { veilig, veiligeUrl } from './veilig.js';
@@ -3853,7 +3853,7 @@ async function toonSchrijver(naam) {
   const tekst = await nederlandseTekst(naam, info, lokaal);
   if (nr !== schermNr) return;
   document.getElementById('sp-tekst').innerHTML = `
-    <p>${veilig(tekst.tekst)}</p>
+    <p>${vetgedrukt(tekst.tekst, veilig)}</p>
     ${tekst.vertaald ? '<p class="zacht vertaald">Automatisch vertaald uit het Engels</p>' : ''}
     ${info.url ? `<a class="link-knop" href="${veilig(info.url)}" target="_blank" rel="noopener">Meer over ${veilig(naam)} ↗</a>` : ''}`;
 }
@@ -4949,7 +4949,7 @@ async function toonBoek(id) {
         <span class="schrijver-foto">${veilig(initialen(info.naam))}${foto ? `<img src="${veilig(foto)}" alt="" loading="lazy" data-bij-fout="weg" />` : ''}</span>
         <div>
           <strong>${veilig(info.naam)}</strong>
-          <p class="schrijver-tekst">${veilig(tekst.tekst)}</p>
+          <p class="schrijver-tekst">${vetgedrukt(tekst.tekst, veilig)}</p>
           <a class="link-knop" href="${schrijverHref(naam)}">Alles van deze schrijver ›</a>
         </div>
       </div>`;

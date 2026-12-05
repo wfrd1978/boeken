@@ -58,6 +58,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - ~~**Boeken Wrapped**~~ (4 dec): overgenomen uit de boeken-app, getest en klaar.
 
+- ~~**Wrapped rijker**~~ (5 dec): overgenomen uit de boeken-app, daar getest en goed: stapelhoogte, eerste en laatste boek, genre-race, dunste boek, leesleeftijd en quiz.
+
 - ~~**Startpagina Actueel en pagina Boeken**~~ (4 dec): overgenomen uit de boeken-app, getest en klaar.
 
 - ~~**Nieuw ontwerp en naam 'Uitgelezen'**~~ (5 dec): overgenomen uit de boeken-app, daar getest en goed. Archivo-letter (zelf gehost), kop UITGELEZEN met 'Uit' in groen, covers als boeken, gouden legger, groen-zwarte koppen, nieuwe profielpagina met potloodje op de foto, startscherm met getypte naam, nieuws met beeld, 'Net uit', grote terugknop. Naam op het beginscherm Uitgelezen; welkomstscherm met de payoff 'Boek uit, het verhaal blijft.'. De klasse `proef` op de pagina zet het ontwerp aan (`public/thema.js`), er is geen proefknop.

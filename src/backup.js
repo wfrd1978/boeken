@@ -68,6 +68,14 @@ async function fotoAlsTekst() {
   return foto instanceof Blob ? blobNaarTekst(foto) : null;
 }
 
+// Zelf gekozen schrijversfoto's als tekst (data:image/…), per schrijver.
+async function schrijverFotosAlsTekst() {
+  const alle = (await db.instellingen.get('schrijverFotosEigen'))?.waarde ?? {};
+  const uit = {};
+  for (const [k, foto] of Object.entries(alle)) if (foto instanceof Blob) uit[k] = await blobNaarTekst(foto);
+  return Object.keys(uit).length ? uit : null;
+}
+
 export async function maakBackupBestand() {
   const boeken = await db.boeken.toArray();
   const metCovers = await Promise.all(
@@ -87,6 +95,7 @@ export async function maakBackupBestand() {
     tipArchief: (await db.instellingen.get('tipArchief'))?.waarde ?? null,
     nieuwsArchief: (await db.instellingen.get('nieuwsArchief'))?.waarde ?? null,
     leesrapporten: (await db.instellingen.get('leesrapporten'))?.waarde ?? null,
+    schrijverFotos: await schrijverFotosAlsTekst(),
     voorkeuren: leesVoorkeuren(),
   };
   const datum = nu.toISOString().slice(0, 10);
@@ -261,6 +270,14 @@ export async function zetBackupTerug(inhoud) {
   const nieuws = Array.isArray(inhoud.nieuwsArchief) ? inhoud.nieuwsArchief.map(normaliseerBericht).filter(Boolean) : null;
   const foto =
     typeof inhoud.profielFoto === 'string' && inhoud.profielFoto.startsWith('data:image/') ? await tekstNaarBlob(inhoud.profielFoto) : null;
+  // Zelf gekozen schrijversfoto's: alleen echte ingebakken plaatjes, met een gewone naam als sleutel.
+  let schrijverFotos = null;
+  if (inhoud.schrijverFotos && typeof inhoud.schrijverFotos === 'object' && !Array.isArray(inhoud.schrijverFotos)) {
+    schrijverFotos = {};
+    for (const [k, v] of Object.entries(inhoud.schrijverFotos)) {
+      if (k.length <= 200 && typeof v === 'string' && v.startsWith('data:image/')) schrijverFotos[k] = await tekstNaarBlob(v);
+    }
+  }
   // Werk op de achtergrond (covers, synopsis) eerst stoppen: dat hoort bij de oude lijst.
   stopAchtergrond();
   await db.transaction('rw', db.boeken, db.instellingen, async () => {
@@ -277,6 +294,8 @@ export async function zetBackupTerug(inhoud) {
     if (nieuws) await db.instellingen.put({ sleutel: 'nieuwsArchief', waarde: nieuws });
     // Een backup zonder maand- en jaaranalyses laat de huidige staan.
     if (rapporten) await db.instellingen.put({ sleutel: 'leesrapporten', waarde: rapporten });
+    // Een backup zonder schrijversfoto's laat de huidige staan.
+    if (schrijverFotos) await db.instellingen.put({ sleutel: 'schrijverFotosEigen', waarde: schrijverFotos });
   });
   zetVoorkeuren(inhoud.voorkeuren);
   try {

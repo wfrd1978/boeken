@@ -106,6 +106,8 @@ import {
   opVoortgang,
   aantalTeVerrijken,
   zonderCoverOpnieuw,
+  aantalZonderSchrijver,
+  vulSchrijversAan,
   coverTelling,
   coverStand,
   synopsisTelling,
@@ -1897,7 +1899,7 @@ async function toonInstellingen() {
       <div id="terugzet-vak"></div>
       <details class="uitleg">
         <summary>Hoe werkt het en wat zit erin?</summary>
-        <p>Je boeken staan alleen op deze telefoon. Bewaar regelmatig een backup in iCloud Drive: kies in het deelmenu <b>Bewaar in Bestanden</b>.</p>
+        <p>Je boeken staan alleen op deze telefoon. Tik op Backup maken en kies in het deelmenu <b>Bewaar in Bestanden</b> en dan iCloud Drive. De telefoon onthoudt de map, dus de volgende keer gaat het in twee tikken.</p>
         <div class="verhuis" id="verhuis"></div>
       </details>
     </section>
@@ -1933,6 +1935,10 @@ async function toonInstellingen() {
       <p class="verrijk-status" id="verrijk-status" hidden></p>
       <button class="tweede-knop" id="covers-opnieuw" hidden>Zoek opnieuw naar ontbrekende covers</button>
       <a class="tweede-knop" id="covers-nalopen" href="#/covers" hidden>Covers zelf nalopen</a>
+      <div id="schrijvers-vak" hidden>
+        <p class="zacht klein" id="schrijvers-telling"></p>
+        <button class="tweede-knop" id="schrijvers-aanvullen">Zoek de ontbrekende schrijvers</button>
+      </div>
       <button class="link-knop" id="bronnen-test">Test de verbinding met de boekenbronnen</button>
       <p class="zacht" id="bronnen-uitslag"></p>
       </details>
@@ -1998,34 +2004,70 @@ async function toonInstellingen() {
     melding(profiel.bieb ? 'Bij elk boek staat nu Leen bij de bibliotheek' : 'Bibliotheek uitgezet');
   });
 
-  // Stap 1: bestand klaarmaken. Stap 2: bewaren. iOS wil dat het deelmenu
-  // direct na een tik opent, daarom twee tikken in plaats van één.
+  // Het deelmenu van de iPhone opent alleen direct na een tik. Daarom maakt de app de backup
+  // al klaar zodra dit scherm opent; dan is één tik genoeg. Is hij nog niet klaar, dan eerst
+  // klaarmaken en daarna nog een tik.
   const maakKnop = document.getElementById('backup-maken');
   let bestand = null;
+  // Wat op dit scherm kan veranderen en in de backup gaat (weergave en andere keuzes) staat in
+  // de voorkeuren. Alleen als die veranderen, wordt de backup opnieuw klaargemaakt: met veel
+  // covers is dat zwaar werk.
+  const ONBELANGRIJK = ['tipCovers', 'tipCovers2', 'coverVastGeprobeerd', 'googleTeller'].map((k) => `boeken:${k}`);
+  const vingerafdruk = () => {
+    try {
+      // Alleen de eigen voorkeuren (boeken:…), niet die van de andere app op hetzelfde adres.
+      return JSON.stringify(Object.entries(localStorage).filter(([k]) => k.startsWith('boeken:') && !ONBELANGRIJK.includes(k)).sort());
+    } catch {
+      return '';
+    }
+  };
+  let klaarVoor = '';
+  const klaarmaken = () => (
+    (klaarVoor = vingerafdruk()),
+    maakBackupBestand().then(
+      (b) => (bestand = b),
+      () => (bestand = null)
+    )
+  );
+  if (aantal) klaarmaken();
+  // Verandert er iets op dit scherm (weergave, profiel…), dan een verse backup klaarmaken,
+  // zodat dat er ook in zit.
+  let backupTimer;
+  const stop = new AbortController();
+  const verversBackup = (e) => {
+    if (nr !== schermNr) return stop.abort();
+    if (!aantal || e.target.closest?.('#backup-blok')) return;
+    clearTimeout(backupTimer);
+    backupTimer = setTimeout(() => {
+      if (nr !== schermNr || maakKnop.disabled || vingerafdruk() === klaarVoor) return;
+      bestand = null;
+      maakKnop.textContent = 'Backup maken';
+      klaarmaken();
+    }, 800);
+  };
+  app.addEventListener('click', verversBackup, { signal: stop.signal });
+  app.addEventListener('change', verversBackup, { signal: stop.signal });
   maakKnop.addEventListener('click', async () => {
     if (!bestand) {
       maakKnop.disabled = true;
       maakKnop.textContent = 'Backup klaarmaken…';
-      try {
-        bestand = await maakBackupBestand();
-      } catch {
-        bestand = null;
-        maakKnop.disabled = false;
+      await klaarmaken();
+      maakKnop.disabled = false;
+      if (!bestand) {
         maakKnop.textContent = 'Backup maken';
         melding('Backup klaarmaken lukte niet. Probeer het nog eens.');
         return;
       }
-      maakKnop.disabled = false;
       maakKnop.textContent = `Bewaar backup (${aantal} ${aantal === 1 ? 'boek' : 'boeken'})`;
       return;
     }
     try {
       if (await bewaarBackup(bestand)) {
-        // Volgende keer weer een verse backup maken.
-        bestand = null;
         maakKnop.textContent = 'Backup maken';
         document.getElementById('backup-status').textContent = backupTekst();
         melding('Backup bewaard');
+        bestand = null;
+        klaarmaken(); // een verse voor de volgende keer
       }
     } catch {
       melding('Bewaren lukte niet. Probeer het nog eens.');
@@ -2070,6 +2112,21 @@ async function toonInstellingen() {
   if (telling.totaal && !zonder && !syn.open && !(await aantalTeVerrijken())) {
     document.getElementById('covers-blok').open = false;
     document.getElementById('covers-samen').textContent = 'Alles binnen ✓';
+  }
+  // Boeken zonder schrijver ('Onbekende auteur'): alleen dat lege veld wordt aangevuld.
+  const zonderSchrijver = await aantalZonderSchrijver();
+  if (zonderSchrijver) {
+    document.getElementById('schrijvers-vak').hidden = false;
+    document.getElementById('covers-blok').open = true;
+    document.getElementById('covers-samen').textContent = '';
+    document.getElementById('schrijvers-telling').textContent = `${zonderSchrijver === 1 ? '1 boek heeft' : `${zonderSchrijver} boeken hebben`} geen schrijver. De app zoekt hem op (op ISBN of op precies dezelfde titel) en vult alleen dat lege veld in. Maak voor de zekerheid eerst een backup.`;
+    document.getElementById('schrijvers-aanvullen').addEventListener('click', async (e) => {
+      const knop = e.currentTarget;
+      knop.disabled = true;
+      const uit = await vulSchrijversAan(({ klaar, totaal }) => (knop.textContent = `Bezig… ${klaar} van ${totaal}`));
+      knop.textContent = uit.gevonden ? `✓ Bij ${uit.gevonden} van de ${uit.totaal} boeken gevonden` : 'Geen schrijvers gevonden';
+      melding(uit.gevonden ? `Schrijver aangevuld bij ${uit.gevonden} ${uit.gevonden === 1 ? 'boek' : 'boeken'}` : 'Geen schrijvers gevonden');
+    });
   }
   opnieuw.addEventListener('click', async () => {
     opnieuw.disabled = true;
@@ -3647,7 +3704,7 @@ async function toonProfiel() {
         </div>` : ''}
         <div>
           <h1 id="profiel-naam-kop">${veilig(profiel.naam || 'Mijn profiel')}</h1>
-          <p class="zacht">${gelezen === 1 ? '1 boek' : `${gelezen} boeken`} gelezen</p>
+          <p class="zacht">${gelezen === 1 ? '1 boek' : `${gelezen} boeken`} gelezen${(() => { const vijf = boeken.filter((b) => b.sterren === 5).length; return vijf ? ` · ${vijf} met vijf sterren` : ''; })()}</p>
           <div class="foto-knoppen naam-nu">
             <label class="link-knop" for="p-foto">${foto ? 'Andere foto' : 'Foto toevoegen'}</label>
             ${foto ? '<button class="link-knop zacht" data-foto-weg>Weghalen</button>' : ''}

@@ -212,6 +212,7 @@ export function schoonProfiel(p) {
   if (Array.isArray(p.categorieen)) profiel.categorieen = p.categorieen.filter((x) => CATEGORIEEN.includes(x));
   if (typeof p.ereader === 'boolean') profiel.ereader = p.ereader;
   if (typeof p.koboPlus === 'boolean') profiel.koboPlus = p.koboPlus;
+  if (typeof p.bieb === 'boolean') profiel.bieb = p.bieb;
   return profiel;
 }
 

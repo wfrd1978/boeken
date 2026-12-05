@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Knop Boeken opent de laatst gebruikte weergave (Boeken of Schrijvers). Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Ontbrekende schrijvers aanvullen (KB, alleen lege velden), backup in één tik, vijfsterrenboeken in de profielkop, `bieb` in de backup. Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Leesdoel: twee omrekeningen (per maand en bladzijden per dag), per week weggelaten. Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Leesdoel: in januari één keer de vraag naar een nieuw doel (`boeken:leesdoelGevraagd` via `lokaal`), omgerekend naar per maand, per week en bladzijden per dag, met aanmoediging; ook op het profiel. Overgenomen uit de boeken-app, ter test. |

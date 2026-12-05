@@ -1,6 +1,6 @@
 import { lokaal } from './lokaal.js';
 import { maakDeelkaart } from './deelkaart.js';
-import { moetWatIsNieuwTonen, toonWatIsNieuw } from './watisnieuw.js';
+import { moetWatIsNieuwTonen, toonWatIsNieuw, archief, archiefHtml, uitgaveNaam } from './watisnieuw.js';
 import { maakInrichten, inrichtenHtml, koppelInrichten } from './inrichten.js';
 import { wrappedKaarten, maakWrappedAfbeelding, wrappedVanzelf, tegelTekst, LEESCITAAT } from './wrapped.js';
 import { kleurVlakNaarCover } from './kleur.js';
@@ -1639,7 +1639,6 @@ function overDezeAppHtml() {
       <details class="inklap">
       <summary><h2>Over deze app</h2></summary>
       <div class="payoff-blok"><p class="payoff-naam"><span class="kg">Uit</span>gelezen</p><p class="payoff">Boek <span class="kg">uit</span>, het verhaal blijft.</p></div>
-      <button class="link-knop blok-link" id="wat-is-nieuw">Wat is nieuw</button>
       <details>
         <summary>Waar staan mijn gegevens?</summary>
         <p>Alles wat je invult staat alleen op deze telefoon, in de app op je beginscherm: je boeken, covers, sterren, recensies, je profiel en je foto. Er is geen account en geen server. Niemand anders kan erbij, ook de maker van de app niet.</p>
@@ -1699,6 +1698,12 @@ async function toonInstellingen() {
       <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>
       <h1>${tweeKleur('In', 'stellingen')}</h1>
     </header>
+
+    <a class="wn-ingang" href="#/watisnieuw">
+      <i aria-hidden="true">✦</i>
+      <span><strong>Wat is nieuw</strong><small>Alle vernieuwingen in de app, maand voor maand</small></span>
+      <b aria-hidden="true">›</b>
+    </a>
 
     <section class="blok" id="backup-blok">
       <div class="blok-kop"><h2>Backup</h2><span class="zacht" id="backup-status">${backupTekst()}</span></div>
@@ -4342,7 +4347,7 @@ async function route({ naarBoven = false } = {}) {
   if (location.hash !== '#/instellingen' && (await moetWelkom())) return toonWelkom();
   mijnProfiel = await haalProfiel();
   const boekId = location.hash.match(/^#\/boek\/(\d+)$/);
-  const plek = { '#/toevoegen': 'toevoegen', '#/toevoegen/boek': 'toevoegen', '#/meerdere': 'toevoegen', '#/instellingen': 'instellingen', '#/covers': 'instellingen', '#/zoek': 'boeken', '#/boeken': 'boeken' }[location.hash] || 'lijst';
+  const plek = { '#/toevoegen': 'toevoegen', '#/toevoegen/boek': 'toevoegen', '#/meerdere': 'toevoegen', '#/instellingen': 'instellingen', '#/covers': 'instellingen', '#/watisnieuw': 'instellingen', '#/zoek': 'boeken', '#/boeken': 'boeken' }[location.hash] || 'lijst';
   document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === plek));
   if (location.hash === '#/toevoegen') toonToevoegen();
   else if (location.hash === '#/toevoegen/boek') gekozenBoek ? toonBevestigen(gekozenBoek) : toonToevoegen();
@@ -4351,6 +4356,7 @@ async function route({ naarBoven = false } = {}) {
   else if (location.hash === '#/profiel') toonProfiel();
   else if (location.hash === '#/covers') toonCoversNalopen();
   else if (location.hash === '#/nieuws') toonNieuwsPagina();
+  else if (location.hash === '#/watisnieuw') toonWatIsNieuwPagina();
   else if (location.hash === '#/kobo') toonKoboCheck();
   else if (location.hash.startsWith('#/analyse/') && geldigeMaand(location.hash.slice('#/analyse/'.length))) toonAnalyse(location.hash.slice('#/analyse/'.length));
   else if (location.hash.startsWith('#/jaar/') && geldigJaar(location.hash.slice('#/jaar/'.length))) toonJaar(location.hash.slice('#/jaar/'.length));
@@ -4425,9 +4431,24 @@ async function wrappedOpenen() {
   location.hash = `#/wrapped/${jaar}`;
   return true;
 }
-// Wat is nieuw terugzien via Instellingen › Over deze app.
+// Wat is nieuw terugzien via Instellingen: alle rondes, per maand door te bladeren.
+function toonWatIsNieuwPagina() {
+  ruimCoversOp();
+  app.innerHTML = `
+    <header class="kop">
+      <a class="terug" href="#/instellingen"><span class="pijl" aria-hidden="true">‹</span> Instellingen</a>
+      <h1>${tweeKleur('Wat is', ' nieuw')}</h1>
+    </header>
+    <p class="zacht wn-intro">Tik op een maand of een onderdeel om erdoor te bladeren.</p>
+    ${archiefHtml({ deelbaar: true })}`;
+}
 document.addEventListener('click', (e) => {
-  if (e.target.closest('#wat-is-nieuw')) toonWatIsNieuw(lokaal, { app: 'Uitgelezen' });
+  const knop = e.target.closest('[data-wn-maand]');
+  if (!knop) return;
+  const ronde = archief({ deelbaar: true }).find((r) => r.uitgave === knop.dataset.wnMaand);
+  if (!ronde) return;
+  const naam = uitgaveNaam(ronde.uitgave);
+  toonWatIsNieuw(lokaal, { app: 'Uitgelezen', schermen: ronde.schermen, start: Number(knop.dataset.wnStart) || 0, kop: `Nieuw in ${naam}` });
 });
 // Ook als de app de hele nacht openstond en je hem op 31 december weer voor je haalt.
 document.addEventListener('visibilitychange', () => {

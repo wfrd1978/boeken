@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Backupblok: één brede knop, status op een eigen regel, terugzetten als link. Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Knop Boeken opent de laatst gebruikte weergave (Boeken of Schrijvers). Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Ontbrekende schrijvers aanvullen (KB, alleen lege velden), backup in één tik, vijfsterrenboeken in de profielkop, `bieb` in de backup. Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Leesdoel: twee omrekeningen (per maand en bladzijden per dag), per week weggelaten. Overgenomen uit de boeken-app, ter test. |

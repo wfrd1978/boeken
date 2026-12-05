@@ -1916,9 +1916,23 @@ async function toonInstellingen() {
     }
 
     <section class="blok bieb-blok">
-      <div class="blok-kop"><h2>Bibliotheek</h2><button class="inrichten-aan" id="bieb-aan" role="switch" aria-checked="${Boolean(profielNu.bieb)}" aria-label="Abonnement bij de bibliotheek"><span></span></button></div>
-      <p class="zacht klein">Lid van de bibliotheek? Zet dit aan, dan staat bij elk boek een knop om het te lenen bij de online bibliotheek.</p>
+      <details class="inklap">
+      <summary><h2>Bibliotheek</h2><span class="zacht" id="bieb-nu">${profielNu.bieb ? 'Aan' : 'Uit'}</span></summary>
+      <div class="bieb-regel">
+        <p class="zacht klein">Lid van de bibliotheek? Zet dit aan, dan staat bij elk boek een knop om het te lenen bij de online bibliotheek.</p>
+        <button class="inrichten-aan" id="bieb-aan" role="switch" aria-checked="${Boolean(profielNu.bieb)}" aria-label="Abonnement bij de bibliotheek"><span></span></button>
+      </div>
+      </details>
     </section>
+
+    <section class="blok">
+      <details class="inklap">
+      <summary><h2>Welkomstscherm</h2></summary>
+      <p class="zacht klein">Loop de vragen van het begin nog eens door: naam en foto, hoe je leest, e-reader, bibliotheek en wat je graag leest. Je antwoorden staan al ingevuld en je boeken blijven gewoon staan.</p>
+      <button class="tweede-knop" id="welkom-opnieuw">Welkomstscherm opnieuw</button>
+      </details>
+    </section>
+
 
     <section class="blok">
       <details class="inklap">
@@ -1936,12 +1950,20 @@ async function toonInstellingen() {
 
     <p class="versie">Versie van ${__VERSIE__}</p>
   `;
+  document.getElementById('welkom-opnieuw').addEventListener('click', async () => {
+    const profiel = await haalProfiel();
+    profiel.welkomKlaar = false;
+    await bewaarProfiel(profiel);
+    welkomGedaan = false;
+    location.hash = '#/';
+  });
   document.getElementById('bieb-aan').addEventListener('click', async (e) => {
     const knop = e.currentTarget;
     const profiel = await haalProfiel();
     profiel.bieb = !profiel.bieb;
     await bewaarProfiel(profiel);
     knop.setAttribute('aria-checked', String(profiel.bieb));
+    document.getElementById('bieb-nu').textContent = profiel.bieb ? 'Aan' : 'Uit';
     melding(profiel.bieb ? 'Bij elk boek staat nu Leen bij de bibliotheek' : 'Bibliotheek uitgezet');
   });
 

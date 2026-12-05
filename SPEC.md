@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Aantekeningen, overgenomen uit de boeken-app: Deel en Wijzig als ronde icoonknopjes; verwijderen door naar links te vegen met 'Ongedaan maken'; prullenbakje alleen zonder touchscreen |
 | 2026-12-05 | Instellingen: Bibliotheek inklapbaar (Aan/Uit in de kop); nieuw blok Welkomstscherm met knop 'Welkomstscherm opnieuw' (zet `welkomKlaar` uit; antwoorden blijven ingevuld, boeken blijven staan) |
 | 2026-12-05 | Aantekeningen-overzicht, overgenomen uit de boeken-app: 'Om te onthouden' weg; sorteren op Nieuwste eerst / Schrijver / Serie / Titel (A-Z), bewaard via `lokaal` (`boeken:aantSortering`) |
 | 2026-12-05 | Overgenomen uit de boeken-app (daar ter test): aantekeningen-overzicht met uitgelichte aantekening, zoeken en boekkaarten; regel 'Vandaag, jaren geleden' op Actueel; Volgende deel en Meer van deze schrijver op de boekpagina; label 'N× gelezen'; schrijverspagina met foto (Wikipedia, anders Wikidata, ook bij schuilnamen); aantekening en leesmaand delen als afbeelding; aanmoediging bij het leesdoel; Leen bij de bibliotheek als `profiel.bieb` aan staat. Nieuw in deze app: in het welkomstscherm (stap 2) de vraag 'Ben je lid van de bibliotheek?'; later te wijzigen in Instellingen |

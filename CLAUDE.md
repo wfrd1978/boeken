@@ -82,6 +82,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Letterbalk zoals Contacten** (5 dec): overgenomen uit de boeken-app, ter test: A–Z rechts bij Boeken op Titel/Auteur en Schrijvers op achternaam, vanaf 12 regels.
 
+- **Leesdoel op 1 januari** (5 dec): overgenomen uit de boeken-app, ter test: in januari één keer de vraag naar een leesdoel voor het nieuwe jaar (niet tijdens het welkomstscherm), omgerekend naar boeken per maand, per week en bladzijden per dag, met een frisse aanmoediging; dezelfde omrekening bij het leesdoel op het profiel (`src/leesdoel.js`).
+
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (ter test, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 
 ## Wekelijkse taak

@@ -280,6 +280,7 @@ export async function zetBackupTerug(inhoud) {
     if (rapporten) await db.instellingen.put({ sleutel: 'leesrapporten', waarde: rapporten });
   });
   zetVoorkeuren(inhoud.voorkeuren);
+  // Covers opnieuw laten vastleggen: de teruggezette boeken kunnen andere zijn met dezelfde nummers.
   try {
     lokaal.removeItem('coverVastGeprobeerd');
   } catch {

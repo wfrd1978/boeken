@@ -569,6 +569,7 @@ body.welkom-bezig .balk { display: none; }
 .welkom h2 { font-size: 1.15rem; margin: 28px 0 6px; }
 .welkom p { line-height: 1.5; }
 .welkom .keuzes { margin-top: 14px; }
+.welkom .hoofdknop { margin-top: 28px; }
 .welkom-stap { color: var(--zacht); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
 .welkom-foto { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
 .welkom-foto p { margin: 0; }

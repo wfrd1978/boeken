@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Controle beide apps: kleine verschillen gelijkgetrokken (marge knoppen jaaranalyse en welkomstscherm, label 'Gekocht' zonder e-reader, '0 met vijf sterren' niet meer tonen). |
 | 2026-12-05 | Backupblok inklapbaar zoals de andere blokken; open als een backup nodig is. Ter test. |
 | 2026-12-05 | Backupblok: één brede knop, status op een eigen regel, terugzetten als link. Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | Knop Boeken opent de laatst gebruikte weergave (Boeken of Schrijvers). Overgenomen uit de boeken-app, ter test. |

@@ -2727,7 +2727,7 @@ async function toonBevestigen(boek) {
         ${STATUSSEN.map((s) => `<button class="keuze${s === status ? ' actief' : ''}" data-s="${s}">${statusNaam(s)}</button>`).join('')}
       </div>
       <div id="bezit-blok">
-        <p class="label">${metKobo() || metKoboPlus() ? 'Kobo en boek' : 'Boek'}</p>
+        <p class="label">${metKobo() ? 'Kobo en boek' : 'Gekocht'}</p>
         <div class="keuzes" id="bezit">
           ${zichtbaarBezit().map(([, x]) => `<button class="keuze" data-veld="${x.veld}">${x.naam}</button>`).join('')}
         </div>

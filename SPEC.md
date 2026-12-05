@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Overgenomen uit de boeken-app (daar getest en goed): aantekeningen bij elk boek met een overzicht op het profiel; opmaak vet, cursief en onderstreept in recensie, aantekeningen, Over mij en lezersprofiel (op de telefoon zwevend boven het toetsenbord; de balk onderin verdwijnt tijdens typen); lezersprofiel als eigen pagina via je foto, waar je ook naam, Over mij en profiel bewerkt (Over jou is weg van het profiel); leesdoel met covers van je leeslijst; profiel inrichten (`boeken:profielBlokken`); profielonderdelen op Actueel (standaard uit); 'Telt vanaf' onderaan het profiel; deelknop rond rechtsboven en potloodje op de cover; delen als tekst met de deelkaart erbij; rij 'Net uit' heet 'Gelezen'. Eigen aan deze app: de leesvoorkeuren (leesvorm, e-reader, Kobo Plus, categorieën) staan ingeklapt onder 'Je leesvoorkeuren' op het profiel |
 | 5 dec 2026 | Nieuwsartikel: ook de cover staat klein naast de eerste alinea, zoals de schrijversfoto (de brede cover bovenaan is teruggedraaid) |
 | 5 dec 2026 | Wat is nieuw altijd terug te lezen, zoals in de boeken-app: knop bovenaan Instellingen, pagina met alle vernieuwingen per maand (december en november), door te bladeren in het bekende venster |
 | 5 dec 2026 | Nieuwsartikel zoals in de boeken-app: cover breed bovenaan op een vervaagde achtergrond, schrijversfoto klein naast de eerste alinea |

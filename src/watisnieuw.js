@@ -11,7 +11,7 @@ export const SCHERMEN = [
   {
     label: 'Nieuw ontwerp',
     titel: 'Boeken heet nu Uitgelezen',
-    tekst: 'Een nieuwe naam en een eigen gezicht: stoere koppen, covers als echte boeken en een gouden legger bij wat je nu leest. Het nieuws heeft beeld, je laatst gelezen boeken heten <b>Net uit</b> en terug gaat met een groot rond knopje linksboven.',
+    tekst: 'Een nieuwe naam en een eigen gezicht: stoere koppen, covers als echte boeken en een gouden legger bij wat je nu leest. Het nieuws heeft beeld en terug gaat met een groot rond knopje linksboven.',
     waar: 'Overal in de app',
     beeld: `
       <div class="wn-schets wn-merk">
@@ -79,6 +79,22 @@ export const SCHERMEN = [
     waar: 'Op Actueel, bij Boekennieuws',
     beeld: symbool('<span class="wn-krant"><i></i><b></b><b></b><b></b></span>', 'Elke ochtend vers'),
     kleur: ['#34505e', '#0f1a20'],
+  },
+  {
+    label: 'Aantekeningen',
+    titel: 'Bewaar wat je wilt onthouden',
+    tekst: 'Bij elk boek kun je nu <b>aantekeningen</b> maken: mooie passages en wijze lessen, met de bladzijde erbij. Alles samen vind je op je profiel. In je recensie en aantekeningen kun je woorden <b>vet</b>, <i>cursief</i> en <u>onderstreept</u> maken.',
+    waar: 'Op de boekpagina, onder je recensie',
+    beeld: symbool('<span style="font: 900 72px/1 Georgia, serif; color: #f3cf6e">❝</span>', '<b>B</b> &nbsp; <i>I</i> &nbsp; <u>U</u>'),
+    kleur: ['#8a6a24', '#2b1f08'],
+  },
+  {
+    label: 'Profiel',
+    titel: 'Je profiel naar jouw smaak',
+    tekst: 'Tik op je foto voor je <b>lezersprofiel</b>. Je leesdoel toont nu ook wat er op je leeslijst wacht. Onderaan staat <b>Profiel inrichten</b>, en via Actueel inrichten zet je onderdelen van je profiel ook op Actueel.',
+    waar: 'Rechtsboven op Actueel, via je foto',
+    beeld: symbool('<span style="font: 900 64px/1 Georgia, serif; color: #f3cf6e">✦</span>', 'Lezersprofiel · Leesdoel · Inrichten'),
+    kleur: ['#2a6b52', '#0b2219'],
   },
 ];
 

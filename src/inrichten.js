@@ -1,4 +1,4 @@
-// Actueel inrichten: welke blokken je op Actueel ziet, en in welke volgorde.
+// Actueel en het profiel inrichten: welke blokken je op Actueel ziet, en in welke volgorde.
 // Overgenomen uit de Kijkwijzer. Bewaard op de telefoon (en in de backup) als
 // JSON-tekst [{ id, aan }]. Niets ingericht: de vaste volgorde.
 // De tegels bovenaan (Wrapped, leesmaand, backup) staan er altijd en schuiven niet mee.
@@ -6,27 +6,44 @@
 export const ACTUEEL_BLOKKEN = [
   { id: 'nu', naam: 'Nu aan het lezen', uitleg: 'Het boek dat je nu leest' },
   { id: 'nieuws', naam: 'Boekennieuws', uitleg: 'Elke ochtend vers nieuws' },
-  { id: 'gelezen', naam: 'Onlangs gelezen', naamProef: 'Net uit', uitleg: 'Je laatst gelezen boeken' },
+  { id: 'gelezen', naam: 'Onlangs gelezen', naamProef: 'Gelezen', uitleg: 'Je laatst gelezen boeken' },
   { id: 'tips', naam: 'Tips voor jou', uitleg: 'Elke keer een andere greep' },
   { id: 'wil', naam: 'Wil ik lezen', uitleg: 'Wat er nog op je wacht' },
+  // Uit het profiel; staan standaard uit, je zet ze zelf aan.
+  { id: 'leesdoel', naam: 'Leesdoel', uitleg: 'Hoe ver je bent, met je leeslijst (alleen als je een doel hebt)', standaardUit: true },
+  { id: 'top', naam: 'Mijn vijfsterrenboeken', uitleg: 'Je beste boeken op een rij', standaardUit: true },
+  { id: 'cijfers', naam: 'Je leesjaar in cijfers', uitleg: 'Gelezen, deze maand, gemiddelde sterren', standaardUit: true },
+  { id: 'profiel', naam: 'Lezersprofiel en aantekeningen', uitleg: 'De twee tegels van je profiel', standaardUit: true },
+  { id: 'terugblik', naam: 'Terugblikken', uitleg: 'Je jaren en maanden', standaardUit: true },
 ];
-const SLEUTEL = 'actueelBlokken';
+// Het profiel richt je op dezelfde manier in. De kop met je foto staat er altijd.
+export const PROFIEL_BLOKKEN = [
+  { id: 'tegels', naam: 'Lezersprofiel en aantekeningen', uitleg: 'De twee tegels onder je foto' },
+  { id: 'leesdoel', naam: 'Leesdoel', uitleg: 'Je doel voor dit jaar, met je leeslijst' },
+  { id: 'statistieken', naam: 'Statistieken', uitleg: 'Per maand, per categorie, sterren' },
+  { id: 'top', naam: 'Mijn vijfsterrenboeken', uitleg: 'Je beste boeken op een rij' },
+  { id: 'terugblik', naam: 'Terugblikken', uitleg: 'Je jaren en maanden' },
+];
 
 // opslag: localStorage, of in de deelbare app het eigen 'lokaal' (met voorvoegsel).
-export function maakInrichten(opslag) {
+export function maakInrichten(opslag, BLOKKEN = ACTUEEL_BLOKKEN, SLEUTEL = 'actueelBlokken') {
   const lees = () => {
     try {
       const d = JSON.parse(opslag.getItem(SLEUTEL) || 'null');
-      return Array.isArray(d) ? d.filter((x) => ACTUEEL_BLOKKEN.some((b) => b.id === x?.id)) : null;
+      return Array.isArray(d) ? d.filter((x) => BLOKKEN.some((b) => b.id === x?.id)) : null;
     } catch {
       return null;
     }
   };
-  // Alle blokken in jouw volgorde, met aan of uit. Nieuwe blokken komen achteraan, aan.
+  // Alle blokken in jouw volgorde, met aan of uit. Nieuwe blokken komen achteraan (aan, tenzij standaardUit).
   const indeling = () => {
     const bewaard = lees();
-    const ids = [...(bewaard ?? []).map((x) => x.id), ...ACTUEEL_BLOKKEN.map((b) => b.id).filter((id) => !bewaard?.some((x) => x.id === id))];
-    return ids.map((id) => ({ ...ACTUEEL_BLOKKEN.find((b) => b.id === id), aan: bewaard?.find((x) => x.id === id)?.aan !== false }));
+    const ids = [...(bewaard ?? []).map((x) => x.id), ...BLOKKEN.map((b) => b.id).filter((id) => !bewaard?.some((x) => x.id === id))];
+    return ids.map((id) => {
+      const blok = BLOKKEN.find((b) => b.id === id);
+      const eigen = bewaard?.find((x) => x.id === id);
+      return { ...blok, aan: eigen ? eigen.aan !== false : !blok.standaardUit };
+    });
   };
   const bewaar = (lijst) => {
     try {

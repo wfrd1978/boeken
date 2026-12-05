@@ -1,3 +1,4 @@
+import { kaal } from './opmaak.js';
 // Een boek delen via het deelmenu (WhatsApp, Berichten, LinkedIn, mail).
 
 import { eersteAuteur } from './dubbel.js';
@@ -21,7 +22,8 @@ export function bolZoekUrl(boek) {
 }
 
 // Opening, titel en auteur, categorie en oordeel, je recensie, waar het over gaat en waar je het koopt.
-export function deelTekst(boek, recensie = boek.recensie, { kobo = true } = {}) {
+export function deelTekst(boek, recensieMetOpmaak = boek.recensie, { kobo = true } = {}) {
+  const recensie = kaal(recensieMetOpmaak);
   const auteurs = (boek.auteurs ?? []).join(' & ');
   const blokken = [OPENING, auteurs ? `${boek.titel}, van ${auteurs}` : boek.titel];
 
@@ -41,10 +43,12 @@ export function deelTekst(boek, recensie = boek.recensie, { kobo = true } = {}) 
 }
 
 // Geeft 'gedeeld', 'gekopieerd' of 'geannuleerd'.
-export async function deelBoek(tekst) {
+// Met een afbeelding erbij (de deelkaart) als het toestel tekst en foto samen kan delen.
+export async function deelBoek(tekst, bestand = null) {
   if (navigator.share) {
     try {
-      await navigator.share({ text: tekst });
+      const metFoto = bestand && navigator.canShare?.({ text: tekst, files: [bestand] });
+      await navigator.share(metFoto ? { text: tekst, files: [bestand] } : { text: tekst });
       return 'gedeeld';
     } catch (e) {
       if (e.name === 'AbortError') return 'geannuleerd';

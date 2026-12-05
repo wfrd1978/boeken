@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Pagina Boeken rustiger (overgenomen uit de boeken-app): zoekveld met vergrootglas, Sorteer/Toon als knopjes naast het aantal, scheidingslijnen vanaf de tekst |
 | 2026-12-05 | Zelf een schrijversfoto kiezen (overgenomen uit de boeken-app): potloodje op de schrijverspagina, bewaard als `schrijverFotosEigen`, gaat voor de online foto en mee in de backup |
 | 2026-12-05 | Payoff ingekort tot 'Het verhaal blijft.'; schrijversfoto's: 'Achternaam, Voornaam' omgedraaid en meer beroepen (overgenomen uit de boeken-app) |
 | 2026-12-05 | Schrijverspagina: Wil ik lezen-boeken als kaarten in 'Op je leeslijst' (overgenomen uit de boeken-app) |

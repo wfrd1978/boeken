@@ -78,6 +78,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Schrijversfoto's en 'Nog niet in je kast'** (5 dec): overgenomen uit de boeken-app, ter test: foto's uit meer bronnen (Wikipedia in meer talen, Wikidata, Open Library), anders een groen bolletje met gouden initialen; op de schrijverspagina andere boeken van de schrijver met '+ Wil ik lezen'. Je eigen Wil ik lezen-boeken als kaarten in 'Op je leeslijst', niet in de lijst. In de boeken-app getest en goed; daarna nog meer foto's gezocht ('Achternaam, Voornaam' omgedraaid, meer beroepen). Sinds 5 dec kun je ook zelf een foto kiezen (potloodje op de schrijverspagina); die gaat mee in de backup — ter test.
 
+- **Pagina Boeken rustiger** (5 dec): overgenomen uit de boeken-app, ter test: zoekveld met vergrootglas, kleinere tabjes, Sorteer en Toon als knopjes op één regel met het aantal; Toon groen bij een filter; scheidingslijnen vanaf de tekst.
+
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (ter test, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 
 ## Wekelijkse taak

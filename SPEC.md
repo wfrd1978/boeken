@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Overzicht van alle schrijvers (`#/schrijvers`), overgenomen uit de boeken-app; sortering bewaard via `lokaal` |
 | 2026-12-05 | Foto's van schrijvers betrouwbaarder (opnieuw proberen bij 'te druk', foto apart opnieuw proberen), overgenomen uit de boeken-app |
 | 2026-12-05 | Startscherm: payoff getypt na de naam. Delen als afbeelding met een korte tip en winkellinks (Kobo alleen bij een e-reader), ook op het klembord |
 | 2026-12-05 | Deelkaarten in één stijl ('Zaterdagkrant'), overgenomen uit de boeken-app: boek, aantekening, leesmaand en leesjaar |

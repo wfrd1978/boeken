@@ -55,7 +55,7 @@ import { kaal, achternaam, eersteAuteur, vindDubbel, titelDelen } from './dubbel
 import { koboZoekUrl } from './kobo.js';
 import { raadCategorie } from './categorie.js';
 import { leesRegels, ordenOpPassend } from './meerdere.js';
-import { deelTekst, deelBoek } from './delen.js';
+import { deelTekst, deelBoek, deelBeeld, tipBericht, passageBericht } from './delen.js';
 import { isKoboLink, titelUitKoboLink } from './kobolink.js';
 import { bekendeReeksen, delenInLijst, leesDeel, reeksOpNaam, reeksTekst, volgendDeel } from './reeks.js';
 import { reeksLijst, vulReeksenAan } from './reekslijst.js';
@@ -796,7 +796,7 @@ function lokaleCover(b) {
 }
 
 // Een afbeelding delen (aantekening, leesmaand): eerst een voorbeeld, dan het deelmenu.
-function toonBeeldDelen({ kop = 'Delen', maak, naam = 'uitgelezen.jpg', tekst = '' }) {
+function toonBeeldDelen({ kop = 'Delen', maak, naam = 'uitgelezen.jpg', tekst = '', bijschrift = '' }) {
   document.querySelectorAll('#beeld-laag').forEach((l) => l.remove());
   document.body.insertAdjacentHTML(
     'beforeend',
@@ -805,6 +805,7 @@ function toonBeeldDelen({ kop = 'Delen', maak, naam = 'uitgelezen.jpg', tekst = 
          <div class="laag-kop"><h2>${veilig(kop)}</h2><button class="link-knop" id="beeld-sluit">Sluiten</button></div>
          <div class="deelkaart-vak" id="beeld-vak"><p class="zacht">Kaart maken…</p></div>
          <button class="hoofdknop" id="beeld-deel" disabled>Deel als afbeelding</button>
+         ${bijschrift ? '<p class="zacht klein deel-uitleg">Met een link om het boek te vinden. Valt de tekst weg? Plak hem dan zelf: hij staat op het klembord.</p>' : ''}
          ${tekst ? '<button class="tweede-knop" id="beeld-tekst">Deel als tekst, met afbeelding</button>' : ''}
        </div>
      </div>`
@@ -831,14 +832,13 @@ function toonBeeldDelen({ kop = 'Delen', maak, naam = 'uitgelezen.jpg', tekst = 
     });
   document.getElementById('beeld-deel').addEventListener('click', async () => {
     if (!bestand) return;
-    if (navigator.canShare?.({ files: [bestand] })) {
-      try {
-        await navigator.share({ files: [bestand] });
-        sluit();
-      } catch (e) {
-        if (e.name !== 'AbortError') melding('Delen lukt hier niet');
-      }
-    } else melding('Houd de afbeelding vast en kies Bewaar of Deel');
+    try {
+      const uit = await deelBeeld(bestand, bijschrift);
+      if (uit === 'kan niet') melding('Houd de afbeelding vast en kies Bewaar of Deel');
+      if (uit === 'gedeeld') sluit();
+    } catch {
+      melding('Delen lukt hier niet');
+    }
   });
   document.getElementById('beeld-tekst')?.addEventListener('click', async () => {
     try {
@@ -857,6 +857,7 @@ function deelAantekening(a, boek) {
   toonBeeldDelen({
     kop: 'Aantekening delen',
     naam: 'aantekening.jpg',
+    bijschrift: passageBericht(boek, { kobo: metKobo() }),
     tekst: `“${zonderOpmaak(a.tekst).trim()}”\n— ${titel}${a.pagina ? `, blz. ${a.pagina}` : ''}`,
     maak: async () => maakCitaatkaart(a, boek, await lokaleCover(boek), `Uitgelezen · ${PAYOFF}`),
   });
@@ -4261,6 +4262,7 @@ function toonDeelkaart(boek, recensie) {
          <div class="laag-kop"><h2>Delen</h2><button class="link-knop" id="laag-sluit">Sluiten</button></div>
          <div class="deelkaart-vak" id="deelkaart-vak"><p class="zacht">Kaart maken…</p></div>
          <button class="hoofdknop" id="deel-beeld" disabled>Deel als afbeelding</button>
+         <p class="zacht klein deel-uitleg">Met een korte tip en een link om het boek te vinden. Valt de tekst weg? Plak hem dan zelf: hij staat op het klembord.</p>
          <button class="tweede-knop" id="deel-tekst">Deel als tekst, met afbeelding</button>
        </div>
      </div>`
@@ -4290,15 +4292,12 @@ function toonDeelkaart(boek, recensie) {
 
   document.getElementById('deel-beeld').addEventListener('click', async () => {
     if (!bestand) return;
-    if (navigator.canShare?.({ files: [bestand] })) {
-      try {
-        await navigator.share({ files: [bestand] });
-        sluit();
-      } catch (e) {
-        if (e.name !== 'AbortError') melding('Delen lukt hier niet');
-      }
-    } else {
-      melding('Houd de afbeelding vast en kies Bewaar of Deel');
+    try {
+      const uit = await deelBeeld(bestand, tipBericht(boek, { kobo: metKobo() }));
+      if (uit === 'kan niet') melding('Houd de afbeelding vast en kies Bewaar of Deel');
+      if (uit === 'gedeeld') sluit();
+    } catch {
+      melding('Delen lukt hier niet');
     }
   });
   document.getElementById('deel-tekst').addEventListener('click', async () => {
@@ -5234,7 +5233,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') wrappedOpenen();
 });
 // Startscherm (nieuw ontwerp): licht, in de achtergrondkleur van de app, zodat de overgang vanaf
-// het lege scherm van iOS niet opvalt. De naam wordt eerst getypt; na zo'n twee seconden schuift UITGELEZEN naar zijn
+// het lege scherm van iOS niet opvalt. De naam en daarna de payoff worden getypt; na zo'n 2,7 seconden schuift UITGELEZEN naar zijn
 // plek bovenin Actueel, terwijl logo, payoff en achtergrond wegvallen: het startscherm wordt de app.
 // Met de Web Animations-functie van de browser (betrouwbaarder op de iPhone dan een CSS-overgang).
 function startschermWeg() {
@@ -5283,7 +5282,7 @@ function startschermWeg() {
         fill: 'forwards',
       })
       .finished.then(klaar, klaar);
-  }, Math.max(0, 2000 - performance.now()));
+  }, Math.max(0, 2700 - performance.now()));
 }
 
 wrappedOpenen()

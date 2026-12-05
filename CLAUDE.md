@@ -72,6 +72,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Deelkaarten in één stijl** (5 dec): overgenomen uit de boeken-app, daar ter test: richting A 'Zaterdagkrant' voor boek, aantekening, leesmaand en leesjaar (Wrapped).
 
+- **Payoff getypt en tip bij delen** (5 dec): overgenomen uit de boeken-app, ter test: op het startscherm wordt na de naam de payoff getypt; delen als afbeelding stuurt een korte tip mee ('Hier een leuke tip, ik lees nu …') met een link naar bol.com, en naar Kobo alleen bij wie een e-reader heeft. De tekst staat ook op het klembord.
+
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (ter test, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 
 ## Wekelijkse taak

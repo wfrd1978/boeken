@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Startscherm: payoff getypt na de naam. Delen als afbeelding met een korte tip en winkellinks (Kobo alleen bij een e-reader), ook op het klembord |
 | 2026-12-05 | Deelkaarten in één stijl ('Zaterdagkrant'), overgenomen uit de boeken-app: boek, aantekening, leesmaand en leesjaar |
 | 2026-12-05 | Wat is nieuw, ronde 2026-12 aangevuld met 'Meer rond elk boek' en 'Deel een mooie passage' (zelfde bestand als de boeken-app) |
 | 2026-12-05 | Startscherm, overgenomen uit de boeken-app: in het logo slaat een bladzijde om, daarna is de gouden legger te zien (SVG-animatie, niet bij 'beweging beperken') |

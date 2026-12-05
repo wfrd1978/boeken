@@ -1,5 +1,5 @@
 import { lokaal } from './lokaal.js';
-import { maakDeelkaart } from './deelkaart.js';
+import { maakDeelkaart, maakCitaatkaart, maakMaandkaart } from './deelkaart.js';
 import { opmaakHtml, opmaakUitHtml, opmaakVeldHtml, startOpmaak, inlineOpmaak, kaal as zonderOpmaak } from './opmaak.js';
 import { moetWatIsNieuwTonen, toonWatIsNieuw, archief, archiefHtml, uitgaveNaam } from './watisnieuw.js';
 import { maakInrichten, inrichtenHtml, koppelInrichten, PROFIEL_BLOKKEN } from './inrichten.js';
@@ -86,6 +86,7 @@ import {
   gelezenIn,
   maandenMetLezen,
   geldigeMaand,
+  eersteZin,
   MAX_ADRES,
   claudeAdres,
   jaarRapport,
@@ -478,6 +479,7 @@ function boekRegel(b) {
       <div class="boek-tekst">
         <span class="regel">
           <span class="status status-${STATUSSEN.indexOf(b.status)}">${veilig(statusNaam(b.status))}</span>
+          ${b.leesdata?.length > 1 ? `<span class="status herlees">· ${b.leesdata.length}× gelezen</span>` : ''}
           ${zichtbaarBezit().filter(([, x]) => b[x.veld]).map(([, x]) => `<span class="status kobo">· ${x.naam}</span>`).join('')}
           ${categorieStip(b.categorie)}
           ${b.sterren ? `<span class="sterren-klein" aria-label="${b.sterren} sterren">${sterrenTekst(b.sterren)}</span>` : ''}
@@ -780,6 +782,93 @@ function toonClaudeHulp({ kop, uitleg, opdracht, plakKnop, opPlak }) {
   });
 }
 
+// Een cover die op de telefoon zelf staat; die mag in een afbeelding (een plaatje van een website soms niet).
+function lokaleCover(b) {
+  return new Promise((klaar) => {
+    if (!(b?.cover instanceof Blob)) return klaar(null);
+    const img = new Image();
+    const src = URL.createObjectURL(b.cover);
+    coverLinks.add(src);
+    img.onload = () => klaar(img);
+    img.onerror = () => klaar(null);
+    img.src = src;
+  });
+}
+
+// Een afbeelding delen (aantekening, leesmaand): eerst een voorbeeld, dan het deelmenu.
+function toonBeeldDelen({ kop = 'Delen', maak, naam = 'uitgelezen.jpg', tekst = '' }) {
+  document.querySelectorAll('#beeld-laag').forEach((l) => l.remove());
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<div class="laag" id="beeld-laag">
+       <div class="laag-blad">
+         <div class="laag-kop"><h2>${veilig(kop)}</h2><button class="link-knop" id="beeld-sluit">Sluiten</button></div>
+         <div class="deelkaart-vak" id="beeld-vak"><p class="zacht">Kaart maken…</p></div>
+         <button class="hoofdknop" id="beeld-deel" disabled>Deel als afbeelding</button>
+         ${tekst ? '<button class="tweede-knop" id="beeld-tekst">Deel als tekst, met afbeelding</button>' : ''}
+       </div>
+     </div>`
+  );
+  const laag = document.getElementById('beeld-laag');
+  let adres = '';
+  let bestand = null;
+  const sluit = () => {
+    laag.remove();
+    if (adres) URL.revokeObjectURL(adres);
+  };
+  document.getElementById('beeld-sluit').addEventListener('click', sluit);
+  laag.addEventListener('click', (e) => e.target === laag && sluit());
+  maak()
+    .then((blob) => {
+      if (!laag.isConnected) return;
+      bestand = new File([blob], naam, { type: 'image/jpeg' });
+      adres = URL.createObjectURL(blob);
+      document.getElementById('beeld-vak').innerHTML = `<img class="deelkaart" src="${adres}" alt="" />`;
+      document.getElementById('beeld-deel').disabled = false;
+    })
+    .catch(() => {
+      document.getElementById('beeld-vak').innerHTML = '<p class="zacht">De kaart maken lukte niet.</p>';
+    });
+  document.getElementById('beeld-deel').addEventListener('click', async () => {
+    if (!bestand) return;
+    if (navigator.canShare?.({ files: [bestand] })) {
+      try {
+        await navigator.share({ files: [bestand] });
+        sluit();
+      } catch (e) {
+        if (e.name !== 'AbortError') melding('Delen lukt hier niet');
+      }
+    } else melding('Houd de afbeelding vast en kies Bewaar of Deel');
+  });
+  document.getElementById('beeld-tekst')?.addEventListener('click', async () => {
+    try {
+      const uit = await deelBoek(tekst, bestand);
+      if (uit === 'gekopieerd') melding('Tekst gekopieerd. Plak hem waar je wilt.');
+      if (uit !== 'geannuleerd') sluit();
+    } catch {
+      melding('Delen lukt hier niet');
+    }
+  });
+}
+
+// Een aantekening delen als kaart: de passage groot, het boek eronder.
+function deelAantekening(a, boek) {
+  const titel = (boek.auteurs ?? []).length ? `${boek.titel}, ${boek.auteurs.join(' & ')}` : boek.titel;
+  toonBeeldDelen({
+    kop: 'Aantekening delen',
+    naam: 'aantekening.jpg',
+    tekst: `“${zonderOpmaak(a.tekst).trim()}”\n— ${titel}${a.pagina ? `, blz. ${a.pagina}` : ''}`,
+    maak: async () => maakCitaatkaart(a, boek, await lokaleCover(boek), `Uitgelezen · ${PAYOFF}`),
+  });
+}
+
+// Zoeken bij de online bibliotheek (alleen als je een abonnement hebt, zie Instellingen).
+function biebZoekUrl(boek) {
+  return `https://www.onlinebibliotheek.nl/catalogus.html?q=${encodeURIComponent(`${titelDelen(boek.titel).hoofd} ${eersteAuteur(boek)}`.trim())}`;
+}
+
+const schrijverHref = (naam) => `#/schrijver/${encodeURIComponent(naam)}`;
+
 function alineasHtml(tekst) {
   return tekst
     .split(/\n\s*\n|\n/)
@@ -826,6 +915,7 @@ async function toonAnalyse(maand) {
         <div class="tegel"><strong>${r.sterren ? `${komma(r.sterren)}<small>★</small>` : '–'}</strong><span>gemiddeld</span></div>
       </div>
       <p class="zacht">${veilig(tempo)}</p>
+      <button class="tweede-knop analyse-deel" id="analyse-deel">Deel je leesmaand</button>
 
       ${
         tekst
@@ -859,6 +949,17 @@ async function toonAnalyse(maand) {
     }
     <p class="zacht klein">Eerdere maanden vind je op je profielpagina.</p>
   `;
+  document.getElementById('analyse-deel')?.addEventListener('click', () => {
+    const deze = gelezenIn(boeken, maand).sort((a, b) => (b.sterren ?? 0) - (a.sterren ?? 0));
+    toonBeeldDelen({
+      kop: 'Je leesmaand delen',
+      naam: `leesmaand-${maand}.jpg`,
+      maak: async () => {
+        const covers = (await Promise.all(deze.slice(0, 5).map(lokaleCover))).filter(Boolean);
+        return maakMaandkaart(r, covers, r.zinnen[0]?.zin || eersteZin(tekst, 150), `Uitgelezen · ${PAYOFF}`);
+      },
+    });
+  });
   document.getElementById('analyse-claude')?.addEventListener('click', () =>
     toonClaudeHulp({
       kop: `Je leesmaand ${maandNaam(maand, false)}`,
@@ -1353,6 +1454,21 @@ function startHtml(boeken, profiel = {}) {
     gelezen: () => rijHtml('<span class="naam-nu">Onlangs gelezen</span><span class="naam-proef">Gelezen</span>', gelezen, 'Gelezen'),
     tips: () => '<section class="rij" id="tips-rij" hidden></section>',
     wil: () => rijHtml('Wil ik lezen', wil, 'Wil ik lezen'),
+    // Vandaag, jaren geleden: één rustige regel als je op deze datum eerder een boek uitlas.
+    opdezedag: () => {
+      const nu = vandaag();
+      const treffers = boeken
+        .flatMap((b) => (b.leesdata ?? []).filter((d) => d.slice(5) === nu.slice(5) && d < nu.slice(0, 4)).map((d) => ({ b, jaar: Number(d.slice(0, 4)) })))
+        .sort((x, y) => y.jaar - x.jaar);
+      if (!treffers.length) return '';
+      const { b, jaar } = treffers[0];
+      const jaren = Number(nu.slice(0, 4)) - jaar;
+      return `<a class="op-deze-dag" href="#/boek/${b.id}">
+          <span class="odd-teken" aria-hidden="true">↺</span>
+          <span>${jaren === 1 ? 'Een jaar' : `${jaren} jaar`} geleden las je <b>${veilig(titelDelen(b.titel).hoofd)}</b> uit${b.sterren ? ` <span class="klein-ster">${'★'.repeat(b.sterren)}</span>` : ''}</span>
+          <b aria-hidden="true">›</b>
+        </a>`;
+    },
     // Onderdelen van het profiel, naar keuze ook hier.
     leesdoel: () => leesdoelHtml(boeken, profiel, false, true),
     top: () =>
@@ -1725,7 +1841,7 @@ function backupNodig(aantal) {
 async function toonInstellingen() {
   const nr = schermNr;
   ruimCoversOp();
-  const aantal = (await alleBoeken()).length;
+  const [aantal, profielNu] = await Promise.all([alleBoeken().then((l) => l.length), haalProfiel()]);
   if (nr !== schermNr) return;
   app.innerHTML = `
     <header class="kop">
@@ -1799,6 +1915,11 @@ async function toonInstellingen() {
         : ''
     }
 
+    <section class="blok bieb-blok">
+      <div class="blok-kop"><h2>Bibliotheek</h2><button class="inrichten-aan" id="bieb-aan" role="switch" aria-checked="${Boolean(profielNu.bieb)}" aria-label="Abonnement bij de bibliotheek"><span></span></button></div>
+      <p class="zacht klein">Lid van de bibliotheek? Zet dit aan, dan staat bij elk boek een knop om het te lenen bij de online bibliotheek.</p>
+    </section>
+
     <section class="blok">
       <details class="inklap">
       <summary><h2>Weergave</h2><span class="zacht" id="weergave-nu">${veilig(WEERGAVEN[weergave()] ?? '')}</span></summary>
@@ -1815,6 +1936,14 @@ async function toonInstellingen() {
 
     <p class="versie">Versie van ${__VERSIE__}</p>
   `;
+  document.getElementById('bieb-aan').addEventListener('click', async (e) => {
+    const knop = e.currentTarget;
+    const profiel = await haalProfiel();
+    profiel.bieb = !profiel.bieb;
+    await bewaarProfiel(profiel);
+    knop.setAttribute('aria-checked', String(profiel.bieb));
+    melding(profiel.bieb ? 'Bij elk boek staat nu Leen bij de bibliotheek' : 'Bibliotheek uitgezet');
+  });
 
   // Stap 1: bestand klaarmaken. Stap 2: bewaren. iOS wil dat het deelmenu
   // direct na een tik opent, daarom twee tikken in plaats van één.
@@ -2800,7 +2929,10 @@ async function toonWelkom(stap = 1) {
     2: `
       <h1>Hoe lees je?</h1>
       <p>Kies er een of meer. Bij elk boek kun je later aangeven hoe je het las.</p>
-      <div class="keuzes" id="w-vormen">${keuzeKnoppen(Object.entries(LEESVORMEN), vormen, 'vorm')}</div>`,
+      <div class="keuzes" id="w-vormen">${keuzeKnoppen(Object.entries(LEESVORMEN), vormen, 'vorm')}</div>
+      <h2>Ben je lid van de bibliotheek?</h2>
+      <p>Dan staat bij elk boek een knop om het te lenen bij de online bibliotheek.</p>
+      ${jaNeeKnoppen('w-bieb', profiel.bieb)}`,
     3: `
       <h1>Lees je op een e&#8209;reader?</h1>
       ${jaNeeKnoppen('w-ereader', profiel.ereader)}
@@ -2830,7 +2962,10 @@ async function toonWelkom(stap = 1) {
   const bewaar = async () => {
     const p = await haalProfiel();
     if (stap === 1) p.naam = document.getElementById('w-naam').value.trim();
-    if (stap === 2) p.leesvormen = gekozen('w-vormen', 'vorm');
+    if (stap === 2) {
+      p.leesvormen = gekozen('w-vormen', 'vorm');
+      p.bieb = jaGekozen('w-bieb');
+    }
     if (stap === 3) {
       p.ereader = jaGekozen('w-ereader');
       p.koboPlus = p.ereader ? jaGekozen('w-koboplus') : false;
@@ -2947,8 +3082,22 @@ function leesdoelHtml(boeken, profiel, wijzigen = false, opActueel = false) {
       </div>
       <p class="leesdoel-stand"><strong>${gelezen}</strong> van ${doel} boeken <span class="zacht">· ${nog > 0 ? `nog ${nog} te gaan` : 'gehaald'}</span></p>
       <span class="staaf leesdoel-staaf"><span style="width:${Math.max(2, deel)}%"></span></span>
+      <p class="ld-aanmoediging">${aanmoediging(gelezen, doel)}</p>
       ${stapel}
     </section>`;
+}
+
+// Een vriendelijk zinnetje bij het leesdoel; nooit 'achter op schema'.
+function aanmoediging(gelezen, doel) {
+  const deel = gelezen / doel;
+  if (deel >= 1) return gelezen > doel ? `Gehaald, en al ${gelezen - doel} extra. Alles wat je nu leest is mooi meegenomen.` : 'Gehaald! Alles wat je nu leest is mooi meegenomen.';
+  if (doel - gelezen === 1) return 'Nog één boek. Je bent er bijna!';
+  if (deel >= 0.85) return 'Je bent er bijna.';
+  if (deel >= 0.7) return 'Het eind komt in zicht.';
+  if (deel >= 0.5) return 'Halverwege je doel. Mooi zo.';
+  if (deel >= 0.25) return 'Een mooi stuk op weg.';
+  if (gelezen > 0) return 'Een goed begin.';
+  return 'Elk boek telt.';
 }
 
 function statistiekenHtml(st, vanaf) {
@@ -3035,7 +3184,7 @@ function aantekeningHtml(a, bewerkbaar) {
       <p>${opmaakHtml(a.tekst)}</p>
       <footer>
         <span>${a.pagina ? `blz. ${a.pagina} · ` : ''}${wanneer}</span>
-        ${bewerkbaar ? `<button class="link-knop" data-aant="${a.id}" data-doe="wijzig">Wijzig</button><button class="link-knop zacht" data-aant="${a.id}" data-doe="weg">Verwijder</button>` : ''}
+        ${bewerkbaar ? `<button class="link-knop" data-aant="${a.id}" data-doe="deel">Deel</button><button class="link-knop" data-aant="${a.id}" data-doe="wijzig">Wijzig</button><button class="link-knop zacht" data-aant="${a.id}" data-doe="weg">Verwijder</button>` : ''}
       </footer>
     </blockquote>`;
 }
@@ -3066,6 +3215,17 @@ async function toonAantekeningen() {
   if (nr !== schermNr) return;
   const laatste = (b) => b.aantekeningen.reduce((m, a) => (a.op > m ? a.op : m), '');
   const met = boeken.filter((b) => b.aantekeningen?.length).sort((a, b) => laatste(b).localeCompare(laatste(a)));
+  const alle = met.flatMap((b) => b.aantekeningen.map((a) => ({ a, b })));
+  // Uitgelicht: elke dag een andere aantekening, zodat je oude passages weer tegenkomt.
+  const dag = Math.floor(Date.now() / 86400000);
+  const kies = (stap) => alle[(dag + stap) % alle.length];
+  const uitgelichtHtml = ({ a, b }) => `
+    <a class="aant-uitgelicht" href="#/boek/${b.id}">
+      <span class="au-label">Om te onthouden</span>
+      <span class="au-tekst">${opmaakHtml(a.tekst)}</span>
+      <span class="au-bron">${coverHtml(b, 'au-cover')}<span><strong>${veilig(b.titel)}</strong><small>${veilig((b.auteurs ?? []).join(', '))}${a.pagina ? ` · blz. ${a.pagina}` : ''}</small></span></span>
+    </a>`;
+  const n = (x, een, meer) => `${x} ${x === 1 ? een : meer}`;
   app.innerHTML = `
     <header class="kop">
       <a class="terug" href="#/profiel"><span class="pijl" aria-hidden="true">‹</span> Profiel</a>
@@ -3073,22 +3233,51 @@ async function toonAantekeningen() {
     </header>
     ${
       met.length
-        ? `<p class="zacht aant-intro">Per boek, het boek met je nieuwste aantekening bovenaan. Tik op Wijzig om meteen te bewerken.</p>
+        ? `<p class="aant-telling">${n(alle.length, 'aantekening', 'aantekeningen')} uit ${n(met.length, 'boek', 'boeken')}</p>
+           <div id="aant-uitgelicht">${uitgelichtHtml(kies(0))}</div>
+           ${alle.length > 1 ? '<button class="link-knop au-ander" id="au-ander">Een andere ›</button>' : ''}
+           ${alle.length >= 8 ? '<input type="search" class="aant-zoek" id="aant-zoek" placeholder="Zoek in je aantekeningen" enterkeyhint="search" />' : ''}
            ${met
              .map(
                (b) => `
            <section class="aant-boek" data-boek="${b.id}">
              <a class="aant-boekkop" href="#/boek/${b.id}">
                ${coverHtml(b, 'aant-cover')}
-               <span><strong>${veilig(b.titel)}</strong><small>${veilig((b.auteurs ?? []).join(', '))}</small></span>
+               <span><strong>${veilig(b.titel)}</strong><small>${veilig((b.auteurs ?? []).join(', '))}</small><em>${n(b.aantekeningen.length, 'aantekening', 'aantekeningen')}</em></span>
                <b aria-hidden="true">›</b>
              </a>
-             ${gesorteerdeAantekeningen(b.aantekeningen).map((a) => aantekeningHtml(a, true)).join('')}
+             <div class="aant-kaarten">${gesorteerdeAantekeningen(b.aantekeningen).map((a) => aantekeningHtml(a, true)).join('')}</div>
            </section>`
              )
-             .join('')}`
-        : `<div class="aant-leegpagina"><p class="aant-groot">❝</p><p>Nog geen aantekeningen. Open een boek en tik op <b>+ Aantekening</b> om een mooie passage of wijze les te bewaren.</p></div>`
+             .join('')}
+           <p class="zacht aant-geen" id="aant-geen" hidden>Niets gevonden.</p>`
+        : `<div class="aant-leegpagina"><p class="aant-groot">❝</p><p>Nog geen aantekeningen. Open een boek en tik op <b>Aantekening toevoegen</b> om een mooie passage of wijze les te bewaren.</p></div>`
     }`;
+  // De kopstrook van elk boek in de kleur van zijn cover.
+  app.querySelectorAll('.aant-boekkop').forEach((kop) => kleurVlakNaarCover(kop, kop.querySelector('img.aant-cover')));
+  let stap = 0;
+  document.getElementById('au-ander')?.addEventListener('click', () => {
+    stap += 1;
+    document.getElementById('aant-uitgelicht').innerHTML = uitgelichtHtml(kies(stap));
+  });
+  // Zoeken: alleen de aantekeningen (en boeken) die het woord bevatten.
+  document.getElementById('aant-zoek')?.addEventListener('input', (e) => {
+    const woorden = kaal(e.target.value).split(/\s+/).filter(Boolean);
+    let iets = false;
+    app.querySelectorAll('.aant-boek').forEach((vak) => {
+      const titel = kaal(vak.querySelector('.aant-boekkop').textContent);
+      let zichtbaar = 0;
+      vak.querySelectorAll('.aantekening').forEach((k) => {
+        const tekst = `${titel} ${kaal(k.textContent)}`;
+        const past = woorden.every((w) => tekst.includes(w));
+        k.hidden = !past;
+        if (past) zichtbaar += 1;
+      });
+      vak.hidden = !zichtbaar;
+      if (zichtbaar) iets = true;
+    });
+    document.getElementById('aant-geen').hidden = iets;
+  });
   // Meteen bewerken in het overzicht: Wijzig zet het vak op zijn plek open, Verwijder vraagt het eerst.
   const opnieuw = async () => {
     const y = window.scrollY;
@@ -3103,6 +3292,7 @@ async function toonAantekeningen() {
       if (!knop || !boek) return;
       const a = boek.aantekeningen.find((x) => x.id === knop.dataset.aant);
       if (!a) return;
+      if (knop.dataset.doe === 'deel') return deelAantekening(a, boek);
       if (knop.dataset.doe === 'weg') {
         if (!confirm('Deze aantekening verwijderen?')) return;
         await boekBijwerken(id, { aantekeningen: boek.aantekeningen.filter((x) => x.id !== a.id) });
@@ -3480,6 +3670,45 @@ async function toonProfiel() {
       koppelVanaf();
     });
   koppelVanaf();
+}
+
+// Schrijverspagina: foto en korte levensloop (Wikipedia), al zijn boeken in je kast en je gemiddelde sterren.
+let schrijverTerug = { href: '#/', naam: 'Actueel' };
+let boekVanSchrijver = false;
+async function toonSchrijver(naam) {
+  const nr = schermNr;
+  ruimCoversOp();
+  const boeken = (await alleBoeken())
+    .filter((b) => (b.auteurs ?? []).some((a) => a.split('&').some((x) => kaal(x.trim()) === kaal(naam))))
+    .sort((a, b) => laatsteLeesdatum(b).localeCompare(laatsteLeesdatum(a)) || (Number(b.jaar) || 0) - (Number(a.jaar) || 0));
+  if (nr !== schermNr) return;
+  const gelezen = boeken.filter((b) => b.status === 'Gelezen');
+  const metSterren = boeken.filter((b) => b.sterren);
+  const gem = metSterren.length ? metSterren.reduce((t, b) => t + b.sterren, 0) / metSterren.length : 0;
+  const n = (x, een, meer) => `${x} ${x === 1 ? een : meer}`;
+  app.innerHTML = `
+    <header class="kop">
+      <a class="terug" href="${schrijverTerug.href}"><span class="pijl" aria-hidden="true">‹</span> ${schrijverTerug.naam}</a>
+    </header>
+    <section class="schrijver-pagina">
+      <div class="sp-kop">
+        <div class="sp-foto" id="sp-foto">${veilig(naam.charAt(0))}</div>
+        <div>
+          <p class="lezer-label">Schrijver</p>
+          <h1>${veilig(naam)}</h1>
+          <p class="sp-cijfers">${n(boeken.length, 'boek', 'boeken')} in je kast${gelezen.length ? ` · ${gelezen.length} gelezen` : ''}${gem ? ` · gemiddeld ${gem.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} <span class="klein-ster">★</span>` : ''}</p>
+        </div>
+      </div>
+      <div class="sp-tekst" id="sp-tekst"></div>
+      <h2 class="stat-kop">In je kast</h2>
+    </section>
+    <ul class="lijst">${boeken.map(boekRegel).join('')}</ul>`;
+  const info = (await schrijverGegevens(naam).catch(() => null))?.info;
+  if (!info || nr !== schermNr) return;
+  if (info.foto) document.getElementById('sp-foto').outerHTML = `<img class="sp-foto" src="${veilig(info.foto)}" alt="" data-bij-fout="weg" />`;
+  document.getElementById('sp-tekst').innerHTML = `
+    <p>${veilig(info.tekst)}</p>
+    ${info.url ? `<a class="link-knop" href="${veilig(info.url)}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a>` : ''}`;
 }
 
 // --- Boekennieuws ---
@@ -4166,7 +4395,7 @@ async function toonCoversNalopen() {
 async function toonBoek(id) {
   const nr = schermNr;
   ruimCoversOp();
-  const boek = await haalBoek(id);
+  const [boek, profiel] = await Promise.all([haalBoek(id), haalProfiel()]);
   if (nr !== schermNr) return;
   if (!boek) {
     location.hash = '#/';
@@ -4196,7 +4425,8 @@ async function toonBoek(id) {
       </div>
       <h2>${veilig(titelDelen(boek.titel).hoofd)}</h2>
       ${titelDelen(boek.titel).onder ? `<p class="boek-kop-onder">${veilig(titelDelen(boek.titel).onder)}</p>` : ''}
-      <p class="boek-kop-auteur">${veilig(auteurTekst(boek))}</p>
+      <p class="boek-kop-auteur">${eersteAuteur(boek) ? `<a href="${schrijverHref(eersteAuteur(boek))}">${veilig(auteurTekst(boek))}</a>` : veilig(auteurTekst(boek))}</p>
+      ${boek.leesdata?.length > 1 ? `<p class="herlees-label">${boek.leesdata.length}× gelezen</p>` : ''}
     </div>
     <section class="bevestig">
       <div class="snel-oordeel">
@@ -4240,6 +4470,7 @@ async function toonBoek(id) {
       </div>
 
       <p class="label">Gelezen op</p>
+      <p class="details eerste-keer" id="eerste-keer" hidden></p>
       <ul class="leesdata" id="leesdata"></ul>
       <div class="datum-toevoegen">
         <input type="date" id="nieuwe-datum" value="${vandaag()}" max="${vandaag()}" />
@@ -4263,6 +4494,16 @@ async function toonBoek(id) {
           : ''
       }
       </div>
+      ${
+        profiel.bieb
+          ? `<a class="kobo-zoek bieb-zoek" href="${biebZoekUrl(boek)}" target="_blank" rel="noopener">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zm6 0h4v16h-4zm5.5 1.2l3.9-1 3.6 15.5-3.9.9z" /></svg>
+               Leen bij de bibliotheek ↗
+             </a>`
+          : ''
+      }
+
+      <div class="erbij" id="erbij"></div>
 
       <button class="verwijder" id="verwijder">Boek verwijderen</button>
     </section>
@@ -4287,7 +4528,7 @@ async function toonBoek(id) {
       ${(() => {
         // Eén korte regel: het volgende deel dat je nog niet hebt, of anders wat er is aangekondigd.
         const volgend = volgendDeel(boek, reeksOpNaam(boek.reeks, reeksen), boeken);
-        if (volgend) return `<p class="details">Volgende: deel ${volgend.deel} · ${veilig(volgend.titels[0])}</p>`;
+        if (volgend) return '';
         return boek.reeksVolgende ? `<p class="details">Aangekondigd: ${veilig(boek.reeksVolgende)}</p>` : '';
       })()}
       ${
@@ -4330,6 +4571,64 @@ async function toonBoek(id) {
   });
   tekenReeks();
 
+  // Wat erbij hoort: meer van deze schrijver in je kast, en het volgende deel van de reeks.
+  const erbij = document.getElementById('erbij');
+  const tekenErbij = async () => {
+    const [boeken, reeksen] = await Promise.all([alleBoeken(), reeksLijst()]);
+    if (!erbij.isConnected) return;
+    const naam = eersteAuteur(boek);
+    const meer = naam
+      ? boeken.filter((b) => b.id !== boek.id && kaal(eersteAuteur(b)) === kaal(naam)).sort((a, b) => (Number(b.jaar) || 0) - (Number(a.jaar) || 0))
+      : [];
+    const volgend = boek.reeks ? volgendDeel(boek, reeksOpNaam(boek.reeks, reeksen), boeken) : null;
+    if (!meer.length && !volgend) {
+      erbij.innerHTML = '';
+      return;
+    }
+    erbij.innerHTML = `
+      ${
+        volgend
+          ? `<p class="label">Volgende deel</p>
+             <div class="erbij-volgend">
+               <span><small>Deel ${volgend.deel}</small><strong>${veilig(volgend.titels[0])}</strong></span>
+               <button class="keuze" id="volgend-toevoegen">+ Wil ik lezen</button>
+             </div>`
+          : ''
+      }
+      ${
+        meer.length
+          ? `<p class="label">Meer van ${veilig(naam)} in je kast</p>
+             <div class="erbij-covers">${meer
+               .slice(0, 8)
+               .map((b) => `<a class="erbij-boek" href="#/boek/${b.id}">${coverHtml(b, 'erbij-cover')}<span>${veilig(titelDelen(b.titel).hoofd)}</span></a>`)
+               .join('')}</div>
+             <a class="link-knop erbij-alles" href="${schrijverHref(naam)}">Alles over ${veilig(naam)} ›</a>`
+          : ''
+      }`;
+    document.getElementById('volgend-toevoegen')?.addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      const nieuw = { titel: volgend.titels[0], auteurs: boek.auteurs ?? [] };
+      const al = vindDubbel(nieuw, await alleBoeken());
+      if (!al) {
+        await boekToevoegen({
+          ...nieuw,
+          ...(await zoekCover(nieuw).catch(() => ({}))),
+          reeks: boek.reeks,
+          reeksDeel: volgend.deel,
+          status: 'Wil ik lezen',
+          categorie: boek.categorie,
+          bron: 'reeks',
+          verrijkt: false,
+        });
+        verrijkAlles();
+      }
+      melding(al ? 'Dat deel staat al in je lijst' : 'Op je leeslijst gezet');
+      tekenErbij();
+      tekenReeks();
+    });
+  };
+  tekenErbij();
+
   // Over de schrijver en verfilmingen: op de achtergrond, zonder het scherm op te houden.
   (async () => {
     const naam = eersteAuteur(boek);
@@ -4353,7 +4652,7 @@ async function toonBoek(id) {
         <div>
           <strong>${veilig(info.naam)}</strong>
           <p class="schrijver-tekst">${veilig(info.tekst)}</p>
-          ${info.url ? `<a class="link-knop" href="${veilig(info.url)}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a>` : ''}
+          <a class="link-knop" href="${schrijverHref(naam)}">Alles van deze schrijver ›</a>
         </div>
       </div>`;
     vak.hidden = false;
@@ -4477,6 +4776,11 @@ async function toonBoek(id) {
   });
 
   const tekenLeesdata = () => {
+    // Vaker gelezen: noem het jaar van de eerste keer.
+    const eerste = document.getElementById('eerste-keer');
+    const data = [...boek.leesdata].sort();
+    eerste.hidden = data.length < 2;
+    if (data.length > 1) eerste.textContent = `${data.length}× gelezen · de eerste keer in ${data[0].slice(0, 4)}`;
     const lijst = document.getElementById('leesdata');
     lijst.innerHTML = boek.leesdata.length
       ? boek.leesdata
@@ -4576,6 +4880,7 @@ async function toonBoek(id) {
     const a = (boek.aantekeningen ?? []).find((x) => x.id === knop.dataset.aant);
     if (!a) return;
     if (knop.dataset.doe === 'wijzig') aantFormulier(a);
+    if (knop.dataset.doe === 'deel') deelAantekening(a, boek);
     if (knop.dataset.doe === 'weg' && confirm('Deze aantekening verwijderen?')) {
       await bewaar({ aantekeningen: boek.aantekeningen.filter((x) => x.id !== a.id) });
       tekenAantekeningen();
@@ -4676,6 +4981,13 @@ async function route({ naarBoven = false } = {}) {
   if (vorigeHash === '#/aantekeningen' && /^#\/boek\/\d+$/.test(location.hash)) terugNaar = { href: '#/aantekeningen', naam: 'Aantekeningen' };
   else if (['#/boeken', '#/zoek'].includes(vorigeHash)) terugNaar = { href: '#/boeken', naam: 'Boeken' };
   else if (!/^#\/boek\/\d+$/.test(vorigeHash) && vorigeHash !== location.hash) terugNaar = { href: '#/', naam: 'Actueel' };
+  // De schrijverspagina: terug naar waar je vandaan kwam; een boek dat je daar opent, gaat terug naar de schrijver.
+  const isBoek = (h) => /^#\/boek\/\d+$/.test(h);
+  if (location.hash.startsWith('#/schrijver/') && !(boekVanSchrijver && isBoek(vorigeHash))) {
+    schrijverTerug = isBoek(vorigeHash) ? { href: vorigeHash, naam: 'Boek' } : vorigeHash === '#/profiel' ? { href: '#/profiel', naam: 'Profiel' } : { href: '#/', naam: 'Actueel' };
+  }
+  boekVanSchrijver = vorigeHash.startsWith('#/schrijver/') && isBoek(location.hash);
+  if (boekVanSchrijver) terugNaar = { href: vorigeHash, naam: 'Schrijver' };
   scrollPlekken[vorigeHash] = window.scrollY;
   const vanBoek = Number(vorigeHash.match(/^#\/boek\/(\d+)$/)?.[1]) || 0;
   vorigeHash = location.hash || '#/';
@@ -4716,6 +5028,15 @@ async function route({ naarBoven = false } = {}) {
   else if (location.hash === '#/aantekeningen') toonAantekeningen();
   else if (location.hash === '#/lezer') toonLezer();
   else if (location.hash === '#/kobo') toonKoboCheck();
+  else if (location.hash.startsWith('#/schrijver/')) {
+    let naam = '';
+    try {
+      naam = decodeURIComponent(location.hash.slice('#/schrijver/'.length));
+    } catch {
+      // Onleesbaar adres: dan naar Actueel.
+    }
+    naam ? toonSchrijver(naam) : (location.hash = '#/');
+  }
   else if (location.hash.startsWith('#/analyse/') && geldigeMaand(location.hash.slice('#/analyse/'.length))) toonAnalyse(location.hash.slice('#/analyse/'.length));
   else if (location.hash.startsWith('#/jaar/') && geldigJaar(location.hash.slice('#/jaar/'.length))) toonJaar(location.hash.slice('#/jaar/'.length));
   else if (location.hash.startsWith('#/wrapped/') && geldigJaar(location.hash.slice('#/wrapped/'.length))) toonWrapped(location.hash.slice('#/wrapped/'.length));

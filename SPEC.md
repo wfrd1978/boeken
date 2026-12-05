@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Schrijverspagina: Wil ik lezen-boeken als kaarten in 'Op je leeslijst' (overgenomen uit de boeken-app) |
 | 2026-12-05 | Schrijversfoto's uit meer bronnen, initialen zonder foto, en 'Nog niet in je kast' op de schrijverspagina (overgenomen uit de boeken-app) |
 | 2026-12-05 | Overzicht van alle schrijvers (`#/schrijvers`), overgenomen uit de boeken-app; sortering bewaard via `lokaal` |
 | 2026-12-05 | Foto's van schrijvers betrouwbaarder (opnieuw proberen bij 'te druk', foto apart opnieuw proberen), overgenomen uit de boeken-app |

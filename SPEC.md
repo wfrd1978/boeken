@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | Schrijversbio uit meer bronnen, link 'Meer over [naam]', payoff op het startscherm in één keer rechts uitgelijnd (startscherm 2 s); overgenomen uit de boeken-app |
 | 2026-12-05 | Schrijversfoto's bewaard in de service worker (`deel-fotos-v1`, hooguit 1500); extra zoeken per schrijver één tegelijk, hooguit 25 per keer (overgenomen uit de boeken-app) |
 | 2026-12-05 | Schrijversfoto's: ook niet-vrije foto's van Wikipedia (overgenomen uit de boeken-app) |
 | 2026-12-05 | Schrijversfoto's ook van personen die geen schrijver van beroep zijn (controle via Wikidata), overgenomen uit de boeken-app; zelf een foto kiezen weer weggehaald |

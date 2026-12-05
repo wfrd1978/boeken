@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-05 | 'Nog niet in je kast': tik op een boek voor meer informatie (cover, gegevens, synopsis, Wil ik lezen, bol.com, Kobo alleen bij een e-reader); vertalingen van hetzelfde boek vallen weg via de oorspronkelijke titel bij de KB (`origineleTitels`, niet in de backup). Overgenomen uit de boeken-app, ter test. |
 | 2026-12-05 | 'Nog niet in je kast': Nederlandse uitgaven eerst, geen Duits/Frans; overgenomen uit de boeken-app |
 | 2026-12-05 | Schrijverstekst: *woorden* tussen sterretjes vetgedrukt; overgenomen uit de boeken-app |
 | 2026-12-05 | Engelse schrijverstekst bij het bekijken vertaald (MyMemory, teller via `lokaal`), bewaard als `info.tekstNl`; overgenomen uit de boeken-app |

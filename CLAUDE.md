@@ -62,7 +62,7 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - ~~**Startpagina Actueel en pagina Boeken**~~ (4 dec): overgenomen uit de boeken-app, getest en klaar.
 
-- ~~**Nieuw ontwerp en naam 'Uitgelezen'**~~ (5 dec): overgenomen uit de boeken-app, daar getest en goed. Archivo-letter (zelf gehost), kop UITGELEZEN met 'Uit' in groen, covers als boeken, gouden legger, groen-zwarte koppen, nieuwe profielpagina met potloodje op de foto, startscherm met getypte naam, nieuws met beeld, 'Net uit', grote terugknop. Naam op het beginscherm Uitgelezen; welkomstscherm met de payoff 'Boek uit, het verhaal blijft.'. De klasse `proef` op de pagina zet het ontwerp aan (`public/thema.js`), er is geen proefknop.
+- ~~**Nieuw ontwerp en naam 'Uitgelezen'**~~ (5 dec): overgenomen uit de boeken-app, daar getest en goed. Archivo-letter (zelf gehost), kop UITGELEZEN met 'Uit' in groen, covers als boeken, gouden legger, groen-zwarte koppen, nieuwe profielpagina met potloodje op de foto, startscherm met getypte naam, nieuws met beeld, 'Net uit', grote terugknop. Naam op het beginscherm Uitgelezen; welkomstscherm met de payoff 'Het verhaal blijft.' (eerst 'Boek uit, het verhaal blijft.', ingekort op 5 dec). De klasse `proef` op de pagina zet het ontwerp aan (`public/thema.js`), er is geen proefknop.
 
 - ~~**Nieuwsartikel met beeld**~~ (5 dec, in de boeken-app getest en goed): cover of schrijversfoto klein naast de eerste alinea (de brede cover bovenaan is teruggedraaid).
 
@@ -76,7 +76,7 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Overzicht van alle schrijvers** (5 dec): overgenomen uit de boeken-app, ter test: schakelaar Boeken | Schrijvers bovenaan Boeken, met foto's, aantal boeken, sterren, zoeken en sorteren; link 'Alle schrijvers ›' op het profiel.
 
-- **Schrijversfoto's en 'Nog niet in je kast'** (5 dec): overgenomen uit de boeken-app, ter test: foto's uit meer bronnen (Wikipedia in meer talen, Wikidata, Open Library), anders een groen bolletje met gouden initialen; op de schrijverspagina andere boeken van de schrijver met '+ Wil ik lezen'. Je eigen Wil ik lezen-boeken als kaarten in 'Op je leeslijst', niet in de lijst.
+- **Schrijversfoto's en 'Nog niet in je kast'** (5 dec): overgenomen uit de boeken-app, ter test: foto's uit meer bronnen (Wikipedia in meer talen, Wikidata, Open Library), anders een groen bolletje met gouden initialen; op de schrijverspagina andere boeken van de schrijver met '+ Wil ik lezen'. Je eigen Wil ik lezen-boeken als kaarten in 'Op je leeslijst', niet in de lijst. In de boeken-app getest en goed; daarna nog meer foto's gezocht ('Achternaam, Voornaam' omgedraaid, meer beroepen).
 
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (ter test, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 

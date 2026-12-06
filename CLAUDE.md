@@ -98,6 +98,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Kobo-keuzes bij Meerdere boeken** (6 dec, getest en goed): onder Zet ze op het blok Kobo en boek (zonder e-reader: Gekocht, alleen Papieren boek gekocht), alleen bij Wil ik lezen en Aan het lezen, voor alle aangevinkte boeken.
 
+- **Oplichtend vlak bij laden** (6 dec, ter test): overgenomen uit de boeken-app: een cover die nog laadt licht zacht op (`img.laadt`).
+
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (getest en goed, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 
 ## Wekelijkse taak

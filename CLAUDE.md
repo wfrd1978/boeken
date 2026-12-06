@@ -90,6 +90,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Backupblok opnieuw opgemaakt** (5 dec): overgenomen uit de boeken-app, getest en goed (5 dec): één brede knop, status en aantal boeken op een eigen regel, terugzetten als link; inklapbaar zoals de andere blokken, open als een backup nodig is.
 
+- **Terugblikken op het profiel** (6 dec, ter test): boven de vijfsterrenboeken, laatste drie maanden als kaarten met covers, laatste drie jaren als groene kaarten; geen lange lijst meer. Daarbij opgelost: Mijn vijfsterrenboeken bleef op het profiel van deze app altijd leeg.
+
 - **Scannen bij Meerdere boeken en Nederlandse boeken van schrijvers** (6 dec, ter test): uitleg via de Camera-app met knoppen Plak en Leegmaken; 'Nog niet in je kast' haalt eerst alle Nederlandse uitgaven bij de KB (via de schrijver in het KB-register), hooguit 18. Overgenomen uit de boeken-app.
 
 - **Kobo-keuzes bij Meerdere boeken** (6 dec, getest en goed): onder Zet ze op het blok Kobo en boek (zonder e-reader: Gekocht, alleen Papieren boek gekocht), alleen bij Wil ik lezen en Aan het lezen, voor alle aangevinkte boeken.

@@ -2,7 +2,7 @@ import { lokaal } from './lokaal.js';
 import { maakDeelkaart, maakCitaatkaart, maakMaandkaart } from './deelkaart.js';
 import { opmaakHtml, opmaakUitHtml, opmaakVeldHtml, startOpmaak, inlineOpmaak, kaal as zonderOpmaak } from './opmaak.js';
 import { moetWatIsNieuwTonen, toonWatIsNieuw, archief, archiefHtml, uitgaveNaam } from './watisnieuw.js';
-import { maakInrichten, inrichtenHtml, koppelInrichten, PROFIEL_BLOKKEN } from './inrichten.js';
+import { maakInrichten, inrichtenHtml, koppelInrichten, PROFIEL_BLOKKEN, terugblikVoorTop } from './inrichten.js';
 import { wrappedKaarten, maakWrappedAfbeelding, wrappedVanzelf, tegelTekst, LEESCITAAT } from './wrapped.js';
 import { kleurVlakNaarCover } from './kleur.js';
 import { gemiddeldeBladzijden, doelInCijfers, doelAanmoediging, moetDoelVragen } from './leesdoel.js';
@@ -1425,6 +1425,16 @@ async function toonKoboCheck() {
 
 const INRICHTEN = maakInrichten(lokaal);
 const PROFIEL_INRICHTEN = maakInrichten(lokaal, PROFIEL_BLOKKEN, 'profielBlokken');
+// Eén keer: Terugblikken boven de vijfsterrenboeken, ook als je het profiel al had ingericht.
+try {
+  if (!lokaal.getItem('terugblikVoorTop')) {
+    const bewaard = JSON.parse(lokaal.getItem('profielBlokken') || 'null');
+    if (Array.isArray(bewaard)) lokaal.setItem('profielBlokken', JSON.stringify(terugblikVoorTop(bewaard)));
+    lokaal.setItem('terugblikVoorTop', 'ja');
+  }
+} catch {
+  // Geen opslag: dan de vaste volgorde.
+}
 let profielInrichtenOpen = false;
 
 // Nieuw ontwerp: de titel bij Nu aan het lezen wordt kleiner tot het langste woord heel past,
@@ -3699,25 +3709,31 @@ async function toonLezer(bewerken = false) {
   });
 }
 
-// Jaar- en maandoverzichten op het profiel: de jaren en de laatste drie maanden, de rest ingeklapt.
+// Terugblikken op het profiel (en op Actueel): de laatste drie maanden als kaarten met covers,
+// daaronder de laatste drie jaren. Bewust geen lange lijst: oudere maanden zie je in het jaaroverzicht.
 function terugblikHtml(boeken) {
-  // Jaar- en maandoverzichten samen: de jaren en de laatste drie maanden, de rest ingeklapt.
-  const jaren = jarenMetLezen(boeken).slice(0, 6);
-  const maanden = maandenMetLezen(boeken).slice(0, 12);
+  const maanden = maandenMetLezen(boeken).slice(0, 3);
+  const jaren = jarenMetLezen(boeken).slice(0, 3);
   if (!jaren.length && !maanden.length) return '';
-  const knop = (href, tekst) => `<li><a href="${href}">${veilig(tekst)}</a></li>`;
+  const ditJaar = String(new Date().getFullYear());
+  const aantal = (n) => (n === 1 ? '1 boek' : `${n} boeken`);
+  const laatste = (b) => [...(b.leesdata ?? [])].sort().at(-1) ?? '';
+  const maandKaart = (m) => {
+    const lijst = gelezenIn(boeken, m).sort((a, b) => laatste(b).localeCompare(laatste(a)));
+    const covers = lijst.slice(0, 3).map((b) => coverHtml(b, 'tb-cover')).join('');
+    return `<a class="tb-kaart" href="#/analyse/${m}">
+        <span class="tb-covers tb-n${Math.min(lijst.length, 3)}">${covers}</span>
+        <strong>${veilig(maandNaam(m, false))}</strong>
+        <span class="tb-onder">${m.slice(0, 4) === ditJaar ? '' : `${m.slice(0, 4)} · `}${aantal(lijst.length)}</span>
+      </a>`;
+  };
+  const jaarKaart = (j) => {
+    const n = boeken.filter((b) => b.status !== 'Gestopt' && (b.leesdata ?? []).some((d) => d.slice(0, 4) === j)).length;
+    return `<a class="tb-jaar" href="#/jaar/${j}"><strong>${j}</strong><span>${aantal(n)}</span><span class="tb-pijl" aria-hidden="true">›</span></a>`;
+  };
   return `<h2 class="stat-kop">Terugblikken</h2>
-    <ul class="analyse-maanden">${jaren.map((j) => knop(`#/jaar/${j}`, `Jaar ${j}`)).join('')}${maanden
-      .slice(0, 3)
-      .map((m) => knop(`#/analyse/${m}`, maandNaam(m)))
-      .join('')}</ul>
-    ${
-      maanden.length > 3
-        ? `<details class="uitleg"><summary>Eerdere maanden</summary>
-             <ul class="analyse-maanden">${maanden.slice(3).map((m) => knop(`#/analyse/${m}`, maandNaam(m))).join('')}</ul>
-           </details>`
-        : ''
-    }`;
+    ${maanden.length ? `<div class="tb-maanden">${maanden.map(maandKaart).join('')}</div>` : ''}
+    ${jaren.length ? `<div class="tb-jaren">${jaren.map(jaarKaart).join('')}</div>` : ''}`;
 }
 
 // Op het profiel: 'Alles ›' bij een rij en de leeslijst bij het leesdoel openen die tab op Boeken.
@@ -3747,6 +3763,10 @@ async function toonProfiel() {
     if (nr !== schermNr) return;
   }
   const gelezen = boeken.filter((b) => b.status === 'Gelezen').length;
+  // Je vijfsterrenboeken, nieuwste eerst (voor het blok op het profiel).
+  const top = boeken
+    .filter((b) => b.sterren === 5)
+    .sort((a, b) => laatsteLeesdatum(b).localeCompare(laatsteLeesdatum(a)) || a.titel.localeCompare(b.titel, 'nl'));
   app.innerHTML = `
     <header class="kop">
       <a class="terug" href="${terugNaar.href}"><span class="pijl" aria-hidden="true">‹</span> ${terugNaar.naam}</a>

@@ -90,7 +90,7 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Backupblok opnieuw opgemaakt** (5 dec): overgenomen uit de boeken-app, getest en goed (5 dec): één brede knop, status en aantal boeken op een eigen regel, terugzetten als link; inklapbaar zoals de andere blokken, open als een backup nodig is.
 
-- **Wrapped: landen en verfilmingen** (6 dec, verfilmingen getest en goed; landen ter test): overgenomen uit de boeken-app, met laadscherm (opverende covers, wisselende regel), elk een eigen grens van tien seconden en in december/januari vooraf opgehaald (`boeken:wrappedVoorbereid`): kaarten 'Je las de wereld rond' (KB en Wikidata) en 'Ook op het scherm' (verfilmde boeken van dit jaar).
+- **Wrapped: verfilmingen en laadscherm** (6 dec, verfilmingen getest en goed; laadscherm ter test): overgenomen uit de boeken-app: kaart 'Ook op het scherm' (verfilmde boeken van dit jaar), laadscherm met opverende covers en een wisselende regel, hooguit tien seconden wachten, in december/januari vooraf opgehaald (`boeken:wrappedVoorbereid`). De landenkaart is op verzoek weer weggehaald (herkende te weinig landen).
 
 - **Terugblikken op het profiel** (6 dec, getest en goed; jaren paginabreed getest en goed): boven de vijfsterrenboeken, laatste drie maanden als kaarten met covers, laatste drie jaren als groene kaarten; geen lange lijst meer. Daarbij opgelost: Mijn vijfsterrenboeken bleef op het profiel van deze app altijd leeg.
 

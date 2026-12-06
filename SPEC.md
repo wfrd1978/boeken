@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-06 | Meerdere boeken: blok Kobo en boek (zonder e-reader: Gekocht) onder Zet ze op, alleen bij Wil ik lezen en Aan het lezen, voor alle aangevinkte boeken; status en keuzes blijven staan bij Ander resultaat. |
 | 2026-12-05 | De gebruiker heeft alles getest: alle onderdelen die op 'ter test' stonden, staan op 'getest en goed'. |
 | 2026-12-05 | Controle beide apps: kleine verschillen gelijkgetrokken (marge knoppen jaaranalyse en welkomstscherm, label 'Gekocht' zonder e-reader, '0 met vijf sterren' niet meer tonen). |
 | 2026-12-05 | Backupblok inklapbaar zoals de andere blokken; open als een backup nodig is. Ter test. |

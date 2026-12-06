@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-06 | Kaartje 'Je leesmaand' in de kleur van de covers (uit de boeken-app). |
 | 2026-12-06 | Covers die nog laden: zacht oplichtend vlak (uit de boeken-app). |
 | 2026-12-06 | Wrapped: kaart 'Je las de wereld rond' weer weg (uit de boeken-app). |
 | 2026-12-06 | Wrapped: laadscherm en landen/verfilmingen sneller en los van elkaar (uit de boeken-app). |

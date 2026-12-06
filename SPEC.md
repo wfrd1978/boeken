@@ -8,6 +8,7 @@ en verfilmingen uit Wikipedia en Wikidata. Alles gratis.
 
 | Datum | Beslissing |
 |-------|------------|
+| 2026-12-06 | Wrapped: kaarten 'Je las de wereld rond' en 'Ook op het scherm' (uit de boeken-app). |
 | 2026-12-06 | Terugblikken: de jaren als paginabrede balken onder elkaar. |
 | 2026-12-06 | Terugblikken boven de vijfsterrenboeken, drie maandkaarten met covers en drie jaarkaarten. Vijfsterrenboeken op het profiel weer zichtbaar (lijst werd niet klaargezet). |
 | 2026-12-06 | Meerdere boeken: scannen via de Camera-app met knoppen Plak en Leegmaken. 'Nog niet in je kast' eerst uit de KB (alle Nederlandse uitgaven via de schrijver in het KB-register), hooguit 18. |

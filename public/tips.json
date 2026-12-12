@@ -1,345 +1,284 @@
 {
-  "gemaakt": "2026-12-05",
-  "ronde": "2026-week-50",
+  "gemaakt": "2026-12-12",
+  "ronde": "2026-week-51",
   "tips": [
     {
-      "id": "2026w50-breekpunt",
+      "id": "2026w51-vrijstaat",
       "soort": "nieuw",
-      "titel": "Breekpunt",
+      "titel": "Vrijstaat",
       "auteurs": [
-        "David Baldacci"
+        "Lena Sundström",
+        "Jens Mikkelsen"
       ],
-      "isbn": "9789400520578",
       "jaar": 2026,
-      "uitgever": "A.W. Bruna Uitgevers",
-      "reden": "Voor wie houdt van vaart en internationale intriges, met een held die op eigen houtje de waarheid zoekt.",
-      "synopsis": "Een oorlogscorrespondent wordt in Manhattan neergeschoten en de oud-inlichtingenanalist met wie ze had afgesproken, is spoorloos. Travis Devine moet uitzoeken wie het doelwit was en waarom. Zijn onderzoek brengt hem van New York naar Australië, in een wereld van geheime diensten en Russische maffia.",
+      "reden": "Voor wie houdt van Scandinavische spanning waarin journalisten de waarheid boven water halen.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w50-gouden-uur",
+      "id": "2026w51-mijn-duistere-gebed",
       "soort": "nieuw",
-      "titel": "Gouden uur",
+      "titel": "Mijn duistere gebed",
       "auteurs": [
-        "Linda van Rijn"
+        "S.A. Cosby"
       ],
-      "isbn": "9789463099318",
       "jaar": 2026,
-      "uitgever": "Uitgeverij Marmer",
-      "reden": "Voor wie een spannend verhaal zoekt met zon, Italiaanse sfeer en een vleugje romantiek.",
-      "synopsis": "Fotograaf Mara woont al drie jaar op Sicilië en werkt mee aan de opnames van een grote internationale serie. Dan vraagt een onbekende vrouw haar om hulp bij de zoektocht naar haar verdwenen zus. Mara vergeet het voorval, tot het haar eigen leven raakt.",
+      "reden": "Voor wie houdt van rauwe, sfeervolle misdaadverhalen uit het zuiden van Amerika.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w50-de-vrouw-in-de-kooi",
+      "id": "2026w51-vaderland",
       "soort": "parel",
-      "titel": "De vrouw in de kooi",
+      "titel": "Vaderland",
       "auteurs": [
-        "Jussi Adler-Olsen"
+        "Robert Harris"
       ],
-      "isbn": "9789044640717",
-      "jaar": 2010,
-      "uitgever": "Prometheus",
-      "reden": "Voor wie Scandinavische misdaad met humor en eigenzinnige rechercheurs wil ontdekken: het eerste deel van de serie rond afdeling Q.",
-      "synopsis": "Rechercheur Carl Mørck wordt na een mislukte actie weggezet op een nieuwe afdeling voor oude, onopgeloste zaken. Samen met zijn opvallende assistent duikt hij in de verdwijning van een politica, jaren eerder. Al snel wordt het een race tegen de klok.",
-      "categorie": "Thriller & spanning"
-    },
-    {
-      "id": "2026w50-de-nazi-en-de-psychiater",
-      "soort": "nieuw",
-      "titel": "De nazi en de psychiater",
-      "auteurs": [
-        "Jack El-Hai"
-      ],
-      "isbn": "9789029556828",
-      "jaar": 2026,
-      "uitgever": "De Arbeiderspers",
-      "reden": "Voor wie geboeid is door de vraag hoe gewone mensen tot het kwaad komen, verteld als waargebeurde geschiedenis.",
-      "synopsis": "In 1945 meldt Hermann Göring zich als gevangene bij de Amerikanen. Tijdens de processen van Neurenberg onderzoekt legerpsychiater Douglas Kelley hem met gesprekken en tests, op zoek naar wat nazi's anders maakt. Tussen de twee mannen groeit een vertrouwelijkheid die voor Kelley zelf grote gevolgen heeft.",
-      "categorie": "Oorlog & geschiedenis"
-    },
-    {
-      "id": "2026w50-spionnenfamilie",
-      "soort": "nieuw",
-      "titel": "Spionnenfamilie",
-      "auteurs": [
-        "Christine Kuehn"
-      ],
-      "isbn": "9789046834626",
-      "jaar": 2026,
-      "uitgever": "Nieuw Amsterdam",
-      "reden": "Voor wie houdt van waargebeurde familiegeheimen uit de Tweede Wereldoorlog die lezen als een spionageroman.",
-      "synopsis": "Een brief van een filmmaker zet Christine Kuehn op het spoor van het verleden van haar familie. Haar grootouders blijken vooraanstaande nazi's te zijn geweest, en de familie werd naar Hawaï gestuurd, waar ze betrokken raakte bij de voorbereiding van de aanval op Pearl Harbor. Ze reconstrueert het verhaal uit brieven en FBI-documenten.",
-      "categorie": "Oorlog & geschiedenis"
-    },
-    {
-      "id": "2026w50-haar-naam-was-sarah",
-      "soort": "parel",
-      "titel": "Haar naam was Sarah",
-      "auteurs": [
-        "Tatiana de Rosnay"
-      ],
-      "isbn": "9789026339905",
-      "jaar": 2008,
-      "uitgever": "Ambo|Anthos",
-      "reden": "Voor wie een aangrijpende historische roman zoekt over oorlog, schuld en wat families verzwijgen.",
-      "synopsis": "Parijs, 1942: de tienjarige Sarah wordt met haar ouders opgepakt, nadat ze haar broertje in een kast heeft verstopt en de sleutel heeft meegenomen. Zestig jaar later schrijft een Amerikaanse journaliste over deze razzia. Haar onderzoek leidt naar een goed bewaard geheim in haar eigen schoonfamilie.",
-      "categorie": "Oorlog & geschiedenis"
-    },
-    {
-      "id": "2026w50-de-laatste-slag",
-      "soort": "nieuw",
-      "titel": "De laatste slag",
-      "auteurs": [
-        "Maarten van der Weijden"
-      ],
-      "isbn": "9789026375910",
-      "jaar": 2026,
-      "uitgever": "Ambo|Anthos",
-      "reden": "Voor wie houdt van persoonlijke sportverhalen over doorzetten, verlies en opnieuw beginnen.",
-      "synopsis": "Olympisch kampioen zwemmen Maarten van der Weijden vertelt wat hij leerde van falen, pijn en volhouden. Hij kijkt terug op zijn Elfstedentochten en de jaren daarna, waarin hij zijn vader en zijn beste vriend verloor en zijn huwelijk eindigde. Een open boek over wat hem heeft gevormd.",
-      "categorie": "Sport"
-    },
-    {
-      "id": "2026w50-jaap-stam",
-      "soort": "nieuw",
-      "titel": "Jaap Stam",
-      "auteurs": [
-        "Willem Vissers"
-      ],
-      "isbn": "9789048876334",
-      "jaar": 2026,
-      "uitgever": "Inside",
-      "reden": "Voor voetballiefhebbers die het verhaal achter een van de beste Nederlandse verdedigers willen lezen.",
-      "synopsis": "Van de amateurvelden in Kampen naar PSV en Manchester United, waar hij de duurste verdediger ter wereld werd. Sportjournalist Willem Vissers beschrijft de loopbaan van Jaap Stam, inclusief de moeilijke begintijd in Engeland en zijn groei tot icoon van het verdedigen.",
-      "categorie": "Sport"
-    },
-    {
-      "id": "2026w50-ik-zlatan",
-      "soort": "parel",
-      "titel": "Ik, Zlatan",
-      "auteurs": [
-        "Zlatan Ibrahimović",
-        "David Lagercrantz"
-      ],
-      "isbn": "9789026364013",
-      "jaar": 2012,
-      "uitgever": "Ambo|Anthos",
-      "reden": "Voor wie een rauwe, eerlijke voetbalautobiografie wil lezen, ook als je zelf weinig met voetbal hebt.",
-      "synopsis": "Zlatan Ibrahimović vertelt hoe hij als immigrantenzoon uit een buitenwijk van Malmö uitgroeide tot wereldster. Hij is openhartig over zijn jeugd, zijn karakter en de clubs waar hij speelde.",
-      "categorie": "Sport"
-    },
-    {
-      "id": "2026w50-spion-van-de-mossad",
-      "soort": "nieuw",
-      "titel": "Spion van de Mossad",
-      "auteurs": [
-        "Jonathan Mor",
-        "Silvan Schoonhoven"
-      ],
-      "isbn": "9789048879267",
-      "jaar": 2026,
-      "uitgever": "Hollands Diep",
-      "reden": "Voor wie houdt van waargebeurde levensverhalen die zo spannend zijn als een film.",
-      "synopsis": "Een jongen uit Overijssel gaat werken voor de Israëlische inlichtingendienst Mossad. Hij werft agenten, werkt onder dekmantels en neemt deel aan geheime operaties, tot hij op een dodenlijst belandt en moet vluchten. Tegelijk een inkijk in hoe zo'n geheime dienst van binnen werkt.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w50-dansen-op-een-vulkaan",
-      "soort": "nieuw",
-      "titel": "Dansen op een vulkaan",
-      "auteurs": [
-        "John van den Heuvel"
-      ],
-      "isbn": "9789083560090",
-      "jaar": 2026,
-      "uitgever": "Ezo Wolf",
-      "reden": "Voor wie wil lezen hoe de Nederlandse onderwereld eruitziet door de ogen van iemand die er decennia middenin stond.",
-      "synopsis": "Oud-undercoveragent en misdaadverslaggever John van den Heuvel blikt terug op ruim 35 jaar tussen criminelen, advocaten, slachtoffers en justitie. Hij bespreekt bekende zaken van toen en nu en wat er volgens hem misgaat in de misdaadbestrijding.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w50-als-adem-lucht-wordt",
-      "soort": "parel",
-      "titel": "Als adem lucht wordt",
-      "auteurs": [
-        "Paul Kalanithi"
-      ],
-      "isbn": "9789048854370",
-      "jaar": 2016,
-      "uitgever": "Hollands Diep",
-      "reden": "Voor wie een ontroerend en wijs levensverhaal zoekt over wat er werkelijk toe doet.",
-      "synopsis": "Neurochirurg Paul Kalanithi hoort op zijn zesendertigste dat hij ongeneeslijk ziek is. Van arts wordt hij patiënt. In zijn laatste maanden schrijft hij over zijn leven, zijn vak en de vraag wat het leven de moeite waard maakt als de dood dichtbij is.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w50-het-einde-van-de-wereld-zoals-we-die-kennen",
-      "soort": "nieuw",
-      "titel": "Het einde van de wereld zoals we die kennen",
-      "auteurs": [
-        "Rudi Vranckx"
-      ],
-      "isbn": "9789464105315",
-      "jaar": 2026,
-      "uitgever": "Horizon",
-      "reden": "Voor wie de snel veranderende wereldpolitiek beter wil begrijpen, uitgelegd door een ervaren oorlogsverslaggever.",
-      "synopsis": "Sinds de Russische inval in Oekraïne volgen geopolitieke ontwikkelingen elkaar snel op. Rudi Vranckx zet op een rij wat er verandert in de wereldorde en wat dat betekent voor Europa, de NAVO en de verhouding met de Verenigde Staten.",
-      "categorie": "Journalistiek & samenleving"
-    },
-    {
-      "id": "2026w50-de-zorgcowboy",
-      "soort": "nieuw",
-      "titel": "De zorgcowboy",
-      "auteurs": [
-        "Paul Schram"
-      ],
-      "isbn": "9789026373701",
-      "jaar": 2026,
-      "uitgever": "Ambo|Anthos",
-      "reden": "Voor wie houdt van diepgravende onderzoeksjournalistiek over een onderwerp dat iedereen raakt: de zorg.",
-      "synopsis": "Co-Med beloofde de toekomst van de huisartsenzorg te worden en nam in korte tijd praktijken in heel Nederland over. Op basis van interne stukken, rechtszaken en vele gesprekken reconstrueert Paul Schram hoe het misging, hoe toezicht faalde en hoe patiënten zonder huisarts kwamen te zitten.",
-      "categorie": "Journalistiek & samenleving"
-    },
-    {
-      "id": "2026w50-dit-kan-niet-waar-zijn",
-      "soort": "parel",
-      "titel": "Dit kan niet waar zijn",
-      "auteurs": [
-        "Joris Luyendijk"
-      ],
-      "isbn": "9789493304765",
+      "isbn": "9789023495048",
       "jaar": 2015,
-      "uitgever": "Uitgeverij Pluim",
-      "reden": "Voor wie wil begrijpen hoe de financiële wereld werkt, helder en toegankelijk verteld.",
-      "synopsis": "Joris Luyendijk bracht twee jaar door in de Londense City en sprak met talloze bankiers. Hij laat zien hoe de financiële wereld in elkaar zit en waarom de crisis van 2008 bijna alles liet instorten.",
+      "uitgever": "Cargo",
+      "reden": "Voor wie houdt van historische thrillers die spelen met de vraag 'wat als?'.",
+      "synopsis": "Berlijn, 1964: Hitler heeft de oorlog gewonnen. Rechercheur Xavier March onderzoekt de dood van een man die in een meer is gevonden. Hij stuit op een gruwelijk spoor van corruptie en Zwitserse bankiers dat naar het hart van het Derde Rijk leidt.",
+      "categorie": "Thriller & spanning"
+    },
+    {
+      "id": "2026w51-de-boekenbewaarster",
+      "soort": "nieuw",
+      "titel": "De boekenbewaarster van Auschwitz",
+      "auteurs": [
+        "Dita Kraus"
+      ],
+      "isbn": "9789049210939",
+      "jaar": 2026,
+      "uitgever": "Boekerij",
+      "reden": "Voor wie houdt van persoonlijke getuigenissen over moed in de zwaarste omstandigheden.",
+      "synopsis": "Dita Kraus werd in 1929 in Praag geboren en overleefde Theresienstadt, Auschwitz en Bergen-Belsen. In het kamp bewaakte ze de paar boeken die gevangenen langs de bewakers hadden gesmokkeld. Ze vertelt over haar jeugd, de kampen en haar leven daarna in Israël. Eerder verschenen onder de titel Dita.",
+      "categorie": "Oorlog & geschiedenis"
+    },
+    {
+      "id": "2026w51-ik-ontsnapte-uit-auschwitz",
+      "soort": "parel",
+      "titel": "Ik ontsnapte uit Auschwitz",
+      "auteurs": [
+        "Rudolf Vrba"
+      ],
+      "isbn": "9789401920865",
+      "jaar": 2025,
+      "uitgever": "De Fontein",
+      "reden": "Voor wie een aangrijpend ooggetuigenverslag uit de Tweede Wereldoorlog zoekt.",
+      "synopsis": "In 1942 wordt de Slowaakse Jood Rudolf Vrba naar Auschwitz gedeporteerd. Op 7 april 1944 ontsnapt hij samen met Alfred Wetzler, om de wereld te vertellen wat er in het kamp gebeurt. Zijn verslag van het kampleven en de vlucht is een van de belangrijkste getuigenissen over Auschwitz.",
+      "categorie": "Oorlog & geschiedenis"
+    },
+    {
+      "id": "2026w51-sherida",
+      "soort": "nieuw",
+      "titel": "Sherida",
+      "auteurs": [
+        "Peter van der Meeren",
+        "Trijnie Duut"
+      ],
+      "jaar": 2026,
+      "reden": "Voor wie houdt van openhartige sportverhalen over de prijs van topsport.",
+      "synopsis": "Sherida Spitse speelde 248 interlands en is een boegbeeld van het Nederlandse vrouwenvoetbal. Naast haar sportieve hoogtepunten vertelt ze openhartig over haar zwaarste periode, waarin ze grote bedragen vergokte. Een eerlijk verhaal over toewijding, moederschap en de schaduwkant van succes.",
+      "categorie": "Sport"
+    },
+    {
+      "id": "2026w51-ravage",
+      "soort": "nieuw",
+      "titel": "Ravage",
+      "auteurs": [
+        "Nick Klaessens"
+      ],
+      "isbn": "9789062226139",
+      "jaar": 2026,
+      "uitgever": "Volt",
+      "reden": "Voor wie wielrennen volgt en wil weten wat een zwaar ongeluk met renners doet.",
+      "categorie": "Sport"
+    },
+    {
+      "id": "2026w51-het-plan",
+      "soort": "parel",
+      "titel": "Het plan",
+      "auteurs": [
+        "Nando Boers"
+      ],
+      "isbn": "9789026370700",
+      "jaar": 2025,
+      "uitgever": "Ambo|Anthos",
+      "reden": "Voor wie wil zien hoe een topploeg in het wielrennen van binnenuit werkt.",
+      "synopsis": "Nando Boers trok jarenlang op met Team Jumbo-Visma en beschrijft van binnenuit hoe de ploeg met een bijna maniakale planmatige aanpak uitgroeide tot de beste wielerploeg ter wereld. Het boek won de Nico Scheepmaker Beker voor het beste sportboek.",
+      "categorie": "Sport"
+    },
+    {
+      "id": "2026w51-toos-van-der-valk",
+      "soort": "nieuw",
+      "titel": "Toos van der Valk, mijn ontvoering",
+      "auteurs": [
+        "Elle van Rijn"
+      ],
+      "jaar": 2026,
+      "reden": "Voor wie houdt van waargebeurde verhalen, verteld door wie het zelf meemaakte.",
+      "categorie": "Biografie & levensverhaal"
+    },
+    {
+      "id": "2026w51-uit-de-schaduw-van-het-geloof",
+      "soort": "nieuw",
+      "titel": "Uit de schaduw van het geloof",
+      "auteurs": [
+        "Femke Flietstra"
+      ],
+      "jaar": 2026,
+      "reden": "Voor wie houdt van eerlijke levensverhalen over grote keuzes en opnieuw beginnen.",
+      "synopsis": "Femke Flietstra groeit op in een streng religieuze gemeenschap, in een gezin met zeventien kinderen. Op haar vijfentwintigste besluit ze uit de gemeenschap te stappen en staat ze er voor het eerst alleen voor. Ze vertelt openhartig over haar jeugd, haar besluit en hoe haar familie daarop reageerde.",
+      "categorie": "Biografie & levensverhaal"
+    },
+    {
+      "id": "2026w51-rinkeldekink",
+      "soort": "parel",
+      "titel": "Rinkeldekink",
+      "auteurs": [
+        "Martine Bijl"
+      ],
+      "isbn": "9789025453398",
+      "jaar": 2018,
+      "uitgever": "Atlas Contact",
+      "reden": "Voor wie houdt van ontroerende en geestige verhalen over het leven na een grote tegenslag.",
+      "synopsis": "Na een herseninfarct moet Martine Bijl haar leven opnieuw vinden. Met humor en eerlijkheid beschrijft ze hoe dat ging, en hoe haar man haar daarbij steunde.",
+      "categorie": "Biografie & levensverhaal"
+    },
+    {
+      "id": "2026w51-poldercoke",
+      "soort": "nieuw",
+      "titel": "Poldercoke",
+      "auteurs": [
+        "Joost van der Wegen",
+        "Roel Janssen"
+      ],
+      "jaar": 2026,
+      "reden": "Voor wie wil begrijpen hoe de drugshandel de Nederlandse samenleving binnendringt.",
       "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w50-de-koffiebar-in-perlarosa",
+      "id": "2026w51-in-de-greep-van-de-goeroe",
       "soort": "nieuw",
-      "titel": "De koffiebar in Perlarosa",
+      "titel": "In de greep van de goeroe",
       "auteurs": [
-        "Rosanna Ley"
+        "Ivo van Woerden"
       ],
-      "isbn": "9789020561180",
       "jaar": 2026,
-      "uitgever": "Z&K",
-      "reden": "Voor wie houdt van feelgood met een familiegeheim en Italiaanse dorpjes.",
-      "synopsis": "In 1965 wordt de jonge Marilyn verliefd op de Italiaan Bruno, maar hun tijd samen is kort. Ruim vijftig jaar later vindt haar dochter Lily na Marilyns dood een foto van een baby. Ze reist naar Italië om uit te zoeken wie dat kind is.",
-      "categorie": "Roman & humor"
+      "reden": "Voor wie wil weten hoe ver mensen gaan als ze ergens in geloven.",
+      "synopsis": "Journalist Ivo van Woerden deed jarenlang onderzoek naar de Nederlandse 'Instagram-goeroe' Bentinho Massaro, die met spirituele video's een grote aanhang opbouwde in de Verenigde Staten. Het boek laat zien hoe internet een gouden tijd voor goeroes heeft gebracht. Bekend van de HBO-docuserie De Influencer Goeroe.",
+      "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w50-moet-alles-kapot",
-      "soort": "nieuw",
-      "titel": "Moet alles kapot?",
-      "auteurs": [
-        "Youp van 't Hek"
-      ],
-      "isbn": "9789400414129",
-      "jaar": 2026,
-      "uitgever": "Thomas Rap",
-      "reden": "Voor wie houdt van scherpe, grappige columns over het nieuws en de wereld van nu.",
-      "synopsis": "Een bundel van de wekelijkse NRC-columns van Youp van 't Hek. Met humor als belangrijkste wapen kijkt hij naar oorlogen, klimaat, politiek en de kleine ergernissen van alledag.",
-      "categorie": "Roman & humor"
-    },
-    {
-      "id": "2026w50-pogingen-iets-van-het-leven-te-maken",
+      "id": "2026w51-bloedfraude",
       "soort": "parel",
-      "titel": "Pogingen iets van het leven te maken",
+      "titel": "Bloedfraude",
       "auteurs": [
-        "Hendrik Groen"
+        "John Carreyrou"
       ],
-      "isbn": "9789029089975",
-      "jaar": 2014,
-      "uitgever": "Meulenhoff",
-      "reden": "Voor wie wil lachen en ontroerd worden door een eigenwijze oudere die zich niet laat kennen.",
-      "synopsis": "Hendrik Groen is 83 en woont in een verzorgingshuis in Amsterdam-Noord. Hij is niet van plan alleen nog koffie te drinken achter de geraniums. In korte dagboekstukjes laat hij je een jaar meeleven met de ups en downs van zijn leven.",
+      "isbn": "9789401609852",
+      "jaar": 2018,
+      "uitgever": "Xander",
+      "reden": "Voor wie houdt van onthullende verhalen over bedrog in de wereld van geld en macht.",
+      "synopsis": "Elizabeth Holmes richtte op haar negentiende Theranos op, de meest veelbelovende start-up van Silicon Valley, met een revolutionaire manier van bloedtesten. Het bedrijf haalde enorme bedragen op, maar bleek gebouwd op leugens. Pulitzerprijswinnaar John Carreyrou onthulde de fraude.",
+      "categorie": "Journalistiek & samenleving"
+    },
+    {
+      "id": "2026w51-mijn-vrienden",
+      "soort": "nieuw",
+      "titel": "Mijn vrienden",
+      "auteurs": [
+        "Fredrik Backman"
+      ],
+      "jaar": 2026,
+      "reden": "Voor wie houdt van warme verhalen met humor en een brok in de keel.",
       "categorie": "Roman & humor"
     },
     {
-      "id": "2026w50-wat-is-er-mis-met-de-wereld",
+      "id": "2026w51-het-eetcafe-van-hoopvolle-dagen",
       "soort": "nieuw",
-      "titel": "Wat is er mis met de wereld",
+      "titel": "Het eetcafé van hoopvolle dagen",
       "auteurs": [
-        "Tim Keller"
+        "Yoko Mure"
       ],
-      "isbn": "9789051946444",
       "jaar": 2026,
-      "uitgever": "Uitgeverij Van Wijnen",
-      "reden": "Voor wie op zoek is naar een helder christelijk boek over het kwaad in de wereld en in onszelf.",
-      "synopsis": "Tim Keller onderzoekt wat de Bijbel zegt over zonde: geen abstract begrip, maar iets wat in het dagelijks leven doorwerkt. Hij verbindt Bijbelstudie met praktische toepassing en wijst op genade als bron van hoop. Het boek is samengesteld uit zijn preken.",
-      "categorie": "Geloof & zingeving"
+      "reden": "Voor wie houdt van troostrijke Japanse verhalen over een nieuw begin.",
+      "synopsis": "Na de plotselinge dood van haar moeder laat Akiko haar carrière achter zich en keert ze terug naar haar geboorteplaats. Ze blaast de eetzaak van haar moeder nieuw leven in, met hulp van haar keukenhulp, een zwerfkat en de buurtbewoners. Een roman over rouw en de troost van dagelijkse rituelen.",
+      "categorie": "Roman & humor"
     },
     {
-      "id": "2026w50-radicale-rust",
-      "soort": "nieuw",
-      "titel": "Radicale rust",
-      "auteurs": [
-        "Barbara Zwaan"
-      ],
-      "isbn": "9789043544795",
-      "jaar": 2026,
-      "uitgever": "KokBoekencentrum",
-      "reden": "Voor wie in onrustige tijden zoekt naar innerlijke rust en inspiratie, alleen of in een leesgroep.",
-      "synopsis": "Barbara Zwaan brengt het denken van Etty Hillesum, Simone Weil en Edith Stein samen rond de vraag hoe je rust vindt in tijden van crisis. Rust is volgens haar meer dan ontspanning: een innerlijke kracht, gevoed door stilte, gebed en verbondenheid.",
-      "categorie": "Geloof & zingeving"
-    },
-    {
-      "id": "2026w50-het-boek-van-vreugde",
+      "id": "2026w51-het-rosie-project",
       "soort": "parel",
-      "titel": "Het boek van vreugde",
+      "titel": "Het Rosie project",
       "auteurs": [
-        "Dalai Lama",
-        "Desmond Tutu",
-        "Douglas Abrams"
+        "Graeme Simsion"
       ],
-      "isbn": "9789041716507",
-      "jaar": 2016,
-      "uitgever": "Rainbow",
-      "reden": "Voor wie een warm en wijs boek zoekt over geluk ondanks tegenslag, van welke levensbeschouwing ook.",
-      "synopsis": "Twee oude vrienden en Nobelprijswinnaars kijken terug op hun bewogen levens. Ze zoeken samen een antwoord op de vraag hoe je vreugdevol kunt leven, ook als er verdriet en tegenslag is.",
+      "isbn": "9789021015729",
+      "jaar": 2015,
+      "uitgever": "Luitingh-Sijthoff",
+      "reden": "Voor wie houdt van grappige, hartverwarmende romans met een eigenzinnige hoofdpersoon.",
+      "synopsis": "Geneticus Don Tillman is superintelligent maar sociaal onhandig, en zoekt met een vragenlijst van zestien pagina's de perfecte partner. Dan komt Rosie in zijn leven: verre van perfect, en op zoek naar haar biologische vader. Don besluit haar te helpen.",
+      "categorie": "Roman & humor"
+    },
+    {
+      "id": "2026w51-het-wonder-in-je-stilte",
+      "soort": "nieuw",
+      "titel": "Het wonder in je stilte",
+      "auteurs": [
+        "Bart Stouten"
+      ],
+      "jaar": 2026,
+      "reden": "Voor wie geloof zoekt in stilte, muziek en kunst in plaats van in grote woorden.",
       "categorie": "Geloof & zingeving"
     },
     {
-      "id": "2026w50-hehe",
-      "soort": "nieuw",
-      "titel": "Hèhè",
+      "id": "2026w51-de-weg-volgen",
+      "soort": "parel",
+      "titel": "De weg volgen",
       "auteurs": [
-        "Paulien Cornelisse"
+        "John Mark Comer"
       ],
-      "isbn": "9789083447834",
+      "isbn": "9789033809699",
+      "jaar": 2024,
+      "uitgever": "Ark Media",
+      "reden": "Voor wie geloof wil omzetten in een praktische, dagelijkse manier van leven.",
+      "synopsis": "Comer beschrijft wat het betekent om leerling van Jezus te zijn: bij Hem zijn, op Hem gaan lijken en doen wat Hij deed. Hij laat zien hoe vaste gewoonten en oefeningen daarbij helpen. Er is ook een werkboek om het samen in een groep te bespreken.",
+      "categorie": "Geloof & zingeving"
+    },
+    {
+      "id": "2026w51-ziel-onder-de-darm",
+      "soort": "nieuw",
+      "titel": "Ziel onder de darm",
+      "auteurs": [
+        "Henk van Straten"
+      ],
       "jaar": 2026,
-      "uitgever": "Uitgeverij Cornelisse",
-      "reden": "Voor wie plezier heeft in taal en houdt van een geestig, licht boek.",
-      "synopsis": "Paulien Cornelisse onderzoekt de kleine woorden die we de hele dag gebruiken zonder erbij stil te staan, zoals 'even', 'gewoon' en 'soms'. Wat zeggen die woorden over ons? Het boek eindigt met een onderzoek naar 'hèhè'.",
+      "reden": "Voor wie houdt van persoonlijke zoektochten met humor en wetenschap.",
+      "synopsis": "Henk van Straten kampt al jaren met het prikkelbaredarmsyndroom, net als een op de tien Nederlanders en Belgen. Hij zoekt naar oorzaak en genezing, in gesprekken met artsen en wetenschappers. Hij ontdekt dat zijn darmklachten niet los te zien zijn van zijn geestelijke toestand.",
       "categorie": "Overig"
     },
     {
-      "id": "2026w50-co-existentie",
+      "id": "2026w51-eindelijk-genoeg",
       "soort": "nieuw",
-      "titel": "Co-existentie",
+      "titel": "Eindelijk genoeg",
       "auteurs": [
-        "Ethan Mollick"
+        "Oprah Winfrey",
+        "Ania Jastreboff"
       ],
-      "isbn": "9789465520391",
       "jaar": 2026,
-      "uitgever": "Pom. Press",
-      "reden": "Voor wie nuchter en zonder hype wil begrijpen wat kunstmatige intelligentie nu kan en wat het betekent voor werk en school.",
-      "synopsis": "Hoogleraar Ethan Mollick legt uit waar we staan met AI en hoe je samenwerkt met iets dat soms slimmer is dan jij. Hij gaat in op werk, onderwijs en hoe je grip houdt op je eigen denken. Met een voorwoord van Alexander Klöpping.",
+      "reden": "Voor wie wil weten hoe de wetenschap nu kijkt naar gewicht en overgewicht.",
+      "synopsis": "Oprah Winfrey worstelde haar hele volwassen leven met haar gewicht. In gesprekken met obesitasonderzoeker Ania Jastreboff ontdekte ze dat obesitas geen kwestie van wilskracht is, maar een behandelbare ziekte. Het boek combineert onderzoek met Oprahs eigen verhaal.",
       "categorie": "Overig"
     },
     {
-      "id": "2026w50-sapiens",
-      "soort": "parel",
-      "titel": "Sapiens",
+      "id": "2026w51-zonder-respect",
+      "soort": "nieuw",
+      "titel": "Zonder respect",
       "auteurs": [
-        "Yuval Noah Harari"
+        "Byung-Chul Han"
       ],
-      "isbn": "9789400404908",
-      "jaar": 2014,
-      "uitgever": "Thomas Rap",
-      "reden": "Voor wie in één boek de grote lijnen van de geschiedenis van de mens wil overzien.",
-      "synopsis": "Yuval Noah Harari vertelt hoe de mens van een onopvallende diersoort uitgroeide tot de heerser van de wereld. Hij stelt grote vragen over taal, geld, geloof en vooruitgang en beantwoordt ze aan de hand van wetenschappelijke inzichten.",
+      "jaar": 2026,
+      "reden": "Voor wie houdt van korte, scherpe essays over onze tijd.",
+      "synopsis": "Filosoof Byung-Chul Han onderzoekt het verval van respect in een samenleving van narcisme, competitie en digitale ontremming. De strijd om respect wordt volgens hem een strijd om status, met verdeeldheid als gevolg.",
       "categorie": "Overig"
     }
   ],

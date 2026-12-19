@@ -1,284 +1,333 @@
 {
-  "gemaakt": "2026-12-12",
+  "gemaakt": "2026-12-19",
   "ronde": "2026-week-51",
   "tips": [
     {
-      "id": "2026w51-vrijstaat",
+      "id": "2026w51-treurvrouw",
       "soort": "nieuw",
-      "titel": "Vrijstaat",
+      "titel": "Treurvrouw",
       "auteurs": [
-        "Lena Sundström",
-        "Jens Mikkelsen"
+        "Camilla Läckberg"
       ],
+      "isbn": "9789044368406",
       "jaar": 2026,
-      "reden": "Voor wie houdt van Scandinavische spanning waarin journalisten de waarheid boven water halen.",
+      "uitgever": "The House of Books",
+      "reden": "Voor wie houdt van Scandinavische misdaad waarin een oude verdwijning een klein kustdorp opnieuw in de greep krijgt.",
+      "synopsis": "Dertig jaar na de spoorloze verdwijning van scholiere Sofie Rudberg doet de politie in Fjällbacka een macabere vondst. Patrik Hedström en zijn collega's staan onder grote druk, en ook schrijfster Erica Falck raakt bij de zaak betrokken. Iemand wil koste wat kost voorkomen dat de waarheid bovenkomt.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w51-mijn-duistere-gebed",
+      "id": "2026w51-de-heks",
       "soort": "nieuw",
-      "titel": "Mijn duistere gebed",
+      "titel": "De heks",
       "auteurs": [
-        "S.A. Cosby"
+        "Freida McFadden"
       ],
       "jaar": 2026,
-      "reden": "Voor wie houdt van rauwe, sfeervolle misdaadverhalen uit het zuiden van Amerika.",
+      "uitgever": "LAB uitgevers",
+      "reden": "Voor wie houdt van een huiverige thriller in een oud familiehuis, met een verleden dat niet wil rusten.",
+      "synopsis": "Julia Barlow verliest haar baan en haar appartement en trekt in bij haar grootmoeder op Pemberton, het oude familielandgoed in Massachusetts. Daar gebeuren vreemde dingen: de klok stopt elke nacht om 3.41 uur en een stem roept om hulp. Julia duikt in de geschiedenis van het huis en stuit op een vrouw die in 1692 als heks werd terechtgesteld.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w51-vaderland",
+      "id": "2026w51-het-gouden-ei",
       "soort": "parel",
-      "titel": "Vaderland",
+      "titel": "Het gouden ei",
       "auteurs": [
-        "Robert Harris"
+        "Tim Krabbé"
       ],
-      "isbn": "9789023495048",
-      "jaar": 2015,
-      "uitgever": "Cargo",
-      "reden": "Voor wie houdt van historische thrillers die spelen met de vraag 'wat als?'.",
-      "synopsis": "Berlijn, 1964: Hitler heeft de oorlog gewonnen. Rechercheur Xavier March onderzoekt de dood van een man die in een meer is gevonden. Hij stuit op een gruwelijk spoor van corruptie en Zwitserse bankiers dat naar het hart van het Derde Rijk leidt.",
+      "isbn": "9789044643947",
+      "jaar": 2019,
+      "uitgever": "Prometheus",
+      "reden": "Voor wie houdt van korte, ijzingwekkende spanning: een Nederlandse klassieker die je in één avond uitleest.",
       "categorie": "Thriller & spanning"
     },
     {
-      "id": "2026w51-de-boekenbewaarster",
+      "id": "2026w51-missie-52",
       "soort": "nieuw",
-      "titel": "De boekenbewaarster van Auschwitz",
+      "titel": "Missie 52",
       "auteurs": [
-        "Dita Kraus"
+        "Rick Hartkamp"
       ],
-      "isbn": "9789049210939",
       "jaar": 2026,
+      "uitgever": "Just Publishers",
+      "reden": "Voor wie houdt van waargebeurde oorlogsverhalen over moed, onderduiken en een onverwachte vriendschap.",
+      "synopsis": "Op 7 oktober 1944 wordt de twintigjarige Amerikaanse piloot Jim Frolking boven de Oosterschelde neergeschoten. Een Zeeuws boerengezin zet alles op het spel om hem verborgen te houden, terwijl er zelfs Duitse officieren op de boerderij overnachten. Tachtig jaar later zoekt journalist Rick Hartkamp de honderdjarige veteraan op in Amerika om zijn verhaal vast te leggen.",
+      "categorie": "Oorlog & geschiedenis"
+    },
+    {
+      "id": "2026w51-goedvolk-en-de-kop-van-jut",
+      "soort": "nieuw",
+      "titel": "Goedvolk en de kop van Jut",
+      "auteurs": [
+        "Paul van der Steen"
+      ],
+      "isbn": "9789021340883",
+      "jaar": 2026,
+      "uitgever": "Alfabet uitgevers",
+      "reden": "Voor wie houdt van geschiedenis die leest als een misdaadverhaal: historische true crime van eigen bodem.",
+      "synopsis": "In december 1872 worden een weduwe en haar dienstbode vermoord; de daders ontkomen en het land is in rep en roer. Historicus Paul van der Steen reconstrueert het onderzoek, de ophef, het proces en de lange nasleep. Onderweg komen spiritisten, kermisattracties en bekende negentiende-eeuwers als Aletta Jacobs en Multatuli voorbij.",
+      "categorie": "Oorlog & geschiedenis"
+    },
+    {
+      "id": "2026w51-de-jongen-in-de-gestreepte-pyjama",
+      "soort": "parel",
+      "titel": "De jongen in de gestreepte pyjama",
+      "auteurs": [
+        "John Boyne"
+      ],
+      "isbn": "9789022568705",
+      "jaar": 2021,
       "uitgever": "Boekerij",
-      "reden": "Voor wie houdt van persoonlijke getuigenissen over moed in de zwaarste omstandigheden.",
-      "synopsis": "Dita Kraus werd in 1929 in Praag geboren en overleefde Theresienstadt, Auschwitz en Bergen-Belsen. In het kamp bewaakte ze de paar boeken die gevangenen langs de bewakers hadden gesmokkeld. Ze vertelt over haar jeugd, de kampen en haar leven daarna in Israël. Eerder verschenen onder de titel Dita.",
+      "reden": "Voor wie een klein, aangrijpend verhaal over de oorlog wil lezen dat lang blijft nadreunen.",
+      "synopsis": "De negenjarige Bruno moet met zijn familie uit Berlijn verhuizen naar een verlaten plek waar niemand is om mee te spelen. Aan de andere kant van een prikkeldraadhek ontmoet hij Shmuel, een jongen in een gestreepte pyjama. Langzaam gaat Bruno begrijpen waar hij deel van uitmaakt, en wat zijn vriend te wachten staat.",
       "categorie": "Oorlog & geschiedenis"
     },
     {
-      "id": "2026w51-ik-ontsnapte-uit-auschwitz",
-      "soort": "parel",
-      "titel": "Ik ontsnapte uit Auschwitz",
-      "auteurs": [
-        "Rudolf Vrba"
-      ],
-      "isbn": "9789401920865",
-      "jaar": 2025,
-      "uitgever": "De Fontein",
-      "reden": "Voor wie een aangrijpend ooggetuigenverslag uit de Tweede Wereldoorlog zoekt.",
-      "synopsis": "In 1942 wordt de Slowaakse Jood Rudolf Vrba naar Auschwitz gedeporteerd. Op 7 april 1944 ontsnapt hij samen met Alfred Wetzler, om de wereld te vertellen wat er in het kamp gebeurt. Zijn verslag van het kampleven en de vlucht is een van de belangrijkste getuigenissen over Auschwitz.",
-      "categorie": "Oorlog & geschiedenis"
-    },
-    {
-      "id": "2026w51-sherida",
+      "id": "2026w51-dafne",
       "soort": "nieuw",
-      "titel": "Sherida",
+      "titel": "Dafne",
       "auteurs": [
-        "Peter van der Meeren",
-        "Trijnie Duut"
+        "Dafne Schippers",
+        "Marijn de Vries"
       ],
+      "isbn": "9789043934619",
       "jaar": 2026,
-      "reden": "Voor wie houdt van openhartige sportverhalen over de prijs van topsport.",
-      "synopsis": "Sherida Spitse speelde 248 interlands en is een boegbeeld van het Nederlandse vrouwenvoetbal. Naast haar sportieve hoogtepunten vertelt ze openhartig over haar zwaarste periode, waarin ze grote bedragen vergokte. Een eerlijk verhaal over toewijding, moederschap en de schaduwkant van succes.",
+      "uitgever": "Kosmos Uitgevers",
+      "reden": "Voor wie houdt van eerlijke sportverhalen, over de glans én de keerzijde van topsport.",
+      "synopsis": "Dafne Schippers kijkt samen met journalist Marijn de Vries terug op haar loopbaan als een van de grootste Nederlandse atletes. De vaak gesloten sprintster vertelt openhartig over de hoogtepunten, maar ook over de mentale en lichamelijke keerzijde van het leven als topsporter.",
       "categorie": "Sport"
     },
     {
-      "id": "2026w51-ravage",
+      "id": "2026w51-het-mirakel-van-ijmuiden",
       "soort": "nieuw",
-      "titel": "Ravage",
+      "titel": "Het mirakel van IJmuiden",
       "auteurs": [
-        "Nick Klaessens"
+        "Willem Vissers",
+        "Pieter de Waard"
       ],
-      "isbn": "9789062226139",
       "jaar": 2026,
       "uitgever": "Volt",
-      "reden": "Voor wie wielrennen volgt en wil weten wat een zwaar ongeluk met renners doet.",
+      "reden": "Voor wie houdt van voetbalverhalen over een kleine club die het onmogelijke waarmaakt.",
+      "synopsis": "Na 47 jaar keert Telstar terug in de eredivisie, als grootste kanshebber voor degradatie. Sportverslaggever Willem Vissers en oud-voorzitter Pieter de Waard beschrijven het seizoen waarin de club uit IJmuiden twee keer van PSV won, de halve finale van de beker haalde en zich op de laatste speeldag handhaafde.",
       "categorie": "Sport"
     },
     {
-      "id": "2026w51-het-plan",
+      "id": "2026w51-waarover-ik-praat-als-ik-over-hardlopen-praat",
       "soort": "parel",
-      "titel": "Het plan",
+      "titel": "Waarover ik praat als ik over hardlopen praat",
       "auteurs": [
-        "Nando Boers"
+        "Haruki Murakami"
       ],
-      "isbn": "9789026370700",
-      "jaar": 2025,
-      "uitgever": "Ambo|Anthos",
-      "reden": "Voor wie wil zien hoe een topploeg in het wielrennen van binnenuit werkt.",
-      "synopsis": "Nando Boers trok jarenlang op met Team Jumbo-Visma en beschrijft van binnenuit hoe de ploeg met een bijna maniakale planmatige aanpak uitgroeide tot de beste wielerploeg ter wereld. Het boek won de Nico Scheepmaker Beker voor het beste sportboek.",
-      "categorie": "Sport"
-    },
-    {
-      "id": "2026w51-toos-van-der-valk",
-      "soort": "nieuw",
-      "titel": "Toos van der Valk, mijn ontvoering",
-      "auteurs": [
-        "Elle van Rijn"
-      ],
-      "jaar": 2026,
-      "reden": "Voor wie houdt van waargebeurde verhalen, verteld door wie het zelf meemaakte.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w51-uit-de-schaduw-van-het-geloof",
-      "soort": "nieuw",
-      "titel": "Uit de schaduw van het geloof",
-      "auteurs": [
-        "Femke Flietstra"
-      ],
-      "jaar": 2026,
-      "reden": "Voor wie houdt van eerlijke levensverhalen over grote keuzes en opnieuw beginnen.",
-      "synopsis": "Femke Flietstra groeit op in een streng religieuze gemeenschap, in een gezin met zeventien kinderen. Op haar vijfentwintigste besluit ze uit de gemeenschap te stappen en staat ze er voor het eerst alleen voor. Ze vertelt openhartig over haar jeugd, haar besluit en hoe haar familie daarop reageerde.",
-      "categorie": "Biografie & levensverhaal"
-    },
-    {
-      "id": "2026w51-rinkeldekink",
-      "soort": "parel",
-      "titel": "Rinkeldekink",
-      "auteurs": [
-        "Martine Bijl"
-      ],
-      "isbn": "9789025453398",
-      "jaar": 2018,
+      "isbn": "9789025472658",
+      "jaar": 2022,
       "uitgever": "Atlas Contact",
-      "reden": "Voor wie houdt van ontroerende en geestige verhalen over het leven na een grote tegenslag.",
-      "synopsis": "Na een herseninfarct moet Martine Bijl haar leven opnieuw vinden. Met humor en eerlijkheid beschrijft ze hoe dat ging, en hoe haar man haar daarbij steunde.",
+      "reden": "Voor wie houdt van hardlopen, of van nadenken over doorzetten, schrijven en ouder worden.",
+      "synopsis": "Haruki Murakami begon met hardlopen toen hij zijn jazzclub verkocht om fulltime te gaan schrijven. In dit persoonlijke boek onderzoekt hij wat tientallen marathons en triatlons met zijn leven en zijn werk hebben gedaan, van zijn grootste successen tot zijn teleurstellingen.",
+      "categorie": "Sport"
+    },
+    {
+      "id": "2026w51-extra-tijd",
+      "soort": "nieuw",
+      "titel": "Extra tijd",
+      "auteurs": [
+        "André van Kats",
+        "Jan Dirk Stouten"
+      ],
+      "jaar": 2026,
+      "uitgever": "Inside",
+      "reden": "Voor wie houdt van levensverhalen van mensen die het verschil maken, met een vleugje voetbal.",
+      "synopsis": "Casper van Eijck was teamarts van Sparta, Feyenoord en het elftal van Curaçao, maar is vooral een van 's werelds bekendste specialisten in alvleesklierkanker. De auteurs volgden hem ruim een jaar en spraken met hem over zijn levenswerk, zijn nieuwe behandelmethoden en zijn belevenissen achter de schermen van het topvoetbal.",
       "categorie": "Biografie & levensverhaal"
     },
     {
-      "id": "2026w51-poldercoke",
+      "id": "2026w51-het-was-mijn-verdomde-plicht",
       "soort": "nieuw",
-      "titel": "Poldercoke",
+      "titel": "Het was mijn verdomde plicht",
       "auteurs": [
-        "Joost van der Wegen",
-        "Roel Janssen"
+        "Réginald Moreels"
       ],
+      "isbn": "9789059964662",
       "jaar": 2026,
-      "reden": "Voor wie wil begrijpen hoe de drugshandel de Nederlandse samenleving binnendringt.",
-      "categorie": "Journalistiek & samenleving"
+      "uitgever": "Lannoo",
+      "reden": "Voor wie houdt van indrukwekkende memoires over moed en menselijkheid in de zwaarste omstandigheden.",
+      "synopsis": "Réginald Moreels opereerde voor Artsen Zonder Grenzen in conflictgebieden van Somalië tot Syrië en was een van de eerste ooggetuigen van de gifgasaanval op Halabja. Hij was ook Belgisch minister van Ontwikkelingssamenwerking en zet zich sinds 2014 in voor een chirurgisch centrum in Oost-Congo. In deze autobiografie vertelt hij zijn volledige verhaal.",
+      "categorie": "Biografie & levensverhaal"
     },
     {
-      "id": "2026w51-in-de-greep-van-de-goeroe",
-      "soort": "nieuw",
-      "titel": "In de greep van de goeroe",
-      "auteurs": [
-        "Ivo van Woerden"
-      ],
-      "jaar": 2026,
-      "reden": "Voor wie wil weten hoe ver mensen gaan als ze ergens in geloven.",
-      "synopsis": "Journalist Ivo van Woerden deed jarenlang onderzoek naar de Nederlandse 'Instagram-goeroe' Bentinho Massaro, die met spirituele video's een grote aanhang opbouwde in de Verenigde Staten. Het boek laat zien hoe internet een gouden tijd voor goeroes heeft gebracht. Bekend van de HBO-docuserie De Influencer Goeroe.",
-      "categorie": "Journalistiek & samenleving"
-    },
-    {
-      "id": "2026w51-bloedfraude",
+      "id": "2026w51-het-jaar-van-magisch-denken",
       "soort": "parel",
-      "titel": "Bloedfraude",
+      "titel": "Het jaar van magisch denken",
       "auteurs": [
-        "John Carreyrou"
+        "Joan Didion"
       ],
-      "isbn": "9789401609852",
-      "jaar": 2018,
-      "uitgever": "Xander",
-      "reden": "Voor wie houdt van onthullende verhalen over bedrog in de wereld van geld en macht.",
-      "synopsis": "Elizabeth Holmes richtte op haar negentiende Theranos op, de meest veelbelovende start-up van Silicon Valley, met een revolutionaire manier van bloedtesten. Het bedrijf haalde enorme bedragen op, maar bleek gebouwd op leugens. Pulitzerprijswinnaar John Carreyrou onthulde de fraude.",
+      "isbn": "9789029540735",
+      "jaar": 2020,
+      "uitgever": "De Arbeiderspers",
+      "reden": "Voor wie een eerlijk en helder boek zoekt over rouw en het verlies van een geliefde.",
+      "categorie": "Biografie & levensverhaal"
+    },
+    {
+      "id": "2026w51-het-heulmeisje",
+      "soort": "nieuw",
+      "titel": "Het Heulmeisje",
+      "auteurs": [
+        "Wim Perlot",
+        "Boudewijn Smid"
+      ],
+      "isbn": "9789021344508",
+      "jaar": 2026,
+      "uitgever": "Alfabet uitgevers",
+      "reden": "Voor wie houdt van true crime over een Nederlandse cold case, verteld door de rechercheur zelf.",
+      "synopsis": "In 1976 wordt bij parkeerplaats De Heul aan de A12 het lichaam van een onbekend meisje gevonden. Jaren later lijkt ze geïdentificeerd, tot de vermeende dode zich in 2006 meldt. Rechercheur Wim Perlot stort zich met zijn coldcaseteam op de zaak en doet na zijn pensioen samen met journalist Boudewijn Smid een laatste poging de waarheid te vinden.",
       "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w51-mijn-vrienden",
+      "id": "2026w51-poetins-tsaristische-droom",
       "soort": "nieuw",
-      "titel": "Mijn vrienden",
+      "titel": "Poetins tsaristische droom",
       "auteurs": [
-        "Fredrik Backman"
+        "Beatrice de Graaf",
+        "Niels Drost"
       ],
+      "isbn": "9789044658453",
       "jaar": 2026,
-      "reden": "Voor wie houdt van warme verhalen met humor en een brok in de keel.",
-      "categorie": "Roman & humor"
+      "uitgever": "Prometheus",
+      "reden": "Voor wie de oorlog in Oekraïne en het denken van het Kremlin beter wil begrijpen.",
+      "synopsis": "Aan de hand van duizenden toespraken en verklaringen laten historicus Beatrice de Graaf en Ruslandkenner Niels Drost zien hoe Poetin sinds 2000 radicaliseerde. Ze tonen hoe hij de geschiedenis van het tsarenrijk en symbolen van het Russisch-orthodoxe geloof als wapen inzet, en wat dat zegt over hoe de oorlog kan aflopen.",
+      "categorie": "Journalistiek & samenleving"
     },
     {
-      "id": "2026w51-het-eetcafe-van-hoopvolle-dagen",
-      "soort": "nieuw",
-      "titel": "Het eetcafé van hoopvolle dagen",
-      "auteurs": [
-        "Yoko Mure"
-      ],
-      "jaar": 2026,
-      "reden": "Voor wie houdt van troostrijke Japanse verhalen over een nieuw begin.",
-      "synopsis": "Na de plotselinge dood van haar moeder laat Akiko haar carrière achter zich en keert ze terug naar haar geboorteplaats. Ze blaast de eetzaak van haar moeder nieuw leven in, met hulp van haar keukenhulp, een zwerfkat en de buurtbewoners. Een roman over rouw en de troost van dagelijkse rituelen.",
-      "categorie": "Roman & humor"
-    },
-    {
-      "id": "2026w51-het-rosie-project",
+      "id": "2026w51-hoe-god-verdween-uit-jorwerd",
       "soort": "parel",
-      "titel": "Het Rosie project",
+      "titel": "Hoe God verdween uit Jorwerd",
       "auteurs": [
-        "Graeme Simsion"
+        "Geert Mak"
       ],
-      "isbn": "9789021015729",
-      "jaar": 2015,
-      "uitgever": "Luitingh-Sijthoff",
-      "reden": "Voor wie houdt van grappige, hartverwarmende romans met een eigenzinnige hoofdpersoon.",
-      "synopsis": "Geneticus Don Tillman is superintelligent maar sociaal onhandig, en zoekt met een vragenlijst van zestien pagina's de perfecte partner. Dan komt Rosie in zijn leven: verre van perfect, en op zoek naar haar biologische vader. Don besluit haar te helpen.",
+      "jaar": 2012,
+      "uitgever": "Atlas Contact",
+      "reden": "Voor wie wil lezen hoe het Nederlandse platteland in een halve eeuw onherkenbaar veranderde.",
+      "synopsis": "Geert Mak schrijft de biografie van het Friese dorp Jorwerd tussen 1945 en 1995. Hij vertelt over de boeren en het geld, de kleine winkeliers en de oprukkende stad, en over wat er gebeurde toen machines, subsidies en banken het dorpsleven veranderden.",
+      "categorie": "Journalistiek & samenleving"
+    },
+    {
+      "id": "2026w51-de-overbodigen",
+      "soort": "nieuw",
+      "titel": "De overbodigen",
+      "auteurs": [
+        "Herman Koch"
+      ],
+      "isbn": "9789026370649",
+      "jaar": 2026,
+      "uitgever": "Ambo|Anthos",
+      "reden": "Voor wie houdt van een venijnige roman met spanning en onverwachte wendingen, in de stijl van Het diner.",
+      "synopsis": "Bioloog Herbert en zijn vrouw Yvonne willen de Cotswold Way lopen, de beroemde wandelroute door het Engelse platteland. In een opwelling nodigen ze de ouders van de vriend van hun dochter uit om mee te gaan, met grote gevolgen. Een beklemmende roman over het recht van de sterkste.",
       "categorie": "Roman & humor"
     },
     {
-      "id": "2026w51-het-wonder-in-je-stilte",
+      "id": "2026w51-zegt-een-man-in-zo-n-geval",
       "soort": "nieuw",
-      "titel": "Het wonder in je stilte",
+      "titel": "Zegt een man in zo'n geval",
       "auteurs": [
-        "Bart Stouten"
+        "Kees van Kooten"
       ],
       "jaar": 2026,
-      "reden": "Voor wie geloof zoekt in stilte, muziek en kunst in plaats van in grote woorden.",
+      "uitgever": "De Bezige Bij",
+      "reden": "Voor wie houdt van taalplezier en droge humor: een bloemlezing uit een rijk schrijverschap.",
+      "synopsis": "Kees van Kooten stelde zelf een bloemlezing samen uit zijn talloze verhalen. Ze gaan over taal, over hilarische of netelige situaties en eigenlijk over alles, en laten zien hoe hij de dingen anders ziet en anders zegt dan ze lijken.",
+      "categorie": "Roman & humor"
+    },
+    {
+      "id": "2026w51-joe-speedboot",
+      "soort": "parel",
+      "titel": "Joe Speedboot",
+      "auteurs": [
+        "Tommy Wieringa"
+      ],
+      "isbn": "9789403141152",
+      "jaar": 2026,
+      "uitgever": "De Bezige Bij",
+      "reden": "Voor wie houdt van een roman vol vriendschap, avontuur en humor, over opgroeien in een Nederlands dorp.",
+      "categorie": "Roman & humor"
+    },
+    {
+      "id": "2026w51-haat-geleerd-liefde-ervaren",
+      "soort": "nieuw",
+      "titel": "Haat geleerd, liefde ervaren",
+      "auteurs": [
+        "Yassir Eric"
+      ],
+      "jaar": 2026,
+      "uitgever": "Gideon",
+      "reden": "Voor wie houdt van eerlijke, hoopvolle levensverhalen over geloof, vrijheid en verzoening.",
+      "synopsis": "Yassir Eric groeide op in een islamitisch gezin in Soedan en leerde christenen en joden te haten. Toen hij zijn oom, die christen was geworden, wilde terugbrengen naar de islam, ontdekte hij zelf het geloof in Jezus. Hij moest vluchten, werd door zijn familie doodverklaard en vond in Duitsland een nieuw leven.",
       "categorie": "Geloof & zingeving"
     },
     {
-      "id": "2026w51-de-weg-volgen",
-      "soort": "parel",
-      "titel": "De weg volgen",
+      "id": "2026w51-wie-ben-je-zonder-verhaal",
+      "soort": "nieuw",
+      "titel": "Wie ben je zonder verhaal",
       "auteurs": [
-        "John Mark Comer"
+        "Roek Lips"
       ],
-      "isbn": "9789033809699",
-      "jaar": 2024,
-      "uitgever": "Ark Media",
-      "reden": "Voor wie geloof wil omzetten in een praktische, dagelijkse manier van leven.",
-      "synopsis": "Comer beschrijft wat het betekent om leerling van Jezus te zijn: bij Hem zijn, op Hem gaan lijken en doen wat Hij deed. Hij laat zien hoe vaste gewoonten en oefeningen daarbij helpen. Er is ook een werkboek om het samen in een groep te bespreken.",
+      "jaar": 2026,
+      "uitgever": "Ambo|Anthos",
+      "reden": "Voor wie zoekt naar houvast en zingeving in een tijd waarin oude zekerheden wegvallen.",
+      "synopsis": "Wat blijft er over als de oude verhalen niet meer vanzelfsprekend zijn? Roek Lips gaat in gesprek met economen, wetenschappers, kunstenaars, denkers en spirituele gidsen, en put uit zijn eigen ervaringen met verlies en ziekte. Een persoonlijk boek over aandacht, grenzen en het verhaal dat we doorgeven.",
       "categorie": "Geloof & zingeving"
     },
     {
-      "id": "2026w51-ziel-onder-de-darm",
-      "soort": "nieuw",
-      "titel": "Ziel onder de darm",
+      "id": "2026w51-de-schuilplaats",
+      "soort": "parel",
+      "titel": "De schuilplaats",
       "auteurs": [
-        "Henk van Straten"
+        "Corrie ten Boom"
       ],
       "jaar": 2026,
-      "reden": "Voor wie houdt van persoonlijke zoektochten met humor en wetenschap.",
-      "synopsis": "Henk van Straten kampt al jaren met het prikkelbaredarmsyndroom, net als een op de tien Nederlanders en Belgen. Hij zoekt naar oorzaak en genezing, in gesprekken met artsen en wetenschappers. Hij ontdekt dat zijn darmklachten niet los te zien zijn van zijn geestelijke toestand.",
+      "uitgever": "Gideon",
+      "reden": "Voor wie een klassiek verhaal zoekt over moed, geloof en vergeving in de oorlog.",
+      "synopsis": "De Haarlemse horlogemaakster Corrie ten Boom en haar familie lieten in de oorlog Joden en verzetsmensen in hun huis onderduiken. Na verraad werden ze opgepakt en naar concentratiekampen gestuurd; alleen Corrie overleefde. Zonder bitterheid vertelt ze hoe haar geloof haar staande hield.",
+      "categorie": "Geloof & zingeving"
+    },
+    {
+      "id": "2026w51-lord-m",
+      "soort": "nieuw",
+      "titel": "Lord M.",
+      "auteurs": [
+        "Arthur Japin"
+      ],
+      "jaar": 2026,
+      "uitgever": "De Arbeiderspers",
+      "reden": "Voor wie houdt van historische romans over liefde en hartstocht aan het Engelse hof.",
+      "synopsis": "Als de achttienjarige Victoria koningin van Engeland wordt, vindt ze in premier Lord Melbourne een vaderfiguur. Gaandeweg wil ze meer weten over zijn overleden vrouw, de beruchte Lady Caroline, over wie hij zwijgt. Stukje bij beetje blijkt hoe Caroline hem veroverde en te schande maakte met haar openlijke passie voor Lord Byron.",
       "categorie": "Overig"
     },
     {
-      "id": "2026w51-eindelijk-genoeg",
+      "id": "2026w51-de-laatste-terugkeer",
       "soort": "nieuw",
-      "titel": "Eindelijk genoeg",
+      "titel": "De laatste terugkeer",
       "auteurs": [
-        "Oprah Winfrey",
-        "Ania Jastreboff"
+        "Santa Montefiore"
       ],
+      "isbn": "9789049205621",
       "jaar": 2026,
-      "reden": "Voor wie wil weten hoe de wetenschap nu kijkt naar gewicht en overgewicht.",
-      "synopsis": "Oprah Winfrey worstelde haar hele volwassen leven met haar gewicht. In gesprekken met obesitasonderzoeker Ania Jastreboff ontdekte ze dat obesitas geen kwestie van wilskracht is, maar een behandelbare ziekte. Het boek combineert onderzoek met Oprahs eigen verhaal.",
+      "uitgever": "Boekerij",
+      "reden": "Voor wie houdt van meeslepende romans met liefde, geheimen uit het verleden en een mooi decor.",
+      "synopsis": "Pixie Tate wordt naar een theater in Cornwall geroepen, waar in 1923 een brand het leven kostte aan een jonge vrouw. De oorzaak werd nooit opgehelderd. Terwijl Pixie naar antwoorden zoekt, krijgt ze haar geliefde Cavill Pengower niet uit haar hoofd, al herkent hij haar opnieuw niet.",
       "categorie": "Overig"
     },
     {
-      "id": "2026w51-zonder-respect",
-      "soort": "nieuw",
-      "titel": "Zonder respect",
+      "id": "2026w51-dit-soort-kleinigheden",
+      "soort": "parel",
+      "titel": "Dit soort kleinigheden",
       "auteurs": [
-        "Byung-Chul Han"
+        "Claire Keegan"
       ],
-      "jaar": 2026,
-      "reden": "Voor wie houdt van korte, scherpe essays over onze tijd.",
-      "synopsis": "Filosoof Byung-Chul Han onderzoekt het verval van respect in een samenleving van narcisme, competitie en digitale ontremming. De strijd om respect wordt volgens hem een strijd om status, met verdeeldheid als gevolg.",
+      "isbn": "9789046828502",
+      "jaar": 2021,
+      "uitgever": "Nieuw Amsterdam",
+      "reden": "Voor wie in de decembermaand een klein, prachtig verhaal zoekt over moed en medemenselijkheid.",
+      "synopsis": "December 1985, een Iers stadje: kolen- en houthandelaar Bill Furlong bezorgt de bestellingen van zijn klanten. Hij weet dat hij geluk heeft gehad met zijn bedrijf, zijn vrouw en vijf dochters. Op kerstavond brengt hij een laatste levering naar het plaatselijke klooster en ziet daar iets wat hem niet meer loslaat.",
       "categorie": "Overig"
     }
   ],

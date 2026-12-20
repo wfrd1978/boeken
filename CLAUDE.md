@@ -102,6 +102,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Geen dubbele foto bij het nieuws** (19 dec, ter test): overgenomen uit de boeken-app: twee berichten onder elkaar met dezelfde schrijversfoto, dan een andere schrijver uit het bericht of geen beeld.
 
+- **Startscherm één keer per dag** (20 dec, ter test): overgenomen uit de boeken-app: de animatie bij het openen alleen de eerste keer op een dag (`boeken:startschermDag`).
+
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (getest en goed, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 
 ## Wekelijkse taak

@@ -1670,9 +1670,13 @@ div.erbij-cover .gc-titel { display: none; }
 
 /* Boeken | Schrijvers: een kleine schakelaar rechts in de kop van de pagina Boeken. */
 .boeken-kop:has(.weergave) { flex-direction: column; align-items: flex-start; gap: 10px; }
-.weergave { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--vlak); }
-.weergave a { padding: 6px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: var(--zacht); text-decoration: none; }
-.weergave a.actief { background: var(--diep); color: var(--diep-tekst); }
+/* Schakelaar Boeken | Schrijvers | Aantekeningen: brede balk met icoontjes, duidelijk anders dan de filterknopjes. */
+.boeken-kop:has(.weergave) { flex-direction: column; align-items: stretch; gap: 10px; }
+.weergave { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; width: 100%; padding: 4px; border-radius: 14px; background: var(--vlak); box-sizing: border-box; }
+.weergave a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 4px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; color: var(--zacht); text-decoration: none; transition: background 0.15s, color 0.15s; }
+.weergave a svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.weergave a.actief { background: var(--diep); color: var(--diep-tekst); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+@media (max-width: 360px) { .weergave a svg { display: none; } }
 
 /* Het overzicht van schrijvers: rond fotootje (of de beginletter), naam en cijfers. */
 .schrijver-lijst li { list-style: none; }

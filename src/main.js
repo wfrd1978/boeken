@@ -3633,10 +3633,14 @@ async function toonAantekeningen() {
   const keuze = AANT_SORTERINGEN[aantSortering] ? aantSortering : 'datum';
   const n = (x, een, meer) => `${x} ${x === 1 ? een : meer}`;
   app.innerHTML = `
-    <header class="kop">
+    ${
+      aantVanBoeken
+        ? `<header class="kop boeken-kop"><h1><span class="naam-nu">Aantekeningen</span><span class="naam-proef">${tweeKleur('Aan', 'tekeningen')}</span></h1>${weergaveKeuze('aantekeningen')}</header>`
+        : `<header class="kop">
       <a class="terug" href="#/profiel"><span class="pijl" aria-hidden="true">‹</span> Profiel</a>
       <h1>${tweeKleur('Aan', 'tekeningen')}</h1>
-    </header>
+    </header>`
+    }
     ${
       met.length
         ? `<div class="aant-bediening">
@@ -4313,16 +4317,24 @@ function initialen(naam) {
   return (eerste + laatste).toUpperCase();
 }
 
+const WEERGAVE_ICOON = {
+  boeken: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M9 4h4v16H9z"/><path d="m14.5 5.2 3.4-.9 3 13.9-3.4.9z"/>',
+  schrijvers: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
+  aantekeningen: '<path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4"/><path d="M9 12h7M9 15.5h5"/>',
+};
 function weergaveKeuze(actief) {
+  const knop = (id, href, naam) =>
+    `<a href="${href}"${actief === id ? ' class="actief" aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${WEERGAVE_ICOON[id]}</svg><span>${naam}</span></a>`;
   return `<nav class="weergave" aria-label="Kies wat je ziet">
-    <a href="#/boeken"${actief === 'boeken' ? ' class="actief" aria-current="page"' : ''}>Boeken</a>
-    <a href="#/schrijvers"${actief === 'schrijvers' ? ' class="actief" aria-current="page"' : ''}>Schrijvers</a>
+    ${knop('boeken', '#/boeken', 'Boeken')}${knop('schrijvers', '#/schrijvers', 'Schrijvers')}${knop('aantekeningen', '#/aantekeningen', 'Aantekeningen')}
   </nav>`;
 }
 
-// De knop Boeken in de balk opent de weergave waar je het laatst was: Boeken of Schrijvers.
+// De knop Boeken in de balk opent de weergave waar je het laatst was: Boeken, Schrijvers of Aantekeningen.
+// Aantekeningen hoort bij Boeken als je er niet via het profiel kwam.
+let aantVanBoeken = false;
 function onthoudBoekenWeergave() {
-  const keuze = { '#/boeken': 'boeken', '#/zoek': 'boeken', '#/schrijvers': 'schrijvers' }[location.hash];
+  const keuze = { '#/boeken': 'boeken', '#/zoek': 'boeken', '#/schrijvers': 'schrijvers', '#/aantekeningen': aantVanBoeken ? 'aantekeningen' : '' }[location.hash];
   let laatst = 'boeken';
   try {
     if (keuze) lokaal.setItem('boekenWeergave', keuze);
@@ -4330,7 +4342,7 @@ function onthoudBoekenWeergave() {
   } catch {
     // Geen opslag: dan gewoon de boekenlijst.
   }
-  document.querySelector('.balk [data-plek="boeken"]')?.setAttribute('href', laatst === 'schrijvers' ? '#/schrijvers' : '#/boeken');
+  document.querySelector('.balk [data-plek="boeken"]')?.setAttribute('href', { schrijvers: '#/schrijvers', aantekeningen: '#/aantekeningen' }[laatst] ?? '#/boeken');
 }
 
 let schrijverZoek = '';
@@ -5798,6 +5810,9 @@ let bovenaan = null;
 
 async function route({ naarBoven = false } = {}) {
   schermNr += 1;
+  // Aantekeningen via Boeken (niet via het profiel) hoort bij Boeken: geen terugknop, Boeken in de balk.
+  if (location.hash === '#/aantekeningen' && vorigeHash !== location.hash && !/^#\/boek\/\d+$/.test(vorigeHash))
+    aantVanBoeken = vorigeHash !== '#/profiel';
   onthoudBoekenWeergave();
   if (vorigeHash === '#/aantekeningen' && /^#\/boek\/\d+$/.test(location.hash)) terugNaar = { href: '#/aantekeningen', naam: 'Aantekeningen' };
   else if (['#/boeken', '#/zoek'].includes(vorigeHash)) terugNaar = { href: '#/boeken', naam: 'Boeken' };
@@ -5843,7 +5858,7 @@ async function route({ naarBoven = false } = {}) {
   if (location.hash !== '#/instellingen' && (await moetWelkom())) return toonWelkom();
   mijnProfiel = await haalProfiel();
   const boekId = location.hash.match(/^#\/boek\/(\d+)$/);
-  const plek = { '#/toevoegen': 'toevoegen', '#/toevoegen/boek': 'toevoegen', '#/meerdere': 'toevoegen', '#/instellingen': 'instellingen', '#/covers': 'instellingen', '#/watisnieuw': 'instellingen', '#/zoek': 'boeken', '#/boeken': 'boeken', '#/schrijvers': 'boeken' }[location.hash] || 'lijst';
+  const plek = { '#/toevoegen': 'toevoegen', '#/toevoegen/boek': 'toevoegen', '#/meerdere': 'toevoegen', '#/instellingen': 'instellingen', '#/covers': 'instellingen', '#/watisnieuw': 'instellingen', '#/zoek': 'boeken', '#/boeken': 'boeken', '#/schrijvers': 'boeken', '#/aantekeningen': aantVanBoeken ? 'boeken' : '' }[location.hash] || 'lijst';
   document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === plek));
   if (location.hash === '#/toevoegen') toonToevoegen();
   else if (location.hash === '#/toevoegen/boek') gekozenBoek ? toonBevestigen(gekozenBoek) : toonToevoegen();

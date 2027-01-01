@@ -53,7 +53,7 @@ import {
   coverUitKlembord,
   zoekSynopsis,
 } from './zoeken.js';
-import { vertaalNaarNl, lijktEngels } from './vertalen.js';
+import { vertaalNaarNl, vreemdeTaal } from './vertalen.js';
 import { startScanner, geldigIsbn13 } from './scanner.js';
 import { kaal, achternaam, eersteAuteur, vindDubbel, titelDelen } from './dubbel.js';
 import { letterVan, maakAlfabet, haalAlfabetWeg } from './alfabet.js';
@@ -64,7 +64,7 @@ import { bolZoekUrl, deelTekst, deelBoek, deelBeeld, tipBericht, passageBericht 
 import { isKoboLink, titelUitKoboLink } from './kobolink.js';
 import { bekendeReeksen, delenInLijst, leesDeel, reeksOpNaam, reeksTekst, volgendDeel } from './reeks.js';
 import { reeksLijst, vulReeksenAan } from './reekslijst.js';
-import { filmsVoorBoek, filmsVanSchrijver, schrijverGegevens, schrijverFotos, andereBoeken, schrijversAanvullen, nederlandseTekst, vetgedrukt } from './schrijver.js';
+import { filmsVoorBoek, filmsVanSchrijver, schrijverGegevens, schrijverFotos, andereBoeken, schrijversAanvullen, zoekOntbrekendeFotos, bewaardeFotos, nederlandseTekst, vetgedrukt } from './schrijver.js';
 import { schrijversUit, sorteerSchrijvers, SCHRIJVER_SORTERINGEN } from './schrijvers.js';
 import { haalNieuws, nieuwsArchief, ordenNieuws, overMijnSchrijver } from './nieuws.js';
 import { veilig, veiligeUrl } from './veilig.js';
@@ -113,6 +113,7 @@ import {
   coverTelling,
   coverStand,
   synopsisTelling,
+  zoekSynopsisOpnieuw,
 } from './verrijken.js';
 
 const app = document.getElementById('app');
@@ -2083,10 +2084,13 @@ async function toonInstellingen() {
       <p class="verrijk-status" id="verrijk-status" hidden></p>
       <button class="tweede-knop" id="covers-opnieuw" hidden>Zoek opnieuw naar ontbrekende covers</button>
       <a class="tweede-knop" id="covers-nalopen" href="#/covers" hidden>Covers zelf nalopen</a>
+      <button class="tweede-knop" id="synopsis-opnieuw" hidden>Zoek de ontbrekende synopsissen</button>
       <div id="schrijvers-vak" hidden>
         <p class="zacht klein" id="schrijvers-telling"></p>
         <button class="tweede-knop" id="schrijvers-aanvullen">Zoek de ontbrekende schrijvers</button>
       </div>
+      <button class="tweede-knop" id="fotos-zoeken">Zoek de ontbrekende foto's van schrijvers</button>
+      <p class="zacht klein" id="fotos-uitslag" hidden></p>
       <button class="link-knop" id="bronnen-test">Test de verbinding met de boekenbronnen</button>
       <p class="zacht" id="bronnen-uitslag"></p>
       </details>
@@ -2277,6 +2281,33 @@ async function toonInstellingen() {
       melding(uit.gevonden ? `Schrijver aangevuld bij ${uit.gevonden} ${uit.gevonden === 1 ? 'boek' : 'boeken'}` : 'Geen schrijvers gevonden');
     });
   }
+  // Foto's van schrijvers: iedereen zonder foto nog eens opzoeken (Wikipedia, Wikidata, Open Library).
+  document.getElementById('fotos-zoeken').addEventListener('click', async (e) => {
+    const knop = e.currentTarget;
+    const uitslag = document.getElementById('fotos-uitslag');
+    knop.disabled = true;
+    knop.textContent = 'Bezig met zoeken…';
+    const namen = sorteerSchrijvers(schrijversUit(await alleBoeken()), 'boeken').map((x) => x.naam);
+    const uit = await zoekOntbrekendeFotos(namen, (n, totaal) => {
+      if (knop.isConnected) knop.textContent = `Bezig… ${n} van ${totaal}`;
+    }).catch(() => null);
+    if (!knop.isConnected) return melding(uit?.gevonden ? `${uit.gevonden} nieuwe foto's van schrijvers gevonden` : 'Klaar met zoeken naar foto\'s');
+    knop.disabled = false;
+    knop.textContent = "Zoek de ontbrekende foto's van schrijvers";
+    uitslag.hidden = false;
+    if (!uit) uitslag.textContent = 'Zoeken lukte nu niet. Probeer het later nog eens.';
+    else if (!uit.gezocht) uitslag.textContent = 'Alle schrijvers hebben al een foto.';
+    else
+      uitslag.textContent = `${uit.gevonden} van de ${uit.gezocht} schrijvers zonder foto gevonden.${uit.klaar ? ' Wie nu nog geen foto heeft, staat niet in de open bronnen (Wikipedia, Wikidata, Open Library).' : ' De bronnen waren even te druk; tik later nog eens om verder te gaan.'}`;
+  });
+  const synKnop = document.getElementById('synopsis-opnieuw');
+  synKnop.hidden = !(syn.totaal - syn.met);
+  synKnop.addEventListener('click', async () => {
+    synKnop.disabled = true;
+    const n = await zoekSynopsisOpnieuw();
+    synKnop.textContent = n ? `Bezig met ${n} ${n === 1 ? 'boek' : 'boeken'}…` : 'Alle boeken zijn al nagelopen';
+    melding(n ? 'De app zoekt nu op de achtergrond, ook bij Apple Books. Laat hem even open staan.' : 'Er staan al boeken in de wachtrij.');
+  });
   opnieuw.addEventListener('click', async () => {
     opnieuw.disabled = true;
     const n = await zonderCoverOpnieuw();
@@ -4148,7 +4179,7 @@ async function toonSchrijver(naam) {
   if (nr !== schermNr) return;
   document.getElementById('sp-tekst').innerHTML = `
     <p>${vetgedrukt(tekst.tekst, veilig)}</p>
-    ${tekst.vertaald ? '<p class="zacht vertaald">Automatisch vertaald uit het Engels</p>' : ''}
+    ${tekst.vertaald ? '<p class="zacht vertaald">Automatisch vertaald</p>' : ''}
     ${info.url ? `<a class="link-knop" href="${veilig(info.url)}" target="_blank" rel="noopener">Meer over ${veilig(naam)} ↗</a>` : ''}`;
 }
 
@@ -4250,13 +4281,14 @@ async function vulSuggestieTekst(b) {
   if (!tekst) tekst = await zoekSynopsis(b).catch(() => '');
   if (tekst) b.synopsis = tekst;
   let vertaald = false;
-  if (tekst && lijktEngels(tekst)) {
+  const taal = tekst ? vreemdeTaal(tekst) : '';
+  if (taal) {
     if (b.synopsisNl) [tekst, vertaald] = [b.synopsisNl, true];
     else {
       try {
         // Hooguit zo'n 1000 tekens, tot een hele zin: de vertaaldienst heeft een daglimiet.
         const stuk = tekst.length > 1000 ? tekst.slice(0, tekst.lastIndexOf('. ', 1000) + 1 || 1000) : tekst;
-        b.synopsisNl = await vertaalNaarNl(stuk, lokaal);
+        b.synopsisNl = await vertaalNaarNl(stuk, lokaal, fetch, taal);
         [tekst, vertaald] = [b.synopsisNl, true];
       } catch {
         // Dan maar de Engelse tekst.
@@ -4266,7 +4298,7 @@ async function vulSuggestieTekst(b) {
   const vak = document.getElementById('suggestie-tekst');
   if (!vak) return;
   vak.innerHTML = tekst
-    ? `${synopsisHtml(tekst)}${vertaald ? '<p class="zacht vertaald">Automatisch vertaald uit het Engels</p>' : ''}`
+    ? `${synopsisHtml(tekst)}${vertaald ? '<p class="zacht vertaald">Automatisch vertaald</p>' : ''}`
     : '<p class="zacht">Er is (nog) geen beschrijving van dit boek gevonden.</p>';
 }
 
@@ -4302,6 +4334,15 @@ function onthoudBoekenWeergave() {
 }
 
 let schrijverZoek = '';
+// Tabjes zoals bij Boeken: alleen schrijvers van boeken met die status (keuze onthouden).
+let schrijverTab = (() => {
+  try {
+    const t = lokaal.getItem('schrijverTab');
+    return TABS.includes(t) ? t : 'Alles';
+  } catch {
+    return 'Alles';
+  }
+})();
 let schrijverSortering = (() => {
   try {
     return lokaal.getItem('schrijverSortering') || 'boeken';
@@ -4311,12 +4352,12 @@ let schrijverSortering = (() => {
 })();
 if (!SCHRIJVER_SORTERINGEN[schrijverSortering]) schrijverSortering = 'boeken';
 
-function schrijverRegel(s) {
+function schrijverRegel(s, foto = '') {
   const delen = [`${s.boeken} ${s.boeken === 1 ? 'boek' : 'boeken'}`];
   if (s.gelezen && s.gelezen !== s.boeken) delen.push(`${s.gelezen} gelezen`);
   if (s.sterren) delen.push(`${s.sterren.toLocaleString('nl-NL', { maximumFractionDigits: 1 })} <span class="klein-ster">★</span>`);
   return `<li><a class="schrijver-regel" href="${schrijverHref(s.naam)}">
-    <span class="sr-foto" data-sleutel="${veilig(s.sleutel)}">${veilig(initialen(s.naam))}</span>
+    <span class="sr-foto" data-sleutel="${veilig(s.sleutel)}">${veilig(initialen(s.naam))}${foto ? `<img src="${veilig(foto)}" alt="" loading="lazy" decoding="async" data-bij-fout="weg" />` : ''}</span>
     <span class="sr-tekst"><strong>${veilig(s.naam)}</strong><small>${delen.join(' · ')}</small></span>
     <span class="sr-pijl" aria-hidden="true">›</span>
   </a></li>`;
@@ -4326,12 +4367,17 @@ async function toonSchrijvers() {
   const nr = schermNr;
   const boeken = await alleBoeken();
   if (nr !== schermNr) return;
-  const alle = schrijversUit(boeken);
+  let alle = schrijversUit(schrijverTab === 'Alles' ? boeken : boeken.filter((b) => b.status === schrijverTab));
+  // Bekende foto's eerst uit de opslag, zodat ze er meteen staan (niet eerst de letters).
+  let fotos = await bewaardeFotos(schrijversUit(boeken).map((x) => x.naam)).catch(() => new Map());
+  if (nr !== schermNr) return;
+  const heeftBoeken = boeken.length > 0;
   app.innerHTML = `
     <header class="kop boeken-kop"><h1><span class="naam-nu">Schrijvers</span><span class="naam-proef">${tweeKleur('Mijn', ' schrijvers')}</span></h1>${weergaveKeuze('schrijvers')}</header>
     ${
-      alle.length
-        ? `<div class="lijst-bediening">
+      heeftBoeken
+        ? `<nav class="tabs" id="schrijver-tabs">${TABS.map((t) => `<button class="tab${t === schrijverTab ? ' actief' : ''}" data-tab="${t}">${statusNaam(t)}</button>`).join('')}</nav>
+           <div class="lijst-bediening">
              <input id="schrijver-zoek" type="search" placeholder="Zoek een schrijver" value="${veilig(schrijverZoek)}" autocomplete="off" enterkeyhint="search" />
              <div class="lijst-regel">
                <label class="sorteer">Sorteer
@@ -4345,9 +4391,21 @@ async function toonSchrijvers() {
            <ul class="lijst schrijver-lijst" id="schrijver-lijst"></ul>`
         : '<p class="leeg">Nog geen schrijvers. Voeg eerst een boek toe.</p>'
     }`;
-  if (!alle.length) return;
+  if (!heeftBoeken) return;
+  document.getElementById('schrijver-tabs').addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-tab]');
+    if (!knop || knop.dataset.tab === schrijverTab) return;
+    schrijverTab = knop.dataset.tab;
+    try {
+      lokaal.setItem('schrijverTab', schrijverTab);
+    } catch {
+      // Niet erg; dan geldt de keuze alleen nu.
+    }
+    document.querySelectorAll('#schrijver-tabs .tab').forEach((t) => t.classList.toggle('actief', t === knop));
+    alle = schrijversUit(schrijverTab === 'Alles' ? boeken : boeken.filter((b) => b.status === schrijverTab));
+    teken();
+  });
 
-  let fotos = new Map();
   const zetFotos = () => {
     for (const vak of document.querySelectorAll('#schrijver-lijst .sr-foto[data-sleutel]')) {
       const s = alle.find((x) => x.sleutel === vak.dataset.sleutel);
@@ -4361,8 +4419,8 @@ async function toonSchrijvers() {
     const zoek = kaal(schrijverZoek).trim();
     const zichtbaar = sorteerSchrijvers(zoek ? alle.filter((s) => kaal(s.naam).includes(zoek)) : alle, schrijverSortering);
     document.getElementById('schrijver-lijst').innerHTML = zichtbaar.length
-      ? zichtbaar.map(schrijverRegel).join('')
-      : `<li class="leeg">Geen schrijver gevonden voor "${veilig(schrijverZoek)}".</li>`;
+      ? zichtbaar.map((x) => schrijverRegel(x, fotos.get(x.naam))).join('')
+      : `<li class="leeg">${zoek ? `Geen schrijver gevonden voor "${veilig(schrijverZoek)}".` : `Geen schrijvers bij ${veilig(statusNaam(schrijverTab))}.`}</li>`;
     zetAlfabet(document.getElementById('schrijver-lijst'), zichtbaar, schrijverSortering === 'naam' ? (x) => x.achternaam : null);
     document.getElementById('schrijver-aantal').textContent = zichtbaar.length === 1 ? '1 schrijver' : `${zichtbaar.length} schrijvers`;
     zetFotos();
@@ -4386,7 +4444,7 @@ async function toonSchrijvers() {
   });
 
   // Foto's op de achtergrond, in groepjes; wat binnen is, verschijnt meteen.
-  schrijverFotos(sorteerSchrijvers(alle, 'boeken').map((s) => s.naam), (tussen) => {
+  schrijverFotos(sorteerSchrijvers(schrijversUit(boeken), 'boeken').map((s) => s.naam), (tussen) => {
     if (nr !== schermNr) return;
     fotos = tussen;
     zetFotos();
@@ -5147,7 +5205,7 @@ async function toonBoek(id) {
           ? `<p class="label">Over het boek</p>
              <div class="synopsis kort" id="synopsis">${synopsisHtml(boek.synopsis)}</div>
              <button class="link-knop meer" id="synopsis-meer">Lees meer</button>
-             ${boek.synopsisVertaald ? '<p class="zacht vertaald">Automatisch vertaald uit het Engels</p>' : ''}`
+             ${boek.synopsisVertaald ? '<p class="zacht vertaald">Automatisch vertaald</p>' : ''}`
           : ''
       }
 
@@ -5356,6 +5414,7 @@ async function toonBoek(id) {
     const foto = gegevens.foto || info.foto;
     const vak = document.getElementById('schrijver');
     if (!vak) return;
+    info.naam = String(info.naam ?? naam).replace(/_/g, ' ');
     vak.innerHTML = `
       <p class="label">Over de schrijver</p>
       <div class="schrijver-kaart">

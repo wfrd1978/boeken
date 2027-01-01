@@ -1828,3 +1828,6 @@ html.notitie-open, html.notitie-open body { overflow: hidden; }
 .bb-sorteer { display: flex; justify-content: center; gap: 6px; margin: -2px 0 12px; }
 .bb-sorteer button { border: 1px solid var(--lijn); background: none; border-radius: 999px; padding: 6px 12px; min-height: 32px; font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--zacht); cursor: pointer; }
 .bb-sorteer button.aan { border-color: var(--accent); background: var(--accent-zacht); color: var(--accent); }
+
+/* Met een foto: de letters niet eerst laten zien (komt de foto niet, dan valt hij weg en staan de letters er weer). */
+.sr-foto:has(img) { color: transparent; }

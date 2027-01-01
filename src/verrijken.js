@@ -2,7 +2,7 @@
 // Titel en auteur uit de lijst blijven altijd zoals ze zijn ingevuld.
 import { db } from './db.js';
 import { lokaal } from './lokaal.js';
-import { vertaalNaarNl, lijktEngels, VertaalPauze } from './vertalen.js';
+import { vertaalNaarNl, vreemdeTaal, VertaalPauze } from './vertalen.js';
 import { zoekBijpassend, zoekCover, zoekWerk, zoekSynopsis, TijdelijkeFout, googleStand, haalPlaatje, googleId, zoekBoeken } from './zoeken.js';
 import { kbOpIsbn } from './kb.js';
 import { titelKern, eersteAuteur } from './dubbel.js';
@@ -212,6 +212,12 @@ export async function vulSchrijversAan(bijStap = () => {}) {
 
 let synopsisBezig = false;
 
+// Nog een synopsis zoeken: nog nooit gezocht, of eerder niets gevonden en nog niet bij de
+// oorspronkelijke uitgave of bij Apple Books gekeken.
+function synopsisTeZoeken(b) {
+  return b.synopsis === undefined || (b.synopsis === '' && (!b.origineelGeprobeerd || !b.appleGeprobeerd));
+}
+
 // Boeken zonder synopsis-veld (undefined) krijgen er een, of '' als niemand er een heeft.
 // Een synopsis die al bestaat, wordt nooit overschreven.
 async function vulSynopsisAan() {
@@ -222,7 +228,7 @@ async function vulSynopsisAan() {
     // Elke keer in een andere volgorde, zodat een paar lastige boeken de rest niet ophouden.
     // Boeken met een Google-cover eerst: die kunnen rechtstreeks, ook bij een storing in het zoeken.
     // Ook boeken waar eerder niets gevonden werd, één keer opnieuw: nu met de oorspronkelijke uitgave erbij.
-    const zonder = schud(await db.boeken.filter((b) => b.synopsis === undefined || (b.synopsis === '' && !b.origineelGeprobeerd)).toArray()).sort(
+    const zonder = schud(await db.boeken.filter(synopsisTeZoeken).toArray()).sort(
       (a, b) => Boolean(googleId(b.coverUrl)) - Boolean(googleId(a.coverUrl))
     );
     let totaal = zonder.length;
@@ -262,6 +268,7 @@ async function vulSynopsisAan() {
         if ((b.synopsis === undefined || b.synopsis === '') && b.titel === boek.titel && b.toegevoegdOp === boek.toegevoegdOp) {
           b.synopsis = synopsis;
           b.origineelGeprobeerd = true;
+          b.appleGeprobeerd = true;
         }
       });
       klaar += 1;
@@ -284,12 +291,12 @@ export async function vertaalSynopsissen() {
   vertalenBezig = true;
   const mijnGeneratie = generatie;
   try {
-    const engels = await db.boeken.filter((b) => typeof b.synopsis === 'string' && !b.synopsisVertaald && lijktEngels(b.synopsis)).toArray();
-    for (const boek of engels) {
+    const anderstalig = await db.boeken.filter((b) => typeof b.synopsis === 'string' && !b.synopsisVertaald && Boolean(vreemdeTaal(b.synopsis))).toArray();
+    for (const boek of anderstalig) {
       if (mijnGeneratie !== generatie) return;
       let nl;
       try {
-        nl = await vertaalNaarNl(boek.synopsis, lokaal);
+        nl = await vertaalNaarNl(boek.synopsis, lokaal, fetch, vreemdeTaal(boek.synopsis));
       } catch (fout) {
         if (fout instanceof VertaalPauze) return;
         continue;
@@ -311,7 +318,19 @@ export async function vertaalSynopsissen() {
 
 export async function synopsisTelling() {
   const alle = await db.boeken.toArray();
-  return { totaal: alle.length, met: alle.filter((b) => b.synopsis).length, open: alle.filter((b) => b.synopsis === undefined).length };
+  return { totaal: alle.length, met: alle.filter((b) => b.synopsis).length, open: alle.filter(synopsisTeZoeken).length };
+}
+
+// Knop in Instellingen: bij alle boeken zonder synopsis nog eens in alle bronnen zoeken.
+// Alleen lege synopsissen; een bestaande tekst wordt nooit overschreven.
+export async function zoekSynopsisOpnieuw() {
+  const leeg = await db.boeken.filter((b) => b.synopsis === '').primaryKeys();
+  await db.boeken.where('id').anyOf(leeg).modify((b) => {
+    delete b.origineelGeprobeerd;
+    delete b.appleGeprobeerd;
+  });
+  if (!bezig) vulSynopsisAan().then(vertaalSynopsissen);
+  return leeg.length;
 }
 
 // Boeken zonder cover opnieuw in de wachtrij zetten (knop in Instellingen).

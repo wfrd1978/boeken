@@ -108,6 +108,8 @@ en zet de bron in `reden`. Verzin geen samenvattingen: liever geen `synopsis` (d
 
 - **Aantekeningen schrijven zoals Notities, prullenbakje en sorteerknopjes** (1 jan 2027, ter test): overgenomen uit de boeken-app, daar getest en goed: schrijven en wijzigen op een eigen scherm (`src/notitie.js`, met Deel naast Bewaar), opmaakstrook vast boven het toetsenbord met Klaar, prullenbakje ook op de telefoon (eerst een vraag), sorteren met knopjes Nieuwste | Schrijver | Serie | Titel. Zonder de Bijbelonderdelen.
 
+- **Schrijvers en synopsis bijgewerkt** (1 jan 2027, ter test): overgenomen uit de boeken-app, daar getest en goed: tabjes bij Schrijvers (`boeken:schrijverTab`), foto's van schrijvers meteen zichtbaar (`bewaardeFotos`), knop 'Zoek de ontbrekende foto's van schrijvers' en knop 'Zoek de ontbrekende synopsissen' in Instellingen bij Covers en synopsis, Apple Books als extra synopsisbron (`appleGeprobeerd`), synopsis en schrijverstekst ook uit andere talen vertaald (`vreemdeTaal`, label 'Automatisch vertaald'), schrijversnaam zonder lage streepjes.
+
 - **Wat is nieuw** (sinds dec 2026): nieuwe ronde in `src/watisnieuw.js` (`UITGAVE` = jjjj-mm), samen met de boeken-app, hooguit één per maand en alleen als het relevant is. Bovenaan Instellingen een knop naar alle rondes per maand (getest en goed, 5 dec); rondes met `eigen: true` (van vóór de start van deze app) vallen hier weg via `archief({ deelbaar: true })`.
 
 ## Wekelijkse taak
